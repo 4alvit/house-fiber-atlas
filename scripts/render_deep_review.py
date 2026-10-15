@@ -1,4 +1,4 @@
-"""Export four readable, source-driven figures for the independent review."""
+"""Export five readable, source-driven figures for the independent review."""
 raise SystemExit('Historical private review-figure inputs are unavailable in this sanitized source; use the preserved private archive for reproduction.')
 import json
 from pathlib import Path
@@ -55,8 +55,8 @@ ax.text(0,.575,'Частные количества доступных точе�
 ax.text(0,.455,'Места — ориентиры для обследования',weight='bold',fontsize=13,color=INK)
 ax.text(0,.42,'Частные координаты свитчей и привязка к комнатам исключены.\nНужен доступ из комнаты и теплоотвод. Глубина корпуса 78 мм\nне включает разъёмы, кабельные изгибы и монтаж.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
 ax.text(0,.265,'Электрический допуск ещё не закрыт',weight='bold',fontsize=13,color=ORANGE)
-ax.text(0,.23,'AWG12 чувствителен к внутренним потерям PSE.\nЧастные рассчитанные значения исключены.\nПри условном падении 0,5 В, 60°C и 10 Вт на камеру:\nПоказаны варианты большего сечения без преобразования.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
-ax.text(0,.065,'Источник: финальное решение и независимые расчёты, 14.10.2026.\nВсе метры включают проектные запасы; реальные трассы не обмерены.',fontsize=9,color=MUT,va='top')
+ax.text(0,.23,'Частный выбор и рассчитанные запасы исключены.\nПри условном падении 0,5 В, 60°C и 10 Вт на камеру:\nДвойная медь рассчитана отдельно; монтаж остаётся неподтверждённым.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
+ax.text(0,.065,'Источник: финальное решение и расчёт AWG10, 15.10.2026.\nВсе метры включают проектные запасы; реальные трассы не обмерены.',fontsize=9,color=MUT,va='top')
 fig.suptitle('House Fiber Atlas · решение после независимой проверки',fontsize=22,weight='bold',color=INK)
 save(fig,'17-final-layout-and-topology')
 
@@ -126,4 +126,29 @@ for ax,root in zip(axs,['REQUIRES_PRIVATE_SWITCH_A','REQUIRES_PRIVATE_SWITCH_B']
 fig.suptitle('Выбор корня меняет доступность при отказах',fontsize=19,weight='bold',color=INK)
 fig.supxlabel('Источник: deep-network-review. Считается физический путь при исправных остальных элементах; DHCP/VLAN/HA/запись требуют отдельной проверки.',fontsize=9)
 save(fig,'20-failure-domains')
-print('Rendered four independent-review figures (PNG/SVG).')
+# Current AWG10 revision: separate the selected conductor from hypothetical parallel.
+F=json.loads((R/'data/feeder-options.json').read_text())
+fig,axs=plt.subplots(2,2,figsize=(15,10),layout='constrained')
+options=['awg12','awg10','awg8','parallel_awg10']; labels=['AWG12','AWG10\nсравнение','AWG8','2×AWG10\nидеальная параллель']
+ax=axs[0,0]
+for drop,color,offset in [(.5,TEAL,-.18),(1,ORANGE,.18)]:
+    vals=[next(x['pse_voltage_v'] for x in F['reference'] if x['switch_id']=='REQUIRES_PRIVATE_SWITCH_B' and x['option_id']==o and x['pse_drop_scenario_v']==drop) for o in options]
+    bars=ax.bar([i+offset for i in range(4)],vals,.36,label=f'Падение PSE {drop:g} В',color=color)
+    ax.bar_label(bars,fmt='%.3f',padding=3,fontsize=9)
+ax.axhline(50,color=INK,ls='--',lw=1)
+ax.set(xticks=range(4),xticklabels=labels,ylim=(49.3,51.3),xlabel='Медные жилы на полярность',ylabel='Напряжение PSE, В',title='Частная трасса: запас до границы 50 В');ax.legend(fontsize=9)
+ax=axs[0,1]
+for o,color in [('awg10',TEAL),('parallel_awg10',INK)]:
+    rows=sorted([x for x in F['scenarios'] if x['option_id']==o and x['switch_id']=='REQUIRES_PRIVATE_SWITCH_B' and x['source_voltage_v']=='REQUIRES_PRIVATE_BATTERY_LOWER_V' and x['conductor_temperature_c']==60 and x['camera_pse_scenario_w']==10],key=lambda x:x['pse_drop_scenario_v'])
+    ax.plot([x['pse_drop_scenario_v'] for x in rows],[x['pse_voltage_v'] for x in rows],marker='o',color=color,label='AWG10' if o=='awg10' else '2×AWG10, идеальная модель')
+ax.axhline(50,color=ORANGE,ls='--');ax.set(xlabel='Предполагаемое падение внутри PSE, В',ylabel='Напряжение PSE, В',title='Неизмеренное падение меняет результат');ax.legend(fontsize=9);ax.grid(alpha=.2)
+ax=axs[1,0];vals=[sum(x['feeder_loss_w'] for x in F['reference'] if x['option_id']==o and x['pse_drop_scenario_v']==.5) for o in options]
+bars=ax.bar(labels,vals,color=[MUT,TEAL,MUT,INK]);ax.bar_label(bars,fmt='%.2f Вт',padding=4)
+ax.set(xlabel='Вариант для каждого из двух фидеров',ylabel='Суммарные потери фидеров, Вт',ylim=(0,8),title='Две ветки: потери меди и контактов')
+ax=axs[1,1];ax.axis('off')
+ax.text(0,1,'Сравнение: две отдельные пары AWG10',weight='bold',fontsize=14,va='top',color=INK)
+ax.text(0,.9,'жила 60°C; AP 30 Вт; камера 10 Вт.\n21 Вт на свитч; контакты каждой петли 0,02 Ом.\nСлева внизу: падение PSE 0,5 В. Все числа — модель.\n\nИдеальные 2×AWG10 делят сопротивление меди,\nно НЕ общих контактов.\nГрупповой предел 1,4 А PoE остаётся.\n\nКонцы резервного кабеля требуют изоляции; монтаж параллели не подтверждён.\nОбрыв целой параллельной ветви вернёт AWG10-режим.\nРеальные нагрузки, защита и окончания ещё проверяются.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
+fig.suptitle('AWG10 и двойная медь · расчёт 15.10.2026',fontsize=21,weight='bold',color=INK)
+fig.supxlabel('Источник: feeder-options.json, Southwire SPEC10028 и модель netPower. Нагрузка неполная; монтаж параллели не подтверждён.',fontsize=10)
+save(fig,'21-awg10-feeders')
+print('Rendered five independent-review figures (PNG/SVG).')

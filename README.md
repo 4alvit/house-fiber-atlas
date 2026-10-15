@@ -10,7 +10,7 @@
 
 [Private installation inventory or topology removed from this historical paragraph; originals remain in the private archive.]
 
-Feeder lengths are one-way lengths. The baseline conductor choice was under evaluation, not an approved final specification. The exact converter part number remained unconfirmed.
+Feeder lengths are one-way lengths. Any additional cable remains a disconnected spare; parallel conductors were not adopted for installation. The exact converter part number remained unconfirmed.
 
 Частная топология отказов и соответствующие длины сохранены в архиве. Выбор ввода отдавал приоритет доступности части устройств при отказе другого свитча или внутренней оптики; резервного маршрута нет. Работа приложений, DHCP/VLAN и записи ещё не проверена.
 
@@ -28,21 +28,21 @@ Feeder lengths are one-way lengths. The baseline conductor choice was under eval
 
 ![Геометрия](review-figures/18-geometry-and-sensitivity.png)
 
-## Электрическая поправка
+## Питание: AWG10, редакция 15.10.2026
 
-**AWG12 пока нельзя считать подтверждённым решением для полной нагрузки.** HV netPower: 48–57 В на входе, 0,6 А на порт, 1,4 А на восьмёрку, 2,8 А суммарно. Полное питание IEEE Type 2 требует 50–57 В на выходе PSE. LV-вход не удваивает HV-бюджет; встроенного повышения напряжения нет. [MikroTik](https://mikrotik.com/product/netpower_16p), [параметры Type 2](https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF).
+**Выбран одиночный медный AWG10 на каждую полярность, отдельный фидер к каждому свитчу.** Частные длины и закупочные количества сохранены в архиве. Количество токоведущих жил учитывается отдельно от длины кабеля и защитных проводников. Дополнительный резервный кабель следует оставить отключённым, изолированным и промаркированным; автоматического переключения нет.
 
-Частное напряжение батареи сохранено в архиве. Сценарий использует температуру жилы 60°C, контакты 0,02 Ом, 30 Вт PSE на AP и 10 Вт PSE на камеру:
+Частное напряжение батареи сохранено в архиве. Сценарий использует температуру жилы 60°C, контакты каждой петли 0,02 Ом, 21 Вт на свитч, AP по 30 Вт PSE и камеры по 10 Вт PSE:
 
-Частные результаты напряжения для выбранных фидеров сохранены в архиве. Сравнивались отсутствие внутренних потерь, внутреннее падение 0,5 В и 1 В, а также AWG10/AWG8. Нагрев внутреннего тракта включён в ток фидера; увеличение сечения само по себе не является гарантией требуемого напряжения PSE.
+Численные результаты, зависящие от частных длин и нагрузок, сохранены в архиве. Сравнивались одиночный AWG10 и идеальные 2×AWG10 на полярность при внутреннем падении PSE 0,5 В, а также чувствительность к 1 В. Основной выигрыш двойной модели — запас напряжения; реальное внутреннее падение не измерено.
 
-Внутреннее падение 0/0,25/0,5/1 В — чувствительность модели, не измеренная характеристика экземпляров. Увеличение сечения сохраняет прямой DC и заслуживает проверки первым. Оболочка, окончания, защита и нагрузки определяют окончательную спецификацию. Статический расчёт не описывает пуск.
+**Двойная медь — сравнение, не принятая схема параллельного подключения.** Применимость исключения NEC 310.10(G) к этому силовому фидеру не установлена. Дополнительный отключённый кабель не уменьшает сопротивление. Подробнее: [решение AWG10 и первичные источники](research/awg10-feeders.md).
 
-**Модели новых камер Ethernet/PoE и пики с IR/PTZ/нагревателями неизвестны.** Частный прежний инвентарь в новый бюджет не включён. 5/10/15,4 Вт PSE на камеру — сценарии. Прочие линии имеют неизвестные PoE-возможности/мощности, а не нулевой бюджет.
+HV netPower: 48–57 В на входе, 0,6 А на порт, 1,4 А на восьмёрку, 2,8 А суммарно. Для полного Type 2 принято 50–57 В PSE. LV-вход не является вторым HV-входом; повышающего преобразователя нет. Двойная медь не увеличивает пределы PoE. Частные расчётные пределы нагрузки сохранены в архиве; результаты сценария не являются допуском будущих моделей. [MikroTik](https://mikrotik.com/product/netpower_16p), [Type 2](https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF).
 
-Частные результаты потребления выбранных ветвей сохранены в архиве. **Прочие инфраструктурные и серверные нагрузки исключены**, поэтому полное время автономии не заявляется. Сравнивался 54-вольтовый стабилизатор с условным КПД 95%; его потери увеличивают расход энергии. 48-вольтовый выход не решает Type 2. Основное направление остаётся прямым DC.
+**Модели новых Ethernet/PoE-камер и пиковые нагрузки остаются неизвестными.** Остальные линии также не имеют полного бюджета мощности. Приведённая энергия исключает дополнительные инфраструктурные и серверные нагрузки; их частный перечень сохранён в архиве. Нужны проверка пуска и реальных потерь, подходящие окончания и DC-защита. Прямое питание от батареи сохраняется.
 
-![Питание](review-figures/19-power-margins.png)
+![AWG10: сравнение](review-figures/21-awg10-feeders.png)
 
 ## Сеть и монтаж
 
@@ -62,15 +62,17 @@ NM-B — только сухие внутренние участки. CCA иск
 
 - **[Итоговое решение JSON](data/final-decision.json)**; [Кабельные трассы](exports/final-cable-schedule.csv), [порты](exports/final-port-schedule.csv), [оптика](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [XYZ-трассы](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF в метрах; CAD X/Y/Z = модель X/Z/Y.
 - [Геометрия: отчёт](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 CSV `deep-route-*`.
-- [Питание: отчёт](research/deep-power-analysis.md), [JSON](data/deep-power-analysis.json), восемь CSV `deep-power-*`: 452 электрических сценария и 36 вариантов преобразования.
+- [AWG10: решение](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864 режима CSV](exports/feeder-scenarios.csv), сравнение одиночной и двойной меди, обрыв целой параллельной ветви.
+- [Исходное питание AWG12: отчёт](research/deep-power-analysis.md), [JSON](data/deep-power-analysis.json), восемь CSV `deep-power-*`: 452 электрических сценария и 36 вариантов преобразования.
 - [Сеть/монтаж: отчёт](research/deep-network-review.md), [JSON](data/deep-network-review.json), 16 сценариев отказа и первичные источники.
-- [Четыре новых рисунка PNG/SVG](review-figures/); [прежние 16 рисунков](figures/), [геометрия дома](source/architecture.json), [размеры комнат](exports/room-dimensions.csv), [исходный план](source/source-plan.png).
+- [Пять новых рисунков PNG/SVG](review-figures/); [прежние 16 рисунков](figures/), [геометрия дома](source/architecture.json), [размеры комнат](exports/room-dimensions.csv), [исходный план](source/source-plan.png).
 - [Прежний атлас вариантов](route-explorer.html), [базовый документ](BASELINE.md) и [односвитчевое сравнение](single-switch-comparison.html) **не переопределяют итоговую схему ввода и новую модель питания**.
 - [Terraform и приватный репозиторий](infrastructure/README.md). State, секреты и платёжные данные исключены.
 
 ```sh
 .venv-atlas/bin/python scripts/deep_route_analysis.py
 .venv-atlas/bin/python scripts/deep_power_analysis.py
+.venv-atlas/bin/python scripts/calculate_feeder_options.py
 .venv-atlas/bin/python scripts/calculate_decision.py
 .venv-atlas/bin/python scripts/render_deep_review.py
 .venv-atlas/bin/python scripts/build_atlas.py

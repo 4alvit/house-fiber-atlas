@@ -13,7 +13,8 @@ def read(p):return json.loads((R/p).read_text())
 d=read('data/final-decision.json');q=d['selected']
 p=read('data/deep-power-analysis.json');g=read('data/deep-route-analysis.json');n=read('data/deep-network-review.json')
 for name,digest in d['source_sha256'].items():assert hashlib.sha256((R/name).read_bytes()).hexdigest()==digest,name
-for report in [g,n,p]:
+f=read('data/feeder-options.json')
+for report in [g,n,p,f]:
     for name,digest in report['source_sha256'].items():
         path=R/name
         if not path.exists():path=R/'data'/name
@@ -26,6 +27,10 @@ assert sum(c['cut_m'] for c in q['cables'])=='REQUIRES_PRIVATE_DEEP_COPPER_CUT_M
 assert [s['rj45_used'] for s in q['switches']]=='REQUIRES_PRIVATE_DEEP_RJ45_COUNTS'
 assert [s['sfp_plus_used'] for s in q['switches']]=='REQUIRES_PRIVATE_DEEP_SFP_COUNTS'
 assert [f['one_way_design_m'] for f in q['dc_feeders']]=='REQUIRES_PRIVATE_DEEP_FEEDER_LENGTHS_M'
+assert all(x['conductor_awg']=='REQUIRES_PRIVATE_DEEP_CONDUCTOR_AWG' and x['conductors_per_polarity']==1 for x in q['dc_feeders'])
+assert d['power_decision']['selected_conductor_awg']=='REQUIRES_PRIVATE_DEEP_SELECTED_CONDUCTOR_AWG'
+assert d['power_decision']['live_parallel_awg10_approved'] is False
+assert f['selected_option']=='REQUIRES_PRIVATE_DEEP_SELECTED_OPTION'
 for c in q['cables']:
     length=sum(math.dist(a,b) for a,b in zip(c['route_xyz'],c['route_xyz'][1:]))
     assert abs(length-c['geometric_m'])<1e-6,c['endpoint']
@@ -52,9 +57,25 @@ for sw,expected in 'REQUIRES_PRIVATE_DEEP_VOLTAGE_REFERENCE_ROWS':
 for row in p['scenarios']:
     assert abs(row['battery_power_w']-row['input_power_w']-row['feeder_loss_w'])<1e-8
     assert row['full_budget_status']=='incomplete'
+for row in f['scenarios']+f['sensitivity']+f['open_parallel_branch']:
+    assert row['full_budget_status']=='incomplete'
+    assert abs(row['battery_power_w']-row['input_power_w']-row['feeder_loss_w'])<1e-8
+    vi=row['input_voltage_v'];vo=row['pse_voltage_v'];current=row['input_current_a']
+    assert abs(row['source_voltage_v']-vi-row['loop_ohm']*current)<1e-8
+    assert abs(current-row['own_power_scenario_w']/vi-row['known_pse_w']/vo)<1e-8
+assert len(f['scenarios'])==864
+assert len({tuple(x[k] for k in ['option_id','switch_id','source_voltage_v','camera_pse_scenario_w','pse_drop_scenario_v','conductor_temperature_c']) for x in f['scenarios']})==864
+for option,drop,expected in 'REQUIRES_PRIVATE_DEEP_FEEDER_REFERENCE_ROWS':
+    row=next(x for x in f['reference'] if x['option_id']==option and x['switch_id']=='REQUIRES_PRIVATE_DEEP_ENTRY_SWITCH' and x['pse_drop_scenario_v']==drop)
+    assert abs(row['pse_voltage_v']-expected)<1e-8
+# The same AWG10 reference was independently calculated in the earlier audit.
+for old in p['conductor_comparison']:
+    if old['each_corridor_pse_scenario_w']==0 and old['contact_loop_ohm']==.02:
+        row=next(x for x in f['scenarios'] if x['option_id']=='awg'+str(old['gauge_awg_scenario']) and all(x[k]==old[k] for k in ['switch_id','source_voltage_v','camera_pse_scenario_w','pse_drop_scenario_v','conductor_temperature_c']))
+        assert abs(row['pse_voltage_v']-old['pse_voltage_v'])<1e-10
 html=(R/'atlas.html').read_text()
 embedded=json.JSONDecoder().raw_decode(html.split('const DATA=',1)[1])[0]
-assert embedded['decision']==d and len(embedded['power'])==216 and len(embedded['failures'])==16
+assert embedded['decision']==d and len(embedded['power'])==864 and len(embedded['failures'])==16
 assert embedded['schedule'][0]['cut']==q['cables'][0]['cut_m']
 assert 'fetch(' not in html and '<script src=' not in html
 canvas=(R/'house-fiber-atlas.canvas.tsx').read_text()
@@ -69,16 +90,16 @@ class Links(HTMLParser):
 Links().feed(html)
 for path in (R/'review-figures').glob('*.svg'):
     assert '<svg' in path.read_text()
-assert len(list((R/'review-figures').glob('*.svg')))==4
-assert len(list((R/'review-figures').glob('*.png')))==4
+assert len(list((R/'review-figures').glob('*.svg')))==5
+assert len(list((R/'review-figures').glob('*.png')))==5
 counts={key:len(p[key]) for key in ['scenarios','sensitivity','conductor_comparison','geometry_comparison','corridor_scenarios','conversion_comparison']}
 dc=sum(v for k,v in counts.items() if k!='conversion_comparison')
 assert dc==452 and counts['conversion_comparison']==36
 report={'schema':'house-fiber-atlas.deep-verification.v1','status':'passed','engineering_design_not_commissioned':True,
     'routes':28,'ethernet_lines':24,'port_rows':36,'dc_scenario_count':dc,'conversion_scenario_count':36,
-    'failure_scenario_count':16,'power_counts':counts,'new_figure_pairs':4,
+    'failure_scenario_count':16,'power_counts':counts,'new_figure_pairs':5,'current_feeder_scenario_count':864,'selected_conductor':'REQUIRES_PRIVATE_DEEP_CONDUCTOR_DESCRIPTION',
     'checks':['input hashes','nested and flattened topology agree','cable XYZ lengths and cut formulas','port assignment and SFP roles',
-              'failure partitions and garage priority','electrical reference and power conservation','embedded HTML/Canvas data agree','local HTML links exist'],
+              'failure partitions and garage priority','electrical reference and power conservation','REQUIRES_PRIVATE_DEEP_CHECK_CONDUCTOR_NARRATIVE','864 unique conductor scenarios','new gauge results agree with earlier independent comparison','embedded HTML/Canvas data agree','local HTML links exist'],
     'sha256':{name:hashlib.sha256((R/name).read_bytes()).hexdigest() for name in ['data/final-decision.json','atlas.html','house-fiber-atlas.canvas.tsx']}}
 (R/'exports/deep-verification.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
