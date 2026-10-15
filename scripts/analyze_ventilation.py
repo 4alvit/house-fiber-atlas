@@ -43,7 +43,7 @@ options = [
     {"id": "A", "name": "Approved existing HPWH airflow plus passive attic improvements", "status": "baseline", "air_path": ["existing approved source space", "HPWH", "existing approved discharge space"], "intentional_house_attic_air_transfer": False, "notes": "Confirm the existing arrangement first; do not assume its room volume or clearances are adequate."},
     {"id": "B", "name": "Two sealed ducts between attic and HPWH", "status": 'comparison only', "air_path": ["attic pickup", "sealed insulated inlet duct", "HPWH", "sealed insulated outlet duct", "separate attic discharge"], "intentional_house_attic_air_transfer": False, "intentional_net_attic_exhaust": False, "notes": "Not attic ventilation. Requires temperature control, low duct resistance, leakage assessment and condensate disposal. Keep discharge away from pickup."},
     {"id": "C", "name": "Attic intake with HPWH exhaust outdoors", "status": "secondary concept requiring pressure design", "air_path": ["outdoor makeup through attic vents", "attic", "HPWH", "outdoor discharge"], "intentional_house_attic_air_transfer": False, "intentional_net_attic_exhaust": True, "notes": "Runs only on water-heating demand; ceiling leakage may supply part of makeup air. Not a guaranteed attic-cooling system."},
-    {"id": "D", "name": "Closed hydronic attic collector with isolated heat exchanger", "status": 'heat-recovery concept; component selection unresolved', "air_path": [], "intentional_house_attic_air_transfer": False, "notes": "No air crossing. Collector, pump, storage, potable-water separation and HPWH inlet compatibility need independent design."},
+    {"id": "D", "name": "Direct potable attic preheat into original Rheem cold inlet", "status": 'comparison topology; potable-water and inlet compatibility unresolved', "air_path": [], "intentional_house_attic_air_transfer": False, "notes": "Actual mains water traverses attic PEX under supply pressure during a draw. No buffer, heat exchanger or circulation pump. Warm stagnation, peak temperature, bypass protection and HydroBoost inlet compatibility need resolution."},
     {"id": "E", "name": "One duct between attic/outdoors and occupied room via HPWH", "status": "not recommended as the default", "intentional_house_attic_air_transfer": True, "notes": "Creates a pressure and air-quality coupling. A manufacturer-supported exhaust-only fitting does not demonstrate whole-house energy benefit."},
 ]
 air_examples = [{"airflow_cfm": flow, "temperature_difference_k": dt,
@@ -176,8 +176,8 @@ data = {
         "Survey the attic, vents, ceiling leakage, garage separation and actual HPWH location/air path.",
         "For a vented attic, restore balanced low/high passive paths and seal the ceiling before considering powered exhaust.",
         "Verify the existing HPWH baseline and use OEM scheduling where suitable.",
-        'Develop option D with two small insulated hydronic risers.',
-        "Keep option B as a comparison only. Validate storage, potable connection and measured useful heat for option D; retain roof ventilation and safe AP mounting."
+        'Develop option D with two small insulated potable-water risers.',
+        "Keep option B as a comparison only. Resolve warm-potable-water management, HydroBoost inlet compatibility and peak-temperature protection before connecting option D; measure useful delivered heat and retain roof ventilation and safe AP mounting."
     ],
     "constraints": [
         {"id": "passive-first", "source_ids": ["PNNL-FAN", "PNNL-NFA"], "text": "Powered exhaust can draw conditioned air through ceiling leaks and worsen combustion draft. First establish whether the attic is vented or unvented."},
