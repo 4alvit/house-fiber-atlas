@@ -4,20 +4,20 @@
   "direct_preheat_cases": 108,
   "room_routes": 13,
   "source_sha256": {
-    "scripts/analyze_direct_preheat.py": "bdbdfa9c6d9b2173fbe7309950205600403250b99b481e0d5c018fcb31a74552",
-    "scripts/build_thermal_study.py": "156b88c64df0c3797e5e01070f2934496b37cddc99aaedfdabbb3d4944ed82e0",
+    "scripts/analyze_direct_preheat.py": "c91d474e20ec1006a02e99e5929ca96b51fba0e903e6cdfae0ea630512925721",
+    "scripts/build_thermal_study.py": "51e7dcc5b8003d56d8907a4de226b49977b46d25fd22b90b1071319801d458ea",
     "scripts/verify_thermal_study.py": "3f9db62a880e8bcd4eb0de4e8fe358f03fb57a1b1cb133fdc4df274e009ba2e4",
-    "data/direct-potable-preheat.json": "c6e01c06dd875d0476743e8e85336555ca35aae552a500c13f3a62c3e8691d94",
+    "data/direct-potable-preheat.json": "6eed671198adf1eb9f3260689f35d76fb14e87edf5e06b0465bf532b28f1ff3c",
     "exports/direct-potable-preheat.csv": "acec8e364def144187543c206267668243f2790e75aff935a9a0212e7d437fde",
     "data/thermal-layout.json": "b0098aa50d8c374aefd09397d8f396daf17341d273d1ae07e41dc3c37ad094a0",
     "data/room-ventilation-layout.json": "551c1bc9d7fe0a710cbd7dbd1e97e5000caf201621091fc86c00ce6993ff2dde",
-    "data/ventilation-heat-recovery.json": "c37c0a9f255f84d6710c8d5b0c7a799324d31ccb071ce8dafb1c1d3fa81e7e90",
+    "data/ventilation-heat-recovery.json": "9a00539b8ec85133a77c6e276b39303ad1ce10929329344a037b713c0f73add3",
     "source/heat-pump-water-heater.json": "29a6b3065731516f9157dd82f821ada205b5849e8db5d4a501530e69ca518ecf",
     "source/room-ventilator.json": "a509d959487ee353f4748babccd4398da9da8a9550ee6c6a5c5da326530c4651",
-    "source/thermal-design-constraints.json": "86fba00c1d352fcf44c3eef620dc5f0462799892599227f6672badd89ff9f90c",
-    "research/direct-inlet-preheat.md": "82858a764edbee0e0dfb064610d346cb5825884ca392a1b53b21b9baa462b1c7",
+    "source/thermal-design-constraints.json": "4ba45f29a2399b49f150d9baee74a25c1a8210b1d256f6cd16442f580bd3bda8",
+    "research/direct-inlet-preheat.md": "57d87ac81537453a73c1907a5355b6fd7efe138594207ddc4bc11d220586708b",
     "thermal-figures/30-direct-potable-preheat.svg": "2cede28e32542ee97f0adb35a6216b0881593cef903b12d39586000bbe6e6390",
-    "thermal-study.html": "6fc0a4ca6ec7bf41a9e1f8b51e823eb42e6b9a916f51471d954caf6c7352f866",
-    "thermal-study.canvas.tsx": "039a9483b277b580a63c29cf01fbe4c144b4b61d4ced76801b87dc72340a333e"
+    "thermal-study.html": "c0ff01c15264ac52cb0fd2dabfa1ca15d3118cc5712c56f08901611956f995fe",
+    "thermal-study.canvas.tsx": "c079d6815ca4d2cbe7b25554596d9cef7b3ceec51ea415f929c7d33e6ab3ec4d"
   }
 }

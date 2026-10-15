@@ -24,15 +24,19 @@ These losses include one 50 m branch at half total flow plus 20 m of common pipe
 
 At 8 L/min, 150 L passes in 18.75 minutes. Sustaining the reference steady temperature rise throughout that draw transfers **0.285 kWh of heat**. At marginal heat-pump COP 3, that corresponds to **0.095 kWh of avoided heater electricity**. It is not a net daily or annual forecast: actual draw timing, standby water, controls, flushing and upstream pumping are not quantified. No circulation-pump energy is required. UEF is not the marginal COP of a particular draw.
 
-The model tests 25/50/100/200 m, 35/45/55°C, coefficients 3/6/10 and flows 4/8/12 L/min: **108 scenarios**. Greater length increases thermal area, but also increases potable water volume, pressure loss and water age. Thus 100 m remains a geometric comparison, not a demonstrated optimum for potable-water management.
+The model tests 25/50/100/200 m, 35/45/55°C, coefficients 3/6/10 and flows 4/8/12 L/min: **108 scenarios**. Greater length increases thermal area, but also increases potable water volume, pressure loss and water age. Thus 100 m remains a geometric comparison, not a demonstrated optimum for useful heat, pressure loss and actual use.
 
-## Standby water changes both performance and suitability
+## Normal-use turnover and standby temperature
 
 The 100 m active collector holds approximately **22.81 L**, and the rounded common pair adds **4.56 L**: **27.38 L of additional potable water**. At 8 L/min, one nominal volume passes in about 3.42 minutes, assuming the branches share flow as intended. That arithmetic is not proof of complete flushing, disinfection or uniform water age.
 
 If all water in the active collector had warmed from 20 to 45°C, its extra sensible energy would be about **0.657 kWh**. This is an ideal initial inventory, not guaranteed useful delivery. The first draw can therefore be warmer than the steady 21.65°C estimate, and its peak cannot be set from the steady calculation. Transport, mixing, pipe-wall heat and actual temperature history need measurement. At night or in cooler weather the same pipes can cool incoming water instead of preheating it.
 
-This is also the main unresolved potable-water issue. CDC identifies warm water, stagnation and disinfectant depletion as conditions needing control; deliberately warming a long cold-supply path requires a real water-management design. Routine household use alone is not a verified control strategy, especially during absence or seasonal bypass. No automatic flushing interval is invented here. [CDC water monitoring guidance](https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html).
+The owner reports approximately **50 m of existing household piping** and frequent water use, with no expected prolonged stagnation during normal occupancy. This is relevant operating evidence. The study has not established a stagnation problem: pipe length or a 27.38 L inventory alone does not justify that conclusion. Existing pipe diameters, topology and temperatures are unknown, so 50 m cannot be treated as an equal-volume or equal-temperature comparison.
+
+Count water actually passing through the **Rheem inlet branch**, including its factory mixing supply. Unrelated cold-water use, such as a toilet or garden supply, does not renew the proposed collector. For illustration only, 150 L/day through this branch is about **5.48 nominal pipe volumes per day**. That is throughput, not a measured residence-time distribution or a safety threshold; intermittent use and unequal branch flow affect water age. No numerical daily branch use has been supplied.
+
+The material difference from ordinary plumbing is the collector's intended warm temperature. Frequent turnover reduces water age, but it does not by itself establish water quality. Temperature and disinfectant residual also matter. Treat these as proportionate commissioning/operating checks, with an explicit approach for extended absence or a bypassed wet branch, rather than asserting an existing problem or mandating an automatic flushing system solely because the pipe is long. [CDC water monitoring guidance](https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html), [CDC potable-water factors](https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html).
 
 ## The specific Rheem interface
 
@@ -44,14 +48,14 @@ No accepted solar-preheat diagram or maximum preheated-inlet temperature was est
 
 Provide a service route that can restore direct cold supply to the heater. A bypassed attic branch must not become an indefinitely stagnant warm dead leg; its isolation, draining or return-to-service procedure needs to be part of the potable-water design. Likewise, two closed valves must not trap heated water without the required expansion/pressure accommodation. A small expansion vessel, if required by the final hydraulic design, is a pressure-safety component and not a heat-storage buffer.
 
-1. Verify the allowable Rheem inlet arrangement, the potable-water management method and actual supply pressure before selecting the final collector length.
+1. Verify the allowable Rheem inlet arrangement and actual supply pressure. Use actual inlet-branch consumption and temperature, including normal frequent use and longer absences, to choose the final collector length and operating procedure.
 2. Inspect the proposed partition path from both ends. Identify framing, blocking and services; preserve rated separations. Use the selected pipe/insulation/sleeve detail to determine openings.
 3. Mount accessible potable-rated manifolds and continuous branches, with smooth bends and support for expansion. Keep the active collector exposed to attic heat and insulate the common pipes. Coordinate with APs, wiring, ducts and service access.
 4. Install the designed service bypass, pressure/temperature observation points, temperature control and expansion/relief provisions. Actual products and the valve arrangement require a coordinated specification; the schematic is not a complete valve schedule.
 5. Pressure-test, clean and commission the potable system by the selected manufacturers' procedures and applicable requirements before connecting it for use. Verify both branches flow; document isolation, absence and return-to-service procedures.
 6. Measure incoming and outgoing temperature versus draw volume, pressure drop, attic temperature and heater energy. Include the first draw after sun exposure, short draws and cooler periods. Compare equal hot-water service with and without preheat; do not use the warmest initial sample as the sustained result.
 
-For the heat-pump energy comparison, preserve approved Rheem settings and normal hot-water service. The 108-case dataset quantifies the steady component only; it does not release this potable loop for installation while inlet compatibility and water management remain unresolved.
+For the heat-pump energy comparison, preserve approved Rheem settings and normal hot-water service. The 108-case dataset quantifies the steady component only. It neither establishes a stagnation problem nor releases the loop for installation: inlet compatibility, temperature/pressure protection and actual operating conditions still need verification.
 
 ## Reproduction
 

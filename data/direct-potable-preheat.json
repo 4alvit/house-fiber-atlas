@@ -14,6 +14,14 @@
   "heat_exchanger_count": 0,
   "circulation_pump_count": 0,
   "flow_driver": "Water-main pressure during domestic draw",
+  "owner_water_use_context": {
+    "existing_house_pipe_length_m_approx": 50,
+    "normal_use": "Owner reports frequent household water use sufficient to avoid prolonged stagnation in normal service.",
+    "basis": "Owner statement, 15 October 2026; no numeric inlet-branch flow history supplied.",
+    "measured_preheater_branch_l_per_day": null,
+    "interpretation": "Do not diagnose a stagnation problem from pipe length or volume alone. Relevant turnover is water actually passing through the Rheem inlet branch; unrelated cold-water draws do not renew this path.",
+    "remaining_temperature_difference": "The attic collector deliberately warms the potable supply; normal-use turnover, water temperature and extended absence/bypass are separate considerations."
+  },
   "geometry_note": "100 m active reference plus 20 m rounded common pipe; drawn pair is approximately 19.755 m and unmeasured.",
   "assumptions": {
     "nominal_tube_in": "3/4 CTS",
@@ -3069,12 +3077,12 @@
     "all_added_potable_water_l": 27.376857851560377,
     "ideal_active_pipe_energy_above_20c_at_45c_kwh": 0.6567860292244067,
     "limitation": "Finite ideal initial inventory only. Outlet peak, mixing, wall storage, transport, losses and actual hygiene control are not modeled; do not add this bound to a steady curve as a validated draw yield.",
-    "hygiene": "Warm stagnant potable water is an unresolved design constraint. The downstream hot tank does not ensure treatment of the HydroBoost cold mixing branch."
+    "hygiene": "Owner reports frequent normal water use. Pipe length and volume alone do not establish stagnation. Assess actual inlet-branch turnover and attic temperature, with separate absence/bypass behavior. The downstream hot tank does not treat the HydroBoost cold mixing branch."
   },
   "open_items": [
     "Exact potable-rated pipe/fittings and temperature/pressure ratings",
     "Rheem accepted preheated-inlet range and HydroBoost arrangement",
-    "Potable-water hygiene plan including low use, absence, seasonal bypass and return to service",
+    "Confirm inlet-branch turnover and temperature under owner-reported frequent use; define extended absence, bypass and return-to-service behavior",
     "Temperature-limiting/bypass behavior without abandoned warm dead legs or trapped unrelieved heated water",
     "Actual mains pressure and fixture duty after all components"
   ],
@@ -3094,7 +3102,7 @@
   ],
   "source_sha256": {
     "scripts/analyze_attic_hydronics.py": "fea584ced1029fb2d1cf4b0c903cfc6810efacabff035bff63e3b2c6ffcd7565",
-    "source/thermal-design-constraints.json": "86fba00c1d352fcf44c3eef620dc5f0462799892599227f6672badd89ff9f90c"
+    "source/thermal-design-constraints.json": "4ba45f29a2399b49f150d9baee74a25c1a8210b1d256f6cd16442f580bd3bda8"
   },
   "validation": {
     "temperature_bounds": "passed",

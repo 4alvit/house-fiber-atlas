@@ -268,7 +268,7 @@
       "status": "primary owner-selected topology; potable-water and inlet compatibility unresolved",
       "air_path": [],
       "intentional_house_attic_air_transfer": false,
-      "notes": "Actual mains water traverses attic PEX under supply pressure during a draw. No buffer, heat exchanger or circulation pump. Warm stagnation, peak temperature, bypass protection and HydroBoost inlet compatibility need resolution."
+      "notes": "Actual mains water traverses attic PEX under supply pressure during a draw. No buffer, heat exchanger or circulation pump. Owner reports frequent use; pipe length alone does not establish stagnation. Verify inlet-branch turnover/temperature, peak temperature, bypass protection and HydroBoost inlet compatibility."
     },
     {
       "id": "E",

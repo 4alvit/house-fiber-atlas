@@ -14,8 +14,16 @@
   "attic_ventilation_still_in_scope": true,
   "buffer_volume_selected_l": 0,
   "buffer_volume_note": "Owner excludes additional storage. Earlier 50/100/200/300 L cases are historical comparisons only.",
-  "potable_connection_status": "Preheated potable supply into original Rheem cold inlet; exact allowable inlet range, hygiene and temperature-limit arrangement unresolved.",
+  "potable_connection_status": "Preheated potable supply into original Rheem cold inlet; allowable inlet range and temperature-limit arrangement unresolved. Frequent normal use is owner-reported; no stagnation problem is established by this study.",
   "heat_exchanger_count": 0,
   "circulation_pump_count": 0,
-  "flow_driver": "Mains pressure during water draw"
+  "flow_driver": "Mains pressure during water draw",
+  "owner_water_use_context": {
+    "existing_house_pipe_length_m_approx": 50,
+    "normal_use": "Owner reports frequent household water use sufficient to avoid prolonged stagnation in normal service.",
+    "basis": "Owner statement, 15 October 2026; no numeric inlet-branch flow history supplied.",
+    "measured_preheater_branch_l_per_day": null,
+    "interpretation": "Do not diagnose a stagnation problem from pipe length or volume alone. Relevant turnover is water actually passing through the Rheem inlet branch; unrelated cold-water draws do not renew this path.",
+    "remaining_temperature_difference": "The attic collector deliberately warms the potable supply; normal-use turnover, water temperature and extended absence/bypass are separate considerations."
+  }
 }
