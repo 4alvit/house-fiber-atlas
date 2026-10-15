@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+*.tfstate*
+.terraform/
+*.tfplan
+*.tfvars
+*.tfvars.json
+.env*
+
+.qa-node/

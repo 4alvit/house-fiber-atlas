@@ -1,0 +1,13 @@
+room,name,bounding_width_m,bounding_depth_m,polygon_area_m2,basis
+B1,Дальняя спальня,3.006,3.675,11.049,traced interior polygon; bounding box is not every wall length; not field survey
+B2,Вторая спальня,3.166,5.053,14.653,traced interior polygon; bounding box is not every wall length; not field survey
+B3,Студия,3.166,4.822,13.205,traced interior polygon; bounding box is not every wall length; not field survey
+K,Кухня,2.976,4.311,12.833,traced interior polygon; bounding box is not every wall length; not field survey
+BA1,Малая ванная,1.711,1.73,2.961,traced interior polygon; bounding box is not every wall length; not field survey
+BA2,Ванная,2.976,1.485,4.42,traced interior polygon; bounding box is not every wall length; not field survey
+H,Коридор,1.126,7.228,6.96,traced interior polygon; bounding box is not every wall length; not field survey
+D,Столовая,4.035,4.196,16.931,traced interior polygon; bounding box is not every wall length; not field survey
+E,Вход,1.757,1.302,2.287,traced interior polygon; bounding box is not every wall length; not field survey
+L,Зал,4.648,5.122,22.241,traced interior polygon; bounding box is not every wall length; not field survey
+DK,Задний порч,1.698,1.981,3.363,traced interior polygon; bounding box is not every wall length; not field survey
+P,Передний порч,1.398,1.662,2.324,traced interior polygon; bounding box is not every wall length; not field survey

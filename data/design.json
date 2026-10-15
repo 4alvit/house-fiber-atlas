@@ -1,0 +1,291 @@
+{
+  "name": "House Fiber Atlas",
+  "version": 1,
+  "user_confirmed": {
+    "porch": "front entry",
+    "five_ap_rooms": [
+      "B1",
+      "B2",
+      "B3",
+      "K",
+      "L"
+    ],
+    "living_ap_also_serves": "D (coverage must be measured)"
+  },
+  "parameters": {
+    "attic_cable_y_m": 3.0,
+    "switch_y_m": 1.4,
+    "ceiling_y_m": 2.7,
+    "route_allowance_fraction": 0.15,
+    "copper_slack_switch_m": 1.5,
+    "copper_slack_endpoint_m": 0.5,
+    "fiber_slack_house_m": 3.0,
+    "fiber_slack_shed_m": 3.0,
+    "yard_depth_m": 7.0,
+    "yard_below_upper_floor_m": 2.86,
+    "yard_elevation_basis": "independent design assumption, not a measured floor alignment; source display yard uses -1.8m",
+    "duct_depth_below_yard_m": 0.3,
+    "duct_depth_basis": "modeling placeholder, not prescribed trench depth"
+  },
+  "candidates": [
+    {
+      "id": "V1",
+      "name": "Шкаф студии · сухая задняя стенка",
+      "x": 0.81,
+      "y": 1.4,
+      "z": 9.0443,
+      "preferred": true,
+      "basis": "North niche partition adjoining B2, rather than east BA1 wet wall. Reconfigure wardrobe backing."
+    },
+    {
+      "id": "V2",
+      "name": "Вторая спальня · перегородка у TV",
+      "x": 3.37597,
+      "y": 1.4,
+      "z": 6.9,
+      "preferred": false,
+      "basis": "East B2 partition before door D02; access from bedroom, keep panel clear of TV, grille and door"
+    },
+    {
+      "id": "V3",
+      "name": "Студия · перегородка у входа",
+      "x": 3.37597,
+      "y": 1.4,
+      "z": 11.45,
+      "preferred": false,
+      "basis": "East B3 partition shared with dining room (not hall); furniture/access constraint"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "E01",
+      "name": "Розетка между окнами",
+      "room": "B1",
+      "x": 4.55,
+      "y": 0.35,
+      "z": 0.5,
+      "kind": "socket",
+      "anchor": [
+        4.55,
+        0.5
+      ],
+      "basis": "NE corner between perpendicular W01/W02, not a flat wall midpoint"
+    },
+    {
+      "id": "E02",
+      "name": "Камера переднего порча",
+      "room": "P",
+      "x": 1.411,
+      "y": 2.45,
+      "z": 14.147,
+      "kind": "camera",
+      "anchor": [
+        1.67,
+        14.147
+      ],
+      "basis": "front_porch.py mounting area, height proposed; external final tail included"
+    },
+    {
+      "id": "E03",
+      "name": "Камера окон зала",
+      "room": "L",
+      "x": 4.0065,
+      "y": 2.3,
+      "z": 20.595,
+      "kind": "camera",
+      "anchor": [
+        4.0065,
+        20.595
+      ],
+      "basis": "central bay axis; exact window pier / mounting position still to confirm"
+    },
+    {
+      "id": "E04",
+      "name": "Телевизор в зале",
+      "room": "L",
+      "x": 5.69,
+      "y": 1.5,
+      "z": 17.82,
+      "kind": "tv",
+      "anchor": [
+        5.69,
+        17.82
+      ],
+      "basis": "existing inventory X/Z, proposed outlet height"
+    },
+    {
+      "id": "E05",
+      "name": "Телевизор во второй спальне",
+      "room": "B2",
+      "x": 3.254,
+      "y": 1.5,
+      "z": 5.95,
+      "kind": "tv",
+      "anchor": [
+        3.254,
+        5.95
+      ],
+      "basis": "existing inventory X/Z, proposed outlet height"
+    },
+    {
+      "id": "E06",
+      "name": "Телевизор в студии",
+      "room": "B3",
+      "x": 0.235,
+      "y": 1.7,
+      "z": 12.93,
+      "kind": "tv",
+      "anchor": [
+        0.235,
+        12.93
+      ],
+      "basis": "existing inventory X/Z, proposed outlet height"
+    },
+    {
+      "id": "E07",
+      "name": "Zigbee в коридоре",
+      "room": "H",
+      "x": 3.83,
+      "y": 2.65,
+      "z": 7.68,
+      "kind": "iot",
+      "anchor": [
+        3.83,
+        7.68
+      ],
+      "basis": "ceiling before B2 door; Ethernet/PoE capability unconfirmed"
+    },
+    {
+      "id": "E08",
+      "name": "Samsung в коридоре",
+      "room": "H",
+      "x": 4.05,
+      "y": 2.65,
+      "z": 7.68,
+      "kind": "iot",
+      "anchor": [
+        4.05,
+        7.68
+      ],
+      "basis": "near B2 door; exact product and power unconfirmed"
+    },
+    {
+      "id": "E09",
+      "name": "Резервная точка в коридоре",
+      "room": "H",
+      "x": 3.64,
+      "y": 2.65,
+      "z": 7.68,
+      "kind": "reserve",
+      "anchor": [
+        3.64,
+        7.68
+      ],
+      "basis": "cable reserved; RF disabled during normal operation"
+    },
+    {
+      "id": "A1",
+      "name": "Mist AP63 — Дальняя спальня",
+      "room": "B1",
+      "x": 3.0607,
+      "y": 3.0,
+      "z": 1.9724,
+      "kind": "ap",
+      "anchor": [
+        3.0607,
+        1.9724
+      ],
+      "basis": "room polygon centroid; proposed attic support plane, height not surveyed"
+    },
+    {
+      "id": "A2",
+      "name": "Mist AP63 — Вторая спальня",
+      "room": "B2",
+      "x": 1.6699,
+      "y": 3.0,
+      "z": 6.2632,
+      "kind": "ap",
+      "anchor": [
+        1.6699,
+        6.2632
+      ],
+      "basis": "room polygon centroid; proposed attic support plane, height not surveyed"
+    },
+    {
+      "id": "A3",
+      "name": "Mist AP63 — Студия",
+      "room": "B3",
+      "x": 1.6271,
+      "y": 3.0,
+      "z": 11.8002,
+      "kind": "ap",
+      "anchor": [
+        1.6271,
+        11.8002
+      ],
+      "basis": "room polygon centroid; proposed attic support plane, height not surveyed"
+    },
+    {
+      "id": "A4",
+      "name": "Mist AP63 — Кухня",
+      "room": "K",
+      "x": 5.9846,
+      "y": 3.0,
+      "z": 7.2945,
+      "kind": "ap",
+      "anchor": [
+        5.9846,
+        7.2945
+      ],
+      "basis": "room polygon centroid; proposed attic support plane, height not surveyed"
+    },
+    {
+      "id": "A5",
+      "name": "Mist AP63 — Зал",
+      "room": "L",
+      "x": 3.9119,
+      "y": 3.0,
+      "z": 18.0087,
+      "kind": "ap",
+      "anchor": [
+        3.9119,
+        18.0087
+      ],
+      "basis": "room polygon centroid; proposed attic support plane, height not surveyed"
+    }
+  ],
+  "fiber": {
+    "exit_xz": [
+      4.55,
+      0.0
+    ],
+    "house_drop_xz": [
+      4.55,
+      -0.2
+    ],
+    "waypoints_xz": [
+      [
+        4.55,
+        -0.2
+      ],
+      [
+        3.5,
+        -0.2
+      ],
+      [
+        3.5,
+        -5.0
+      ],
+      [
+        4.53,
+        -5.0
+      ]
+    ],
+    "shed_switch_xz": [
+      4.53,
+      -5.5
+    ],
+    "shed_switch_above_yard_m": 1.4,
+    "basis": "Proposed protected perimeter/central-clear-lane duct, through provisional gap between play and solar zones; utility survey mandatory before routing. Outdoor ground geometry unmeasured."
+  }
+}

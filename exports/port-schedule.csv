@@ -1,0 +1,27 @@
+port,endpoint,name,note
+1,A1,Mist AP63 — Дальняя спальня,2.5GbE PoE; validate negotiated mode
+2,A2,Mist AP63 — Вторая спальня,2.5GbE PoE; validate negotiated mode
+3,A3,Mist AP63 — Студия,2.5GbE PoE; validate negotiated mode
+4,A4,Mist AP63 — Кухня,2.5GbE PoE; validate negotiated mode
+5,A5,Mist AP63 — Зал,2.5GbE PoE; validate negotiated mode
+6,E01,Розетка между окнами,PoE only if endpoint supports it
+7,E02,Камера переднего порча,PoE only if endpoint supports it
+8,E03,Камера окон зала,PoE only if endpoint supports it
+9,E04,Телевизор в зале,PoE only if endpoint supports it
+10,E05,Телевизор во второй спальне,PoE only if endpoint supports it
+11,E06,Телевизор в студии,PoE only if endpoint supports it
+12,E07,Zigbee в коридоре,PoE only if endpoint supports it
+13,E08,Samsung в коридоре,PoE only if endpoint supports it
+14,E09,Резервная точка в коридоре,PoE only if endpoint supports it
+15,SPARE,Резерв,
+16,SPARE,Резерв,
+17,SPARE,Резерв,
+18,SPARE,Резерв,
+19,SPARE,Резерв,
+20,SPARE,Резерв,
+21,SPARE,Резерв,
+22,SPARE,Резерв,
+23,SPARE,Резерв,
+24,SPARE,Резерв,
+SFP+1,SHED,Оптика до шеда,10GBASE-LR OS2 duplex
+SFP+2,SPARE,Резерв,

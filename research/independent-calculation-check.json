@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "42/42 cable attic paths independently inside footprint and shortest via separate pure-Python visibility implementation; maximum length deviation 0m.",
+    "3/3 fiber indoor attic paths independently shortest and contained.",
+    "Unconstrained Euclidean geometric median =(3.709849777,7.795980626); total geometric copper 103.175415409m. All endpoint rays visible: True. Grid result 103.217450855m exceeds continuous optimum by 0.042035447m; grid claim is accurately qualified.",
+    "All three sum totals, 15% allowance, 2m per copper run slack, integer cut rounding and maximum cut lengths recompute correctly."
+  ],
+  "euclidean_median_xz_m": [
+    3.709849776603352,
+    7.795980626415075
+  ],
+  "continuous_min_geometric_copper_m": 103.17541540883693,
+  "median_rays_visible": true,
+  "max_shortest_path_error_m": 0
+}

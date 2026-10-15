@@ -1,0 +1,15 @@
+{
+  "date_local": "2026-10-14",
+  "routes": 42,
+  "fiber_routes": 3,
+  "figures": 8,
+  "figure_formats": [
+    "SVG",
+    "PNG"
+  ],
+  "accounting": "passed",
+  "route_containment": "passed within assumed footprint",
+  "portable_html": "passed, embedded SVG/data, no external requests",
+  "independent_shortest_path_review": "research/independent-calculation-check.json",
+  "limitations": "No physical survey, construction clearance or RF coverage test performed"
+}

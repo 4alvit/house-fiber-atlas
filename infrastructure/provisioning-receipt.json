@@ -1,0 +1,55 @@
+{
+  "verified_at": "2026-10-14T20:58:03.010548-07:00",
+  "repository": {
+    "full_name": "4alvit/house-fiber-atlas",
+    "url": "https://github.com/4alvit/house-fiber-atlas",
+    "ssh_remote": "git@github.com:4alvit/house-fiber-atlas.git",
+    "id": 1420142905,
+    "visibility": "private",
+    "private": true,
+    "vulnerability_alerts": true,
+    "dependabot_security_updates": true
+  },
+  "provisioner": {
+    "terraform_version": "1.15.7",
+    "github_provider_version": "6.13.0",
+    "source_root": "/Users/vmedvedev/victron/terraform-github-4alvit/stacks/house-fiber-atlas-repository",
+    "source_sha256": "57908eabc15440bbfeda841456711d5cbac4d3f0d1d275aff69e5d71bf642bf9",
+    "source_commit": "e3369fd15fef5ed71955bcff03e26dc1f745bc0d",
+    "source_branch": "codex/house-fiber-atlas-repository",
+    "source_pull_request": "https://github.com/4alvit/terraform-github-4alvit/pull/72",
+    "source_publication": "Pushed to dedicated branch; draft PR open. Main rejected direct push because required status checks were expected."
+  },
+  "state_owner": {
+    "organization": "victron-venus",
+    "workspace": "github-house-fiber-atlas-repository",
+    "workspace_id": "ws-cgppSpCMt39AC9Vw",
+    "execution_mode": "local",
+    "auto_apply": false,
+    "independent_stack": true
+  },
+  "plan": {
+    "create": 3,
+    "update": 0,
+    "delete": 0,
+    "import": 0,
+    "complete_untargeted_plan": true
+  },
+  "apply": {
+    "added": 3,
+    "changed": 0,
+    "destroyed": 0,
+    "applied_saved_plan": true
+  },
+  "verification": {
+    "terraform_fmt": "passed",
+    "terraform_validate": "passed",
+    "post_apply_untargeted_plan_detailed_exitcode": 0,
+    "github_repository_api": "private=true, visibility=private",
+    "github_alerts_api_status": 204,
+    "github_automated_security_fixes_api_enabled": true,
+    "infrastructure_repository_ci": "bash scripts/ci.sh: passed (format/schema, 12 governance tests, provider owner fixtures, 4 public-security tests, tflint)"
+  },
+  "known_warning": "Provider 6.x organization argument is deprecated; retained together with owner per existing owner-precedence protection.",
+  "scope": "Only this new repository and its two security settings are managed in this new independent workspace. Canonical personal-account state was not initialized or modified."
+}
