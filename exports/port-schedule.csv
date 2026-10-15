@@ -13,15 +13,15 @@ port,endpoint,name,note
 12,E07,Zigbee в коридоре,PoE only if endpoint supports it
 13,E08,Samsung в коридоре,PoE only if endpoint supports it
 14,E09,Резервная точка в коридоре,PoE only if endpoint supports it
-15,SPARE,Резерв,
-16,SPARE,Резерв,
-17,SPARE,Резерв,
-18,SPARE,Резерв,
+15,G01,Датчик уровня воды · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified
+16,G02,Счётчик Victron · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified
+17,G03,Vue3 ESPHome · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified
+18,G04,Камера гаража → ворота,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified
 19,SPARE,Резерв,
 20,SPARE,Резерв,
 21,SPARE,Резерв,
 22,SPARE,Резерв,
 23,SPARE,Резерв,
 24,SPARE,Резерв,
-SFP+1,SHED,Оптика до шеда,10G BiDi on strand B; complementary pair; exact modules unverified
+SFP+1,SHED,Оптика до шеда,Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP
 SFP+2,SPARE,Резерв,

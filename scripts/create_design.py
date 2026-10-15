@@ -27,21 +27,23 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'front entry
 {'id':'V3','name':'Студия · перегородка у входа','x':3.37597,'y':1.4,'z':11.45,'preferred':False,'basis':'East B3 partition shared with dining room (not hall); furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':[4.55,0.0],'house_drop_xz':[4.55,-.20],'waypoints_xz':[[4.55,-.20],[3.50,-.20],[3.50,-5.00],[4.53,-5.00]],'shed_switch_xz':[4.53,-5.50],'shed_switch_above_yard_m':1.4,'basis':'Proposed protected perimeter/central-clear-lane duct, through provisional gap between play and solar zones; utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
-d['version']=2
+d['version']=3
 d['user_confirmed'].update({
  'att_input':'fiber directly into gateway',
  'fiber_strands_available':2,
- 'purchased_lan_optics':'single-strand 10G; exact complementary Tx/Rx pair unverified',
+ 'purchased_lan_optics':'user reports a purchased single-strand 10G pair, still unidentified; Amazon order B0DYSC8Y68 is a 1.25G BiDi SFP pair and does not establish 10G capability',
  'shed_equipment':['AT&T gateway with original optical termination','h3 OpenWrt EdgeRouter 4','Synology','LAN switch','sixth Mist AP']})
 d['fiber'].update({
  'calculation_scope':'house LAN switch to shed LAN switch; NOT full AT&T service extension',
  'strands':[{'id':'A','service':'AT&T PON','termination':'original AT&T optical module and gateway in shed','active_ethernet_optics':False},
-            {'id':'B','service':'10G Ethernet LAN','termination':'complementary purchased BiDi pair in switch SFP+ ports','active_ethernet_optics':True}],
+            {'id':'B','service':'10G Ethernet LAN','termination':'10G design target requires a verified complementary SFP+ BiDi pair; purchased Amazon B0DYSC8Y68 pair is 1.25G, user-reported 10G pair remains unidentified','active_ethernet_optics':True}],
  'spare_strands':0,
  'att_feeder_length_m':None,
  'att_feeder_basis':'current demarc location and path to shared outdoor duct unknown; field measure separately',
  'connector_status':'verify exact types/polish; do not directly mate APC and UPC',
- 'redundancy':'two services share cable/duct, not redundant paths'})
+ 'redundancy':'two services share cable/duct, not redundant paths',
+ 'inventory_reference':'data/inventory.json',
+ 'ten_gigabit_optics_verified':False})
 d['shed']={
  'router':{'name':'h3','model':'EdgeRouter 4','software':'OpenWrt','physical_port_limit_gbps':1},
  'gateway_model':None,'synology_model':None,'synology_nic_gbps':None,
@@ -53,7 +55,7 @@ d['shed']={
                  {'id':'S02','from':'h3 LAN','to':'shed switch LAN','length_m':None},
                  {'id':'S03','from':'Synology NIC','to':'shed switch LAN','length_m':None},
                  {'id':'S04','from':'A6 Mist PoE','to':'shed switch PoE LAN','length_m':None}],
- 'local_length_basis':'rack/device layout and penetrations not surveyed; excluded from 168m house copper total'}
+ 'local_length_basis':'rack/device layout and penetrations not surveyed; excluded from house-switch copper totals'}
 d['sensing']={
  'source':'ruview-home-sensing local records read 2026-10-14; not a live status check',
  'receiver_type':'ESP32-S3, 2.4GHz associated-only, single receive stream, 64 LLTF I/Q pairs',
@@ -64,4 +66,30 @@ d['sensing']={
  'new_receiver':'recommended for simultaneous additional link; location to qualify, not installed by this task',
  'polarization':'unverified; compare controlled mounting orientations',
  'recognition_status':'experimental; no claimed improvement or qualified fall/posture/position detection'}
+# Coordinates below remain provisional. The grouping and camera direction, not
+# the surveyed position of the panel or a clear wall cavity, were confirmed.
+garage=json.loads((r/'source/garage-context.json').read_text())
+garage['risks']=[
+ 'Device grouping at the entrance panel and deep camera direction are user-confirmed; exact coordinates and heights remain approximate'
+ if 'Requested sensor/meter/monitor locations are unknown' in risk else risk
+ for risk in garage['risks']]
+selected=next(s for s in garage['scenarios'] if s['id']==garage['selected_scenario'])
+garage['selected_endpoints']=selected['endpoints']
+d['garage']=garage
+d['user_confirmed'].update({'garage_under_living':True,'garage_independent_copper_runs':4,'garage_switch':False,
+ 'garage_device_grouping':'water-level converter, Victron meter and Vue3 ESPHome at one panel near entrance',
+ 'garage_camera':'deep in garage, facing vehicle gates',
+ 'garage_coordinates':'provisional; entry interpreted as west pedestrian entry, not surveyed'})
+names={'G01':'Датчик уровня воды · Ethernet','G02':'Счётчик Victron · Ethernet',
+       'G03':'Vue3 ESPHome · Ethernet','G04':'Камера гаража → ворота'}
+for e in ends:e['floor']='upper'
+for e in selected['endpoints']:
+ x,y,z=e['position_xyz_upper_m']
+ endpoint=point(e['id'],names[e['id']],'G',x,y,z,'camera' if e['id']=='G04' else 'iot',basis=e['basis'])
+ endpoint.update(floor='garage',routing='wall_riser_and_garage_perimeter',
+                 garage_lane_entry_xz=e['ceiling_lane_entry_xz_m'],
+                 height_above_garage_floor_m=e['height_above_garage_floor_m'],
+                 location_status=e['location_status'])
+ if 'aim_reference' in e:endpoint['aim_reference']=e['aim_reference']
+ ends.append(endpoint)
 (r/'data/design.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')

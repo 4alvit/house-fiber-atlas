@@ -1,15 +1,21 @@
 {
   "date_local": "2026-10-14",
-  "routes": 42,
+  "design_version": 3,
+  "routes": 54,
+  "garage_routes": 12,
+  "garage_riser_alternatives": 48,
+  "independent_route_cost_checks": "all 54 selected and 48 alternative routes; all optimization grid points",
+  "grid_points_checked": 3007,
   "fiber_routes": 3,
-  "figures": 9,
+  "figures": 10,
   "figure_formats": [
     "SVG",
     "PNG"
   ],
   "accounting": "passed",
-  "route_containment": "passed within assumed footprint",
+  "route_containment": "attic paths and garage ceiling perimeter paths passed within assumed geometry; wall transitions checked separately",
+  "garage_routing": "four independent cables; best full route among four aligned-wall risers; both perimeter arcs considered",
   "portable_html": "passed, embedded SVG/data, no external requests",
-  "independent_shortest_path_review": "research/independent-calculation-check.json",
-  "limitations": "No physical survey, construction clearance or RF coverage test performed"
+  "prior_upper_only_review": "research/independent-calculation-check.json (historical 14-endpoint model)",
+  "limitations": "No physical survey, empty wall cavity, construction clearance, equipment port compatibility or RF coverage test performed"
 }

@@ -1,15 +1,16 @@
 {
   "date_local": "2026-10-14",
-  "html_browser": "Codex in-app browser, native narrow viewport",
-  "default_v1": "168m copper /36.9m fiber /19m longest rendered",
-  "switch_to_v2": "158m /33.6m /21m rendered",
-  "select_E01": "6.51m attic +1.60m up +2.65m down rendered",
-  "allowance_20_percent": "V2 recalculated to164m /34.8m /22m",
-  "canvas_typescript": "strict TypeScript check passed against installed cursor/canvas SDK",
-  "static_figures": "new figures08 and09 plus updated04 and05 inspected; prior01-03/06-07 unchanged except SVG metadata",
-  "physical_tests": "not performed; no existing network or RuView configuration changed",
-  "design_version": 2,
-  "new_topology": "two distinct strands A=PON, B=10G BiDi verified in rendered browser text",
-  "switch_to_v3": "162m copper /38.8m LAN fiber /20m longest rendered",
-  "technical_review": "second agent reviewed topology/rates/thermal and found no material errors"
+  "design_version": 3,
+  "html_browser": "Codex in-app browser, narrow native viewport",
+  "default_v1": "245 m copper / 36.9 m LAN fiber route / 20 m longest; 18 rows rendered",
+  "switch_to_v3": "226 m copper / 38.8 m LAN fiber route / 20 m longest rendered",
+  "select_G04_v3": "1.60 m rise + 4.88 m attic + GNE 3.41 m shaft + 2.06 m lower horizontal + 0.05 m final drop rendered",
+  "allowance_16_percent_v3": "226 m rounded copper / 39.1 m LAN fiber route / 20 m longest rendered; restored to 15 percent and V1/all lines",
+  "layers": "Upper plan draws attic paths to risers; garage draws lower level independently. Four lower routes and grouped panel labels present.",
+  "inventory": "Five direct Amazon product links rendered; 305 m OS2 steel armor/UPC, CCA exclusion and unverified 10G pair visible",
+  "power": "House PoE and shed/server backup dependencies; Vue3/Victron not assumed powered by Ethernet; Vue3 native RJ45/config caveat rendered",
+  "browser_console_errors": [],
+  "canvas_typescript": "Strict TypeScript passed against installed cursor/canvas SDK; managed/repo copies match",
+  "static_figures": "Figures 02,03,08,10 visually inspected; corrected overlapping direction label in10 and grouped G01–03 label in07",
+  "physical_tests": "Not performed. No network, RuView or electrical configuration changed."
 }

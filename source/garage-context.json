@@ -1,0 +1,515 @@
+{
+  "schema": "house-fiber-atlas.garage-context.v1",
+  "source": {
+    "files": [
+      "home-floorplan-3d/floor_ground.py",
+      "home-floorplan-3d/floor_upper.py",
+      "home-floorplan-3d/build.py",
+      "home-floorplan-3d/ground/inventory-template.json"
+    ],
+    "garage_under_living": "user_confirmed",
+    "source_device_inventory": "ground inventory items empty; requested device locations absent",
+    "no_live_access": true,
+    "user_update": "Three wired devices co-located at one panel near garage entrance; camera deep in garage aimed at vehicle gates. Exact coordinates still unmeasured."
+  },
+  "frame": "Metres; X/Z shared plan datums; +Y up; upper finished floor Y=0; no geographic north established",
+  "elevations": {
+    "garage_floor_y_upper_m": -2.86,
+    "garage_ceiling_service_height_m": 2.45,
+    "garage_ceiling_service_y_upper_m": -0.4099999999999997,
+    "attic_y_upper_m": 3.0,
+    "storey_rise_status": "2.86m model assumption, not measured; user confirmation of overlap does not confirm height",
+    "service_plane_status": "proposed 2.45m above garage floor, 0.25m below modeled2.70m ceiling"
+  },
+  "garage_polygon_xz_m": [
+    [
+      1.7412637583892618,
+      13.487400000000001
+    ],
+    [
+      7.4089771863117875,
+      13.487400000000001
+    ],
+    [
+      7.4089771863117875,
+      15.317806626506025
+    ],
+    [
+      6.276117870722434,
+      15.317806626506025
+    ],
+    [
+      6.276117870722434,
+      20.05601720930233
+    ],
+    [
+      5.343174904942965,
+      20.05601720930233
+    ],
+    [
+      5.343174904942965,
+      19.58103720930233
+    ],
+    [
+      2.642878523489933,
+      19.58103720930233
+    ],
+    [
+      2.642878523489933,
+      20.05601720930233
+    ],
+    [
+      1.7412637583892618,
+      20.05601720930233
+    ]
+  ],
+  "living_polygon_xz_m": [
+    [
+      1.681375257731959,
+      15.494000000000002
+    ],
+    [
+      6.329325581395349,
+      15.494000000000002
+    ],
+    [
+      6.329325581395349,
+      16.83658004750594
+    ],
+    [
+      5.808527131782945,
+      16.83658004750594
+    ],
+    [
+      5.808527131782945,
+      18.777115914489315
+    ],
+    [
+      6.329325581395349,
+      18.777115914489315
+    ],
+    [
+      6.329325581395349,
+      20.108413776722095
+    ],
+    [
+      5.785883720930233,
+      20.108413776722095
+    ],
+    [
+      5.785883720930233,
+      20.616112114014257
+    ],
+    [
+      2.2331051546391754,
+      20.616112114014257
+    ],
+    [
+      2.2331051546391754,
+      20.108413776722095
+    ],
+    [
+      1.681375257731959,
+      20.108413776722095
+    ]
+  ],
+  "garage_perimeter_ceiling_lane_xz_m": [
+    [
+      1.821263758389262,
+      13.567400000000001
+    ],
+    [
+      7.328977186311787,
+      13.567400000000001
+    ],
+    [
+      7.328977186311787,
+      15.237806626506025
+    ],
+    [
+      6.196117870722434,
+      15.237806626506025
+    ],
+    [
+      6.196117870722434,
+      19.97601720930233
+    ],
+    [
+      5.423174904942965,
+      19.97601720930233
+    ],
+    [
+      5.423174904942965,
+      19.501037209302332
+    ],
+    [
+      2.5628785234899327,
+      19.501037209302332
+    ],
+    [
+      2.5628785234899327,
+      19.97601720930233
+    ],
+    [
+      1.821263758389262,
+      19.97601720930233
+    ]
+  ],
+  "lane_inset_m": 0.08,
+  "lane_status": "Conceptual shortest clockwise/counterclockwise perimeter lane, not a surveyed raceway; front path follows garage-door header, keep clear of moving hardware",
+  "risers": [
+    {
+      "id": "GW",
+      "name": "West living/garage wall shaft",
+      "shaft_xz_m": [
+        1.62,
+        16.65
+      ],
+      "attic_anchor_xz_m": [
+        1.62,
+        16.65
+      ],
+      "garage_ceiling_entry_xz_m": [
+        1.821263758389262,
+        16.65
+      ],
+      "nominal_horizontal_wall_tail_m": 0.2012637583892618,
+      "shared_wall_overlap_bounds_xz_m": [
+        1.554343624161074,
+        16.322453488372094,
+        1.681375257731959,
+        20.243800000000004
+      ],
+      "basis": "Within overlapping west-wall traces; starts south of ground stair/access opening. Clear cavity, studs and fire separation unverified."
+    },
+    {
+      "id": "GE",
+      "name": "East front living/garage wall shaft",
+      "shaft_xz_m": [
+        6.38,
+        19.0
+      ],
+      "attic_anchor_xz_m": [
+        6.38,
+        19.0
+      ],
+      "garage_ceiling_entry_xz_m": [
+        6.196117870722434,
+        19.0
+      ],
+      "nominal_horizontal_wall_tail_m": 0.1838821292775661,
+      "shared_wall_overlap_bounds_xz_m": [
+        6.329325581395349,
+        18.777115914489315,
+        6.4538212927756655,
+        20.108413776722095
+      ],
+      "basis": "Southern solid east-wall segment beyond upper fireplace recess; avoids falsely aligning middle east garage wall with upper recess. Actual flues, wiring and structure unverified."
+    },
+    {
+      "id": "GNE",
+      "name": "Back-east dining/garage-lobby wall shaft",
+      "shaft_xz_m": [
+        7.54,
+        14.0
+      ],
+      "attic_anchor_xz_m": [
+        7.54,
+        14.0
+      ],
+      "garage_ceiling_entry_xz_m": [
+        7.328977186311787,
+        14.0
+      ],
+      "nominal_horizontal_wall_tail_m": 0.21102281368821263,
+      "shared_wall_overlap_bounds_xz_m": [
+        7.472817829457364,
+        13.487400000000001,
+        7.597787072243346,
+        15.317806626506025
+      ],
+      "basis": "Aligned upper dining east and rear garage/lobby east wall; shortest useful access to deep/north camera in this scenario; wall cavity unverified."
+    },
+    {
+      "id": "GE-N",
+      "name": "North living/garage east wall shaft",
+      "shaft_xz_m": [
+        6.38,
+        16.0
+      ],
+      "attic_anchor_xz_m": [
+        6.38,
+        16.0
+      ],
+      "garage_ceiling_entry_xz_m": [
+        6.196117870722434,
+        16.0
+      ],
+      "nominal_horizontal_wall_tail_m": 0.1838821292775661,
+      "shared_wall_overlap_bounds_xz_m": [
+        6.329325581395349,
+        15.494000000000002,
+        6.4538212927756655,
+        16.83658004750594
+      ],
+      "basis": "Northern east-wall alignment before the living fireplace recess. Dense nearby HVAC/heater region; verify actual cavity and clearances."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "confirmed_grouped_panel_and_deep_camera",
+      "status": "selected provisional coordinates incorporating user-confirmed grouping and camera direction",
+      "entry_interpretation": "west pedestrian entry A02 assumed; actual panel coordinate unmeasured",
+      "endpoints": [
+        {
+          "id": "G01",
+          "name": "Water-level Ethernet converter at common panel",
+          "position_xyz_upper_m": [
+            1.8,
+            -1.36,
+            16.5
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            1.821263758389262,
+            16.5
+          ],
+          "horizontal_endpoint_tail_m": 0.021263758389261866,
+          "location_status": "device grouping user-confirmed; exact common RJ45 handoff point provisional",
+          "basis": "One common panel near garage entrance. Assumes west pedestrian entry A02, handoff just south of opening; if entrance means vehicle gates or north lobby doorway, revise point. Three distinct cable runs/ports, not one shared Ethernet line."
+        },
+        {
+          "id": "G02",
+          "name": "Victron meter Ethernet at common panel",
+          "position_xyz_upper_m": [
+            1.8,
+            -1.36,
+            16.5
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            1.821263758389262,
+            16.5
+          ],
+          "horizontal_endpoint_tail_m": 0.021263758389261866,
+          "location_status": "device grouping user-confirmed; exact common RJ45 handoff point provisional",
+          "basis": "One common panel near garage entrance. Assumes west pedestrian entry A02, handoff just south of opening; if entrance means vehicle gates or north lobby doorway, revise point. Three distinct cable runs/ports, not one shared Ethernet line."
+        },
+        {
+          "id": "G03",
+          "name": "Vue3 ESPHome Ethernet at common panel",
+          "position_xyz_upper_m": [
+            1.8,
+            -1.36,
+            16.5
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            1.821263758389262,
+            16.5
+          ],
+          "horizontal_endpoint_tail_m": 0.021263758389261866,
+          "location_status": "device grouping user-confirmed; exact common RJ45 handoff point provisional",
+          "basis": "One common panel near garage entrance. Assumes west pedestrian entry A02, handoff just south of opening; if entrance means vehicle gates or north lobby doorway, revise point. Three distinct cable runs/ports, not one shared Ethernet line."
+        },
+        {
+          "id": "G04",
+          "name": "Deep garage camera facing vehicle gates",
+          "position_xyz_upper_m": [
+            6.0,
+            -0.46,
+            13.65
+          ],
+          "height_above_garage_floor_m": 2.4,
+          "ceiling_lane_entry_xz_m": [
+            6.0,
+            13.567400000000001
+          ],
+          "horizontal_endpoint_tail_m": 0.08259999999999934,
+          "location_status": "deep position and direction user-confirmed; precise coordinate and height provisional",
+          "aim_reference": {
+            "target_xz_m": [
+              4.0,
+              19.65
+            ],
+            "description": "Toward vehicle gates at increasing plan Z; optical field of view unverified"
+          },
+          "basis": "Near north/rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Route through GNE aligned wall, not arbitrary vertical through upper room floor."
+        }
+      ]
+    },
+    {
+      "id": "west_service_handoffs",
+      "status": "superseded optional sensitivity layout; not current user grouping",
+      "endpoints": [
+        {
+          "id": "G01",
+          "name": "Water-level Ethernet converter handoff",
+          "position_xyz_upper_m": [
+            1.8,
+            -1.3599999999999999,
+            17.0
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            1.821263758389262,
+            17.0
+          ],
+          "horizontal_endpoint_tail_m": 0.021263758389261866,
+          "location_status": "proposed RJ45 handoff, existing equipment location unknown",
+          "basis": "Service outlets on west wall beside clear vehicle aisle. Device/probe/CT position and last-metre connection must be confirmed."
+        },
+        {
+          "id": "G02",
+          "name": "Victron meter Ethernet handoff",
+          "position_xyz_upper_m": [
+            1.8,
+            -1.3599999999999999,
+            17.6
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            1.821263758389262,
+            17.6
+          ],
+          "horizontal_endpoint_tail_m": 0.021263758389261866,
+          "location_status": "proposed RJ45 handoff, existing equipment location unknown",
+          "basis": "Service outlets on west wall beside clear vehicle aisle. Device/probe/CT position and last-metre connection must be confirmed."
+        },
+        {
+          "id": "G03",
+          "name": "Vue3 ESPHome Ethernet handoff",
+          "position_xyz_upper_m": [
+            1.8,
+            -1.3599999999999999,
+            18.2
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            1.821263758389262,
+            18.2
+          ],
+          "horizontal_endpoint_tail_m": 0.021263758389261866,
+          "location_status": "proposed RJ45 handoff, existing equipment location unknown",
+          "basis": "Service outlets on west wall beside clear vehicle aisle. Device/probe/CT position and last-metre connection must be confirmed."
+        },
+        {
+          "id": "G04",
+          "name": "Garage camera proposed high east/front point",
+          "position_xyz_upper_m": [
+            6.2,
+            -0.45999999999999996,
+            19.0
+          ],
+          "height_above_garage_floor_m": 2.4,
+          "ceiling_lane_entry_xz_m": [
+            6.196117870722434,
+            19.0
+          ],
+          "horizontal_endpoint_tail_m": 0.0038821292775663707,
+          "location_status": "proposed camera location, not an existing surveyed camera",
+          "basis": "High east/front corner with potential view toward car/interior; field of view and garage-door hardware must be checked."
+        }
+      ]
+    },
+    {
+      "id": "east_service_handoffs",
+      "status": "superseded optional sensitivity layout; not current user grouping",
+      "endpoints": [
+        {
+          "id": "G01",
+          "name": "Water-level Ethernet converter handoff",
+          "position_xyz_upper_m": [
+            6.23,
+            -1.3599999999999999,
+            17.0
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            6.196117870722434,
+            17.0
+          ],
+          "horizontal_endpoint_tail_m": 0.03388212927756662,
+          "location_status": "proposed RJ45 handoff, existing equipment location unknown",
+          "basis": "Service outlets on east utility wall above the modeled washer/dryer height. Device/probe/CT position and last-metre connection must be confirmed."
+        },
+        {
+          "id": "G02",
+          "name": "Victron meter Ethernet handoff",
+          "position_xyz_upper_m": [
+            6.23,
+            -1.3599999999999999,
+            17.6
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            6.196117870722434,
+            17.6
+          ],
+          "horizontal_endpoint_tail_m": 0.03388212927756662,
+          "location_status": "proposed RJ45 handoff, existing equipment location unknown",
+          "basis": "Service outlets on east utility wall above the modeled washer/dryer height. Device/probe/CT position and last-metre connection must be confirmed."
+        },
+        {
+          "id": "G03",
+          "name": "Vue3 ESPHome Ethernet handoff",
+          "position_xyz_upper_m": [
+            6.23,
+            -1.3599999999999999,
+            18.2
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "ceiling_lane_entry_xz_m": [
+            6.196117870722434,
+            18.2
+          ],
+          "horizontal_endpoint_tail_m": 0.03388212927756662,
+          "location_status": "proposed RJ45 handoff, existing equipment location unknown",
+          "basis": "Service outlets on east utility wall above the modeled washer/dryer height. Device/probe/CT position and last-metre connection must be confirmed."
+        },
+        {
+          "id": "G04",
+          "name": "Garage camera proposed high east/front point",
+          "position_xyz_upper_m": [
+            6.2,
+            -0.45999999999999996,
+            19.0
+          ],
+          "height_above_garage_floor_m": 2.4,
+          "ceiling_lane_entry_xz_m": [
+            6.196117870722434,
+            19.0
+          ],
+          "horizontal_endpoint_tail_m": 0.0038821292775663707,
+          "location_status": "proposed camera location, not an existing surveyed camera",
+          "basis": "High east/front corner with potential view toward car/interior; field of view and garage-door hardware must be checked."
+        }
+      ]
+    }
+  ],
+  "route_contract": {
+    "independent_copper_runs": 4,
+    "garage_switch": false,
+    "sequence": [
+      "House switch rise to attic",
+      "Shortest legal attic path to chosen riser attic anchor",
+      "Any anchor-to-shaft horizontal tail at attic level",
+      "Vertical shaft in aligned upper/garage wall to garage ceiling service plane",
+      "Horizontal tail through wall to garage perimeter ceiling lane",
+      "Shortest admissible clockwise/counterclockwise perimeter lane to endpoint lane entry",
+      "Endpoint horizontal tail at garage ceiling level",
+      "Final vertical drop to endpoint proposed height"
+    ],
+    "shared_riser": "Four separate cables may share a suitable pathway; calculate full route length separately per endpoint, never once as a trunk.",
+    "independent_risers": "Choose any validated supplied shaft per cable using complete attic and garage path cost; current candidate split is GW for the three panel runs and GNE for camera. GE-N and GE are alternative aligned-wall scenarios. There is no garage Ethernet switch."
+  },
+  "risks": [
+    "Existing floor-to-floor height unmeasured",
+    "Shared wall overlap is geometric only; no verified empty continuous shaft",
+    "Garage fire separation and penetrations require appropriate site-approved detailing",
+    "Front ceiling lane could conflict with garage door tracks/openers; reroute or use rear perimeter if needed",
+    "East utility region contains heaters/HVAC/laundry and possible flues; preserve clearances",
+    "Grouping at one panel near the entrance and deep camera direction are user-confirmed; coordinates, heights and specific entrance interpretation remain provisional."
+  ],
+  "selected_scenario": "confirmed_grouped_panel_and_deep_camera"
+}
