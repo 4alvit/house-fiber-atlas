@@ -72,8 +72,26 @@
       "name": "MikroTik netPower 16P (CRS318-16P-2S+OUT)",
       "url": "https://mikrotik.com/product/netpower_16p",
       "confirmed": "Home Assistant device registry identifies MikroTik netPower16P, integration mikrotik_router2.3, titleMikrotik1; config entry is enabled. User reports hardware currently powered off.",
-      "unknown": "Battery minimum and actual switch/input/PoE readings under load; registry identification is not a live operational test.",
-      "decision": "Direct56.1V charge ceiling fits high-voltage48–57V input; check low battery/cable losses.16RJ45 means deficit2 for18runs;1GbE per AP; grouped PoE limits require budget verification."
+      "unknown": "Actual switch/input/PoE readings, transient voltages, remaining acquisition and installation details. Battery working range51.8–56.1V confirmed by user; registry identification is not a live operational test.",
+      "decision": "Single-device comparison has8 missing RJ45 for24runs. Current design uses two household netPower16P plus one shed unit;24runs fit32 household ports. Preferred V2/V3 allocation11+13 with fixed PoE grouping; budget remains conditional."
+    },
+    {
+      "id": "SW-HOUSE-02",
+      "category": "switch",
+      "name": "MikroTik netPower16P",
+      "url": "https://mikrotik.com/product/netpower_16p",
+      "confirmed": "User confirmed identical netPower16P as second household switch, direct DC supply from shed battery.",
+      "unknown": "Specific serial number, acquisition/installation state and real load not independently verified.",
+      "decision": "Use dedicated protected DC branch and high-voltage input48–57V; model is user-confirmed planned hardware, not a discovery of a live device."
+    },
+    {
+      "id": "SW-SHED-01",
+      "category": "switch",
+      "name": "MikroTik netPower16P",
+      "url": "https://mikrotik.com/product/netpower_16p",
+      "confirmed": "User confirmed identical netPower16P as shed switch, direct DC supply from shed battery.",
+      "unknown": "Specific serial number, acquisition/installation state and real load not independently verified.",
+      "decision": "Use dedicated protected DC branch and high-voltage input48–57V; model is user-confirmed planned hardware, not a discovery of a live device."
     }
   ]
 }

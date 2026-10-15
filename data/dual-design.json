@@ -1,0 +1,214 @@
+{
+  "schema": "house-fiber-atlas.dual-design.v1",
+  "source_design_version": 6,
+  "source_design": "data/design.json",
+  "source_results": "data/results.json",
+  "source_design_sha256": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
+  "intent": "Two netPower16P switches inside the house plus the existing shed switch, separate10G fiber between home switches, and one independent battery DC feeder to each home switch.",
+  "user_confirmed": {
+    "home_switch_count": 2,
+    "shed_switch_count": 1,
+    "home_switch_model": "MikroTik netPower16P",
+    "independent_dc_feeders": 2,
+    "inter_switch_link": "10G optical fiber"
+  },
+  "copper_capacity_per_switch": 16,
+  "endpoint_count": 24,
+  "candidates": [
+    {
+      "id": "V1",
+      "name": "Шкаф студии · сухая задняя стенка",
+      "x": 0.81,
+      "y": 1.4,
+      "z": 9.0443,
+      "preferred": true,
+      "basis": "North niche partition adjoining B2, rather than east BA1 wet wall. Reconfigure wardrobe backing.",
+      "buildability": "unverified wall cavity, access, dimensions and ventilation",
+      "candidate_class": "existing shortlist",
+      "concealment": "wardrobe",
+      "practical_rank": 1,
+      "room": "B3"
+    },
+    {
+      "id": "V2",
+      "name": "Вторая спальня · перегородка у TV",
+      "x": 3.37597,
+      "y": 1.4,
+      "z": 6.9,
+      "preferred": false,
+      "basis": "East B2 partition before door D02; access from bedroom, keep panel clear of TV, grille and door",
+      "buildability": "unverified wall cavity, access, dimensions and ventilation",
+      "candidate_class": "existing shortlist",
+      "concealment": "room-side service panel",
+      "practical_rank": 2,
+      "room": "B2"
+    },
+    {
+      "id": "V3",
+      "name": "Студия · перегородка у входа",
+      "x": 3.37597,
+      "y": 1.4,
+      "z": 11.45,
+      "preferred": false,
+      "basis": "East B3 partition shared with dining room (not hall); furniture/access constraint",
+      "buildability": "unverified wall cavity, access, dimensions and ventilation",
+      "candidate_class": "existing shortlist",
+      "concealment": "room-side service panel",
+      "practical_rank": 2,
+      "room": "B3"
+    },
+    {
+      "id": "V4",
+      "name": "Дальняя спальня · сухая перегородка B1/B2",
+      "x": 2.4,
+      "y": 1.4,
+      "z": 3.872532380952381,
+      "room": "B1",
+      "candidate_class": "new internal wall niche",
+      "concealment": "new service enclosure required",
+      "practical_rank": 2,
+      "wall_source": "home-floorplan-3d/floor_upper.py: wall_B1_S_left",
+      "wall_bounds_xz": [
+        1.308608,
+        3.81,
+        3.595540206185567,
+        3.935064761904762
+      ],
+      "basis": "Solid B1/B2 partition west of D01 and east of W03. Access from B1. No existing B1 closet is established by inventory.",
+      "buildability": "new niche, support, access and ventilation unverified"
+    },
+    {
+      "id": "V5",
+      "name": "Дальняя спальня · западная наружная стена",
+      "x": 1.489958762886598,
+      "y": 1.4,
+      "z": 2.8,
+      "room": "B1",
+      "candidate_class": "exterior wall niche",
+      "concealment": "new service enclosure required",
+      "practical_rank": 4,
+      "wall_source": "home-floorplan-3d/floor_upper.py: wall_B1_W",
+      "wall_bounds_xz": [
+        1.4224,
+        0.13486725663716814,
+        1.557517525773196,
+        3.81
+      ],
+      "basis": "Continuous west B1 wall; no window at this segment. Exterior envelope makes this less preferred than internal partitions.",
+      "buildability": "insulation/envelope, wall depth, furniture access and ventilation unverified"
+    },
+    {
+      "id": "V6",
+      "name": "Вторая спальня · западная стенка кладовой ниши",
+      "x": 0.0796544,
+      "y": 1.4,
+      "z": 8.6,
+      "room": "B2",
+      "candidate_class": "existing storage niche; exterior wall",
+      "concealment": "bedroom_storage shelf/rail context",
+      "practical_rank": 3,
+      "wall_source": "home-floorplan-3d/floor_upper.py: wall_outer_W",
+      "wall_bounds_xz": [
+        0.0113792,
+        3.935064761904762,
+        0.1479296,
+        8.987920560747664
+      ],
+      "asset_source": "home-floorplan-3d/model-data.json: bedroom_storage at (0.82,0,8.61)",
+      "basis": "West wall beside existing B2 storage shelf and clothes rail; distinct from the V1 shared north studio partition.",
+      "buildability": "storage access, textiles, ventilation and exterior insulation/envelope unverified"
+    },
+    {
+      "id": "V7",
+      "name": "Столовая · сухой простенок за буфетом",
+      "x": 5.85,
+      "y": 1.4,
+      "z": 15.42666046511628,
+      "room": "D",
+      "candidate_class": "internal wall by sideboard",
+      "concealment": "new service panel above/beside sideboard; not hidden by existing low cabinet",
+      "practical_rank": 3,
+      "wall_source": "home-floorplan-3d/floor_upper.py: wall_living_N_right",
+      "wall_bounds_xz": [
+        5.299050387596899,
+        15.35932093023256,
+        6.510472868217054,
+        15.494
+      ],
+      "asset_source": "home-floorplan-3d/model-data.json: dining_sideboard at (5.93,0,15.14)",
+      "basis": "Solid D/L wall between passage A02 and W05. Sideboard is only0.85m high, so concealment at1.40m requires new treatment.",
+      "buildability": "internal niche depth, furnishing access and ventilation unverified"
+    },
+    {
+      "id": "V8",
+      "name": "Зал · западная стена у дивана",
+      "x": 1.613816494845361,
+      "y": 1.4,
+      "z": 18.1,
+      "room": "L",
+      "candidate_class": "exterior wall niche",
+      "concealment": "new decorative service panel required",
+      "practical_rank": 4,
+      "wall_source": "home-floorplan-3d/floor_upper.py: wall_living_W",
+      "wall_bounds_xz": [
+        1.546257731958763,
+        15.494,
+        1.681375257731959,
+        20.2438
+      ],
+      "asset_source": "home-floorplan-3d/model-data.json: living_sofa at (2.47,0,18.38)",
+      "basis": "Continuous west living wall near sofa; exterior envelope and access around furniture lower its practical preference.",
+      "buildability": "insulation/envelope, furniture access and ventilation unverified"
+    }
+  ],
+  "assignment": {
+    "objective": "Minimum total full geometric copper cable length subject to at most16 endpoints on each home switch. For each possible count8..16, choose smallest cost differences; ties use cut length then stable IDs.",
+    "pair_ranking": "Sum of individually rounded copper cut lengths first, geometric length second. This is not total installed-material or cost optimization.",
+    "poe_budget": "Not assigned as a factual load. AP and camera IDs listed by switch for a separate per-port/group/total PSE study."
+  },
+  "inter_switch_fiber": {
+    "route_allowance_fraction": 0.15,
+    "slack_each_end_m": 3.0,
+    "description": "Shortest legal attic path plus both switch-to-attic rises,15% route allowance,3m service loop per end."
+  },
+  "dc": {
+    "independent_feeders": 2,
+    "route_allowance_fraction": 0.15,
+    "service_allowance_m": 2.0,
+    "description": "Separate power installation. Each one-way length uses that candidate's full shed route geometric proxy,15% allowance and2m service; no assumption of sharing the fiber conduit."
+  },
+  "shed_uplink": {
+    "selection": "For each pair, connect shed optical uplink to whichever home switch has the shorter complete shed-fiber geometric route. Retain that entry switch ID.",
+    "redundancy": "Chain topology, not redundant: the second home switch reaches shed over inter-switch fiber and entry switch."
+  },
+  "practical_policy": {
+    "candidate_rank_scale": "1 most concealed existing wardrobe context;2 internal room partitions;3 constrained storage/sideboard;4 exterior-wall decorative niches. All buildability unverified.",
+    "compromise_pool": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "selection": "V3+V4 is the explicit internal-wall alternative: slightly more Ethernet than the strict optimum, shorter total DC feeders, a new B1 niche and one fully occupied16-port switch. Keep this practical trade-off separate from arithmetic ranking.",
+    "compromise_pair_id": "V3_V4"
+  },
+  "assumptions": [
+    "All switch connection heights1.40m above upper floor; no switch in hot attic.",
+    "New positions are a shortlisted design scenario, not a survey of every buildable point.",
+    "Keep existing garage exterior/roof route and all24 endpoints unchanged from designv6.",
+    "No existing B1 closet is invented; V4/V5 require a new enclosure.",
+    "V5/V6/V8 are on exterior walls: insulation/envelope and ventilation require inspection."
+  ],
+  "recommended_display_order": [
+    "best_free",
+    "keep_v1",
+    "practical_compromise"
+  ],
+  "topology": {
+    "shed_to_home_optical_links": 1,
+    "home_to_home_optical_links": 1,
+    "description": "One optical cable from shed switch to the selected entry home switch; a second separate optical cable between the two home switches. No second shed-to-home optical link."
+  },
+  "source_results_sha256": "78efb8c9a9a51d353f50de7f046a9853b8f65149750e3ef1c0e3378cbb02bd5b",
+  "source_architecture_sha256": "24893301aef4a1f743b7a449df5b698d0569637550b5caad85882c7aff97da98"
+}

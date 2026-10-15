@@ -27,7 +27,7 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'front entry
 {'id':'V3','name':'Студия · перегородка у входа','x':3.37597,'y':1.4,'z':11.45,'preferred':False,'basis':'East B3 partition shared with dining room (not hall); furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':[4.55,0.0],'house_drop_xz':[4.55,-.20],'waypoints_xz':[[4.55,-.20],[3.50,-.20],[3.50,-5.00],[4.53,-5.00]],'shed_switch_xz':[4.53,-5.50],'shed_switch_above_yard_m':1.4,'basis':'Proposed protected perimeter/central-clear-lane duct, through provisional gap between play and solar zones; utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
-d['version']=5
+d['version']=6
 d['user_confirmed'].update({
  'att_input':'fiber directly into gateway',
  'fiber_strands_available':2,
@@ -93,6 +93,16 @@ for e in selected['endpoints']:
                  location_status=e['location_status'])
  if 'aim_reference' in e:endpoint['aim_reference']=e['aim_reference']
  ends.append(endpoint)
+additional_cameras=json.loads((r/'source/additional-camera-placements.json').read_text())
+d['additional_camera_placements']=additional_cameras
+d['additional_camera_placements_reference']='source/additional-camera-placements.json'
+for camera in additional_cameras['cameras']:
+ x,y,z=camera['proposed_xyz_m']
+ endpoint=point(camera['id'],camera['name'],camera['room'],x,y,z,'camera',basis=camera['placement_basis'])
+ endpoint.update(floor='upper',power='PoE',placement_status='provisional',
+                 user_description=camera['user_description'],ambiguities=camera['ambiguities'])
+ ends.append(endpoint)
+d['user_confirmed'].update({'additional_poe_cameras':6,'total_camera_cable_endpoints':9})
 d['power_design_reference']='data/power-design.json'
 d['switch_inventory_reference']='data/power-design.json#/switch'
 d['user_confirmed'].update({'house_switch_supply':'direct battery DC over copper AWG12 from shed','battery_charge_upper_v':56.1,'battery_capacity_kwh':36,'sunny_day_solar_yield_up_to_kwh':16})

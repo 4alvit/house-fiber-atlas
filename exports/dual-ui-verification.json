@@ -1,0 +1,39 @@
+{
+  "schema": "house-fiber-atlas.dual-ui-verification.v1",
+  "verified_at_utc": "2026-10-15T04:46:16.156644+00:00",
+  "status": "passed",
+  "plan_views_checked": 31,
+  "base_geometric_plans": 28,
+  "supplemental_assignment_plans": 3,
+  "feeder_scenarios_checked": 1488,
+  "combined_energy_selections_checked": 744,
+  "port_schedule_rows_checked": 1116,
+  "capacity_rows_checked": 62,
+  "figures_embedded": 16,
+  "default": {
+    "plan": "V2_V3",
+    "rj45_used": [
+      11,
+      13
+    ],
+    "source_voltage_v": 51.8,
+    "temperature_c": 60,
+    "camera_pse_scenario_w": 10
+  },
+  "checks": [
+    "TypeScript compile using local SDK declarations",
+    "JavaScript VM: all plan metrics, attic/roof/garage polylines and 32-port views",
+    "JavaScript VM: all scenario voltages/currents/losses, validity flags, energy and theoretical limits",
+    "CSV assignments match fixed PoE grouping and endpoint set; eight total spare RJ45 per plan",
+    "Rendered relative links exist; single-switch study labelled comparison",
+    "Managed and repository Canvas are byte-identical",
+    "Legacy verify.py and verify_power.py passed after comparison migration"
+  ],
+  "browser_visual_check": "Passed with CUA in live IAB: main V2_V3, 51.8V/60C/10W; 15.4W correctly shows group/total failures; V1_V3 and G04 route; C06 alternate transfer; restored main;319px page has no document overflow.",
+  "atlas_sha256": "40ccd69779f32e83f988df0a345082680640ba309ac5b67f08fbf30cafed7b63",
+  "canvas_sha256": "9bb92c10e43b04f186136f184d5f2e733924a77d1a2f04bd52fcbf22d15b95cc",
+  "responsive_css": "Grid tracks use minmax(0,1fr); children min-width:0; wide tables scroll within their containers",
+  "metadata_refresh": "Rebuilt after balanced-comparison battery-floor metadata corrected to 51.8V; numeric scenarios unchanged",
+  "browser_width_px": 319,
+  "document_width_px": 319
+}

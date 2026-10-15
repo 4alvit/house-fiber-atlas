@@ -1,0 +1,466 @@
+{
+  "schema": "house-fiber-atlas.additional-camera-placements.v1",
+  "status": "Six user-requested additional PoE camera endpoints; positions are provisional",
+  "frame": "X right, Z down original plan, Y up; metres; not geographic north",
+  "source_files": [
+    "source/architecture.json",
+    "home-floorplan-3d/floor_upper.py",
+    "home-floorplan-3d/model-data.json"
+  ],
+  "geometry_policy": "No changes to source walls, windows, pipes or existing inventory. Existing devices are context and are not rebound or reidentified.",
+  "height_policy": "All six proposed handoffs use2.30m for this comparison. Existing inventory heights are photo/model estimates, not authoritative new installation heights.",
+  "user_confirmed_count": 6,
+  "cameras": [
+    {
+      "id": "C01",
+      "name": "Камера студии · у шкафа",
+      "room": "B3",
+      "user_description": "студия, стена противоположная окну, около шкафа",
+      "proposed_xyz_m": [
+        0.81,
+        2.3,
+        9.16
+      ],
+      "placement_basis": "North-facing plan side of the studio niche, on the north partition above the wardrobe; W04 is on the opposite south plan side. This is a provisional interpretation of the requested opposite wall, not a confirmed exact camera mount.",
+      "opening_provenance": [
+        {
+          "file": "source/architecture.json",
+          "opening_id": "W04",
+          "rect_m": [
+            0.2617216,
+            13.922325390625002,
+            1.1720576,
+            14.057423255813955
+          ],
+          "head_m": 2.1,
+          "status": "traced footprint; header height assumed in original model"
+        }
+      ],
+      "asset_provenance": [
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "office_wardrobe",
+          "position_m": {
+            "x": 0.81,
+            "y": 0,
+            "z": 9.68
+          },
+          "dimensions_m": {
+            "width": 1.18,
+            "depth": 0.7,
+            "height": 2.16
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "office_high_device",
+          "position_m": {
+            "x": 0.25,
+            "y": 2.39,
+            "z": 9.99
+          },
+          "dimensions_m": {
+            "width": 0.08,
+            "depth": 0.055,
+            "height": 0.08
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        }
+      ],
+      "ambiguities": [
+        "The room has an indented niche. The user may mean the west wall beside the wardrobe rather than the north partition opposite W04.",
+        "The old small dark device at (0.25,2.39,9.99) is not positively identified as this camera.",
+        "The modeled wardrobe is 2.16m tall and may have objects above it; clear line of sight and service clearance are not measured."
+      ],
+      "alternative_position_xyz_m": [
+        0.23,
+        2.3,
+        10.2
+      ],
+      "alternative_basis": "West wall beside wardrobe; near the wardrobe but not geometrically opposite the south window. Not included in current lengths.",
+      "floor": "upper",
+      "kind": "camera",
+      "power": "PoE from house switch",
+      "power_status": "user-confirmed design intent; exact camera model and PoE class unverified",
+      "height_basis": "new cable endpoint proposed at2.30m above upper finished floor; not a surveyed existing camera height"
+    },
+    {
+      "id": "C02",
+      "name": "Камера дальней спальни · окно во двор",
+      "room": "B1",
+      "user_description": "дальняя спальня, середина окна во двор / к шеду",
+      "proposed_xyz_m": [
+        3.0607,
+        2.3,
+        0.185
+      ],
+      "placement_basis": "Horizontal midpoint of W01, the rear wall facing yard Z<0. Proposed high interior cable endpoint, with potential outward view. Existing model rear_window_camera supports the window identity, not the new exact mount.",
+      "opening_provenance": [
+        {
+          "file": "source/architecture.json",
+          "opening_id": "W01",
+          "rect_m": [
+            2.1542865979381443,
+            0.0,
+            3.9671134020618557,
+            0.13486725663716814
+          ],
+          "head_m": 2.1,
+          "status": "traced footprint; header height assumed in original model"
+        }
+      ],
+      "asset_provenance": [
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "rear_window_camera",
+          "position_m": {
+            "x": 3.205,
+            "y": 1.988,
+            "z": 0.185
+          },
+          "dimensions_m": {
+            "width": 0.075,
+            "depth": 0.065,
+            "height": 0.11
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "rear_track_north",
+          "position_m": {
+            "x": 3.058,
+            "y": 2.42,
+            "z": 0.173
+          },
+          "dimensions_m": {
+            "width": 2.89,
+            "depth": 0.056,
+            "height": 0.25
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        }
+      ],
+      "ambiguities": [
+        "Existing photo-modeled camera is at x3.205,y1.988,z0.185, while the requested window midpoint is x3.0607.",
+        "Height2.30m is proposed above the modeled2.10m header; original camera height and header are estimates and do not establish real clearance.",
+        "Curtain track, glass reflections and desired inside/outside mounting remain unmeasured."
+      ],
+      "floor": "upper",
+      "kind": "camera",
+      "power": "PoE from house switch",
+      "power_status": "user-confirmed design intent; exact camera model and PoE class unverified",
+      "height_basis": "new cable endpoint proposed at2.30m above upper finished floor; not a surveyed existing camera height"
+    },
+    {
+      "id": "C03",
+      "name": "Камера второй спальни · угол у окна",
+      "room": "B2",
+      "user_description": "вторая спальня, угол у окна",
+      "proposed_xyz_m": [
+        3.23,
+        2.3,
+        4.05
+      ],
+      "placement_basis": "High point in northeast plan corner, between the television side and W03 wall. Existing owner-confirmed bedroom_dresser_camera is in this corner at (2.97,1.27,4.23); new PoE handoff is proposed higher and nearer the walls.",
+      "opening_provenance": [
+        {
+          "file": "source/architecture.json",
+          "opening_id": "W03",
+          "rect_m": [
+            0.37551360000000006,
+            3.8099999999999996,
+            1.3086080000000002,
+            3.935064761904762
+          ],
+          "head_m": 2.1,
+          "status": "traced footprint; header height assumed in original model"
+        }
+      ],
+      "asset_provenance": [
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "bedroom_dresser_camera",
+          "position_m": {
+            "x": 2.97,
+            "y": 1.27,
+            "z": 4.23
+          },
+          "dimensions_m": {
+            "width": 0.095,
+            "depth": 0.085,
+            "height": 0.13
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "bedroom_dresser",
+          "position_m": {
+            "x": 2.32,
+            "y": 0,
+            "z": 4.245
+          },
+          "dimensions_m": {
+            "width": 1.58,
+            "depth": 0.55,
+            "height": 1.05
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        }
+      ],
+      "ambiguities": [
+        "The phrase corner by the window could instead mean the northwest corner, which is physically closer to W03. The northeast choice follows the prior owner-confirmed camera context.",
+        "This is not an assertion that the existing camera was already installed at height2.30m."
+      ],
+      "alternative_position_xyz_m": [
+        0.23,
+        2.3,
+        4.05
+      ],
+      "alternative_basis": "Northwest corner immediately beside W03; not included in current lengths.",
+      "floor": "upper",
+      "kind": "camera",
+      "power": "PoE from house switch",
+      "power_status": "user-confirmed design intent; exact camera model and PoE class unverified",
+      "height_basis": "new cable endpoint proposed at2.30m above upper finished floor; not a surveyed existing camera height"
+    },
+    {
+      "id": "C04",
+      "name": "Камера студии · у окна",
+      "room": "B3",
+      "user_description": "студия, у окна",
+      "proposed_xyz_m": [
+        1.28,
+        2.3,
+        13.84
+      ],
+      "placement_basis": "Studio-side solid wall just east of W04 (window east edge x1.1721); near window, not in the glazing. Separate from C01 near the wardrobe.",
+      "opening_provenance": [
+        {
+          "file": "source/architecture.json",
+          "opening_id": "W04",
+          "rect_m": [
+            0.2617216,
+            13.922325390625002,
+            1.1720576,
+            14.057423255813955
+          ],
+          "head_m": 2.1,
+          "status": "traced footprint; header height assumed in original model"
+        }
+      ],
+      "asset_provenance": [
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "office_window_storage",
+          "position_m": {
+            "x": 0.67,
+            "y": 0,
+            "z": 13.6
+          },
+          "dimensions_m": {
+            "width": 0.72,
+            "depth": 0.42,
+            "height": 0.54
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "office_blue_curtain",
+          "position_m": {
+            "x": 2.39,
+            "y": 0.12,
+            "z": 13.875
+          },
+          "dimensions_m": {
+            "width": 1.65,
+            "depth": 0.068,
+            "height": 2.53
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "office_tv_camera",
+          "position_m": {
+            "x": 0.27,
+            "y": 2.4,
+            "z": 12.93
+          },
+          "dimensions_m": {
+            "width": 0.1,
+            "depth": 0.09,
+            "height": 0.13
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        }
+      ],
+      "ambiguities": [
+        "Which side of the window and viewing direction were not specified.",
+        "The existing owner-confirmed camera above the television at (0.27,2.40,12.93) is context only; this new cable endpoint is not silently merged with it.",
+        "Curtain travel and the header fixing surface require field confirmation."
+      ],
+      "floor": "upper",
+      "kind": "camera",
+      "power": "PoE from house switch",
+      "power_status": "user-confirmed design intent; exact camera model and PoE class unverified",
+      "height_basis": "new cable endpoint proposed at2.30m above upper finished floor; not a surveyed existing camera height"
+    },
+    {
+      "id": "C05",
+      "name": "Камера столовой · у окна",
+      "room": "D",
+      "user_description": "столовая, у окна",
+      "proposed_xyz_m": [
+        6.4,
+        2.3,
+        15.28
+      ],
+      "placement_basis": "Dining-side wall just west of W05 (window west edge x6.5105), between the window and living/dining passage. Uses a solid-wall point near the window rather than a point in the glass.",
+      "opening_provenance": [
+        {
+          "file": "source/architecture.json",
+          "opening_id": "W05",
+          "rect_m": [
+            6.510472868217054,
+            15.35932093023256,
+            7.416209302325582,
+            15.494000000000002
+          ],
+          "head_m": 2.1,
+          "status": "traced footprint; header height assumed in original model"
+        }
+      ],
+      "asset_provenance": [
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "dining_curtain",
+          "position_m": {
+            "x": 6.965,
+            "y": 0.15,
+            "z": 15.295
+          },
+          "dimensions_m": {
+            "width": 0.82,
+            "depth": 0.08,
+            "height": 2.37
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "dining_camera",
+          "position_m": {
+            "x": 5.39,
+            "y": 2.35,
+            "z": 15.295
+          },
+          "dimensions_m": {
+            "width": 0.11,
+            "depth": 0.105,
+            "height": 0.14
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "dining_sideboard_camera",
+          "position_m": {
+            "x": 5.845,
+            "y": 0.85,
+            "z": 15.2
+          },
+          "dimensions_m": {
+            "width": 0.11,
+            "depth": 0.105,
+            "height": 0.14
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        }
+      ],
+      "ambiguities": [
+        "User did not specify left/right edge or exact mounting height.",
+        "Earlier model cameras above the passage and on the sideboard do not establish this new window-adjacent endpoint.",
+        "Curtain/rail clearance is not surveyed."
+      ],
+      "floor": "upper",
+      "kind": "camera",
+      "power": "PoE from house switch",
+      "power_status": "user-confirmed design intent; exact camera model and PoE class unverified",
+      "height_basis": "new cable endpoint proposed at2.30m above upper finished floor; not a surveyed existing camera height"
+    },
+    {
+      "id": "C06",
+      "name": "Камера кухни · у вытяжки",
+      "room": "K",
+      "user_description": "кухня, у вытяжки",
+      "proposed_xyz_m": [
+        6.7,
+        2.3,
+        9.39
+      ],
+      "placement_basis": "High kitchen-side point along the south plan wall, east of the modeled range at (6.17,0,9.10). The exhaust hood is inferred near the range; no explicit hood asset or duct was found. This point is beside the presumed hood zone, not inside a working duct.",
+      "opening_provenance": [],
+      "asset_provenance": [
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "kitchen_range",
+          "position_m": {
+            "x": 6.17,
+            "y": 0,
+            "z": 9.1
+          },
+          "dimensions_m": {
+            "width": 0.77,
+            "depth": 0.66,
+            "height": 0.96
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "kitchen_upper_corner",
+          "position_m": {
+            "x": 7.31,
+            "y": 1.45,
+            "z": 8.91
+          },
+          "dimensions_m": {
+            "width": 0.72,
+            "depth": 0.29,
+            "height": 1.2
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        },
+        {
+          "file": "home-floorplan-3d/model-data.json",
+          "asset_id": "kitchen_camera",
+          "position_m": {
+            "x": 5.3,
+            "y": 1.24,
+            "z": 9.1
+          },
+          "dimensions_m": {
+            "width": 0.1,
+            "depth": 0.09,
+            "height": 0.13
+          },
+          "status": "existing model/photo estimate; not a measured new camera endpoint"
+        }
+      ],
+      "ambiguities": [
+        "Exact hood location, hood width, duct path and fixing surface are absent from the source.",
+        "The existing kitchen camera is modeled on the microwave at (5.30,1.24,9.10); it is not this inferred hood-adjacent mount.",
+        "Height, heat/grease exposure, cabinet clearance and viewing direction need field confirmation."
+      ],
+      "floor": "upper",
+      "kind": "camera",
+      "power": "PoE from house switch",
+      "power_status": "user-confirmed design intent; exact camera model and PoE class unverified",
+      "height_basis": "new cable endpoint proposed at2.30m above upper finished floor; not a surveyed existing camera height"
+    }
+  ]
+}

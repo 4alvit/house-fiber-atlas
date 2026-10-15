@@ -1,0 +1,13 @@
+{
+  "schema": "house-fiber-atlas.dual-verification.v1",
+  "status": "passed",
+  "candidate_sites": 8,
+  "candidate_routes": 192,
+  "pairs": 28,
+  "assigned_routes": 672,
+  "allocation": "All28 pairs independently checked with capacity-constrained dynamic programming against geometric and cut tie-break optimum",
+  "geometry": "192 candidate routes: source endpoints, fullXYZ length, attic shortest paths and garage perimeter checked; all72 original-site routes exactly match preserved v6",
+  "materials": "Inter-switch/shed fiber and two independent DC feeders accounted separately; loops, allowances and round-trip conductor metres checked",
+  "capacity": "24 unique endpoints; at most16 copper ports per switch; all5AP and9camera allocations counted; SFP+ chain uses2 ports on entry and1 on second",
+  "limitations": "Only8 proposed wall sites assessed; buildability, PoE allocation feasibility, RF and electrical installation remain unverified"
+}

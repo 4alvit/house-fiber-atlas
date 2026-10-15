@@ -1,13 +1,14 @@
 {
   "date_local": "2026-10-14",
-  "design_version": 5,
-  "routes": 54,
+  "design_version": 6,
+  "routes": 72,
   "garage_routes": 12,
+  "camera_endpoints": 9,
   "historical_garage_riser_alternatives": 48,
-  "independent_route_cost_checks": "all 54 current routes, 48 historical wall alternatives, and all current optimization grid points; historical wall paths are excluded from active grid",
+  "independent_route_cost_checks": "all 72 current routes, 48 historical wall alternatives, and all current optimization grid points; historical wall paths are excluded from active grid",
   "grid_points_checked": 3007,
   "fiber_routes": 3,
-  "figures": 12,
+  "figures": 16,
   "figure_formats": [
     "SVG",
     "PNG"

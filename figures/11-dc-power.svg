@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1265.04pt" height="758.88pt" viewBox="0 0 1265.04 758.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1265.04pt" height="804.842344pt" viewBox="0 0 1265.04 804.842344" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-14T21:32:06.063827</dc:date>
+    <dc:date>2026-10-14T21:44:30.702705</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 758.88
-L 1265.04 758.88
+   <path d="M 0 804.842344
+L 1265.04 804.842344
 L 1265.04 0
 L 0 0
 z
@@ -40,7 +40,7 @@ Q 8.5896 211.5936 8.5896 219.7152
 L 8.5896 430.8768
 Q 8.5896 438.9984 16.9272 438.9984
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 333.0612 225.8064
@@ -53,7 +53,7 @@ Q 324.7236 123.6096 324.7236 131.7312
 L 324.7236 217.6848
 Q 324.7236 225.8064 333.0612 225.8064
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 805.5252 259.6464
@@ -66,7 +66,7 @@ Q 797.1876 79.6176 797.1876 87.7392
 L 797.1876 251.5248
 Q 797.1876 259.6464 805.5252 259.6464
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 333.0612 408.5424
@@ -79,7 +79,7 @@ Q 324.7236 306.3456 324.7236 314.4672
 L 324.7236 400.4208
 Q 324.7236 408.5424 333.0612 408.5424
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 805.5252 432.2304
@@ -92,7 +92,7 @@ Q 797.1876 279.2736 797.1876 287.3952
 L 797.1876 424.1088
 Q 797.1876 432.2304 805.5252 432.2304
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 333.0612 618.3504
@@ -105,7 +105,7 @@ Q 324.7236 516.1536 324.7236 524.2752
 L 324.7236 610.2288
 Q 324.7236 618.3504 333.0612 618.3504
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 590.1372 631.8864
@@ -118,7 +118,7 @@ Q 581.7996 489.0816 581.7996 497.2032
 L 581.7996 623.7648
 Q 581.7996 631.8864 590.1372 631.8864
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 972.2772 631.8864
@@ -131,12 +131,12 @@ Q 963.9396 489.0816 963.9396 497.2032
 L 963.9396 623.7648
 Q 963.9396 631.8864 972.2772 631.8864
 z
-" clip-path="url(#pb294f0696b)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 288.594 568.944
 L 288.594 176.4
-" clip-path="url(#pb294f0696b)" style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p2aefe61939)" style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="7.2" y="27.504" transform="rotate(-0 7.2 27.504)">Два свитча и контроллер: три отдельные ветви DC</text>
@@ -149,8 +149,8 @@ L 288.594 176.4
    </g>
    <g id="text_4">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 274.493603)">Верх заряда: 56,1 В</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 291.734384)">Низ рабочего диапазона</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 308.679541)">ещё не указан</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 291.543603)">Минимум: 51,8 В</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 307.975712)">по данным владельца</text>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 322.7054)"/>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 343.077744)">Солнце: до 16 кВт·ч/день</text>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 359.125712)">по данным владельца</text>
@@ -197,7 +197,7 @@ L 787.160467 178.6
    <g id="text_9">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 142.997994)">Высоковольтный вход 48–57 В</text>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 160.730337)">16×1GbE PoE + 2×10G SFP+</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 176.713853)">Для 18 линий не хватает двух RJ45</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 176.756822)">Для 24 линий не хватает 8 RJ45</text>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 193.667603)">Предел PoE: 1,4 А на каждую группу 8 портов</text>
    </g>
    <g id="text_10">
@@ -303,9 +303,12 @@ L 953.912596 571.144
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637980" x="14.148" y="748.296" transform="rotate(-0 14.148 748.296)">Источники: HA registry; подтверждения владельца; MikroTik netPower 16P; Raspberry Pi power supply. Это не монтажная электрическая схема.</text>
    </g>
   </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b56527" x="622.8" y="795.24" transform="rotate(-0 622.8 795.24)">СЦЕНАРИЙ СРАВНЕНИЯ: один свитч в доме. Актуальные четыре ветви питания — рисунок 16.</text>
+  </g>
  </g>
  <defs>
-  <clipPath id="pb294f0696b">
+  <clipPath id="p2aefe61939">
    <rect x="7.2" y="7.2" width="1250.64" height="744.48"/>
   </clipPath>
  </defs>

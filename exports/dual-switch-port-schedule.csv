@@ -1,0 +1,1117 @@
+plan_id,switch_id,port,poe_group,endpoint,name,power_status,allocation_basis
+V1_V2,V1,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,12,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,13,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,14,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,15,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V1,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V1_V2,V1,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V2,V2,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,5,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V2,V2,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V2,V2,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V3,V1,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,3,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,9,2,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,10,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,11,2,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,13,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V1,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V1_V3,V1,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V3,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,2,1,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,7,1,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,10,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,11,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,12,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,13,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,14,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,15,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V3,V3,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V3,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V4,V1,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,5,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,6,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V1,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V1_V4,V1,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V4,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V4,V4,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V4,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V5,V1,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,5,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,6,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V1,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V1_V5,V1,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V5,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V5,V5,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V5,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V6,V1,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,2,1,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,4,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,8,1,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,10,2,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,11,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,12,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,13,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V1,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V1_V6,V1,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V6,V6,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,2,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,9,2,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,10,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,11,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V6,V6,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V6,V6,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V7,V1,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,4,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,5,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,6,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,9,2,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,10,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,13,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,14,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,15,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,16,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V1,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V1_V7,V1,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V7,V7,1,1,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,9,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,12,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V7,V7,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V7,V7,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V8,V1,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V1,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V1_V8,V1,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V1_V8,V8,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V3,V2,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,5,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,12,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V2,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V2_V3,V2,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V3,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,12,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,13,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,14,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,15,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V3,V3,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V3,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V4,V2,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,7,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,8,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V2,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V2_V4,V2,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V4,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,4,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,12,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,13,2,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V4,V4,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V4,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V5,V2,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,2,1,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,10,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,11,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,12,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V2,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V2_V5,V2,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V5,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,3,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,9,2,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,10,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,11,2,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V5,V5,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V5,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V6,V2,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,3,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,10,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,11,2,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V2,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V2_V6,V2,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V6,V6,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V6,V6,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V6,V6,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V7,V2,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V2,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V2_V7,V2,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V7,V7,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V7,V7,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V7,V7,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V8,V2,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V2,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V2_V8,V2,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V2_V8,V8,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V4,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,5,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,6,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V3,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V3_V4,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V4,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V4,V4,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V3_V4,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V3_V5,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,5,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,6,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V3,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V3_V5,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V5,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V5,V5,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V3_V5,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V3_V6,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,2,1,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,7,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,8,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,10,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,11,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,12,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V3,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V3_V6,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V6,V6,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,3,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,9,2,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,10,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,11,2,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V6,V6,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V3_V6,V6,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V3_V7,V3,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,4,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,5,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,6,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,7,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,8,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,9,2,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,10,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V3,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V3_V7,V3,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V3_V7,V7,1,1,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,3,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,4,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,9,2,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,10,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,11,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,12,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,13,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V7,V7,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V3_V7,V7,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V8,V3,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V3,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V3_V8,V3,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V3_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V3_V8,V8,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V3_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V4_V5,V4,1,1,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,2,1,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,6,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,7,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,8,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V4,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V4_V5,V4,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V4_V5,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,4,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,9,2,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,12,2,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,13,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V5,V5,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V4_V5,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V4_V6,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V4,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V4_V6,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V4_V6,V6,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,5,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,6,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V6,V6,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V4_V6,V6,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V4_V7,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,5,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,12,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V4,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V4_V7,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V4_V7,V7,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,12,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,13,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,14,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,15,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V7,V7,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V4_V7,V7,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V4_V8,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V4,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V4_V8,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V4_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,4,1,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,10,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,11,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,12,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,13,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,14,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V4_V8,V8,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V4_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V5_V6,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V5,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V5_V6,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V5_V6,V6,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,4,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,5,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,6,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,12,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V6,V6,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V5_V6,V6,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V5_V7,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,5,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,12,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V5,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V5_V7,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V5_V7,V7,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,12,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,13,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,14,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,15,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V7,V7,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V5_V7,V7,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V5_V8,V5,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V5,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V5_V8,V5,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V5_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,4,1,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,10,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,11,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,12,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,13,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,14,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V5_V8,V8,SFP+1,,V5,Внутренняя оптика до V5,not PoE,Separate 10G optical link; modules unverified
+V5_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V6_V7,V6,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,4,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,5,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,6,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,7,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,8,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,9,2,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,10,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,13,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,14,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,15,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,16,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V6,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V6_V7,V6,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V6_V7,V7,1,1,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,9,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,12,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V7,V7,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V6_V7,V7,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V6_V8,V6,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V6,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V6_V8,V6,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V6_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V6_V8,V8,SFP+1,,V6,Внутренняя оптика до V6,not PoE,Separate 10G optical link; modules unverified
+V6_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V7_V8,V7,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,3,1,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,7,1,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,8,1,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,10,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,11,2,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V7,SFP+1,,V8,Внутренняя оптика до V8,not PoE,Separate 10G optical link; modules unverified
+V7_V8,V7,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V7_V8,V8,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,2,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,3,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,4,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,12,2,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,13,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10.0W PSE reference; NOT configured
+V7_V8,V8,SFP+1,,V7,Внутренняя оптика до V7,not PoE,Separate 10G optical link; modules unverified
+V7_V8,V8,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V2_V3_move_C06,V2,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,3,1,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,4,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,5,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,6,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,10,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,11,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,12,2,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V2,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V2_V3_move_C06,V2,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V2_V3_move_C06,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,4,1,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,10,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,11,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,12,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,13,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,14,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V2_V3_move_C06,V3,SFP+1,,V2,Внутренняя оптика до V2,not PoE,Separate 10G optical link; modules unverified
+V2_V3_move_C06,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V1_V3_move_A4,V1,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,5,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,12,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,13,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,14,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V1,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V1_V3_move_A4,V1,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified
+V1_V3_move_A4,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,12,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,13,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,14,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,15,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V1_V3_move_A4,V3,SFP+1,,V1,Внутренняя оптика до V1,not PoE,Separate 10G optical link; modules unverified
+V1_V3_move_A4,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V4_move_C01,V3,1,1,A3,Mist AP63 — Студия,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,2,1,C04,Камера студии · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,3,1,C05,Камера столовой · у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,4,1,C06,Камера кухни · у вытяжки,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,5,1,E04,Телевизор в зале,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,6,1,E06,Телевизор в студии,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,7,1,E07,Zigbee в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,9,2,A5,Mist AP63 — Зал,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,10,2,E02,Камера переднего порча,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,11,2,E03,Камера окон зала,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,12,2,E08,Samsung в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,13,2,G01,Датчик уровня воды · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,14,2,G02,Счётчик Victron · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,15,2,G03,Vue3 ESPHome · Ethernet,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,16,2,G04,Камера гаража → ворота,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V3,SFP+1,,V4,Внутренняя оптика до V4,not PoE,Separate 10G optical link; modules unverified
+V3_V4_move_C01,V3,SFP+2,,SPARE,Резерв SFP+,not PoE,Unused in proposed topology
+V3_V4_move_C01,V4,1,1,A1,Mist AP63 — Дальняя спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,2,1,A2,Mist AP63 — Вторая спальня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,3,1,E01,Розетка между окнами,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,4,1,E05,Телевизор во второй спальне,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,5,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,6,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,7,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,8,1,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,9,2,A4,Mist AP63 — Кухня,ap_pse_reserve,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,10,2,C01,Камера студии · у шкафа,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,11,2,C02,Камера дальней спальни · окно во двор,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,12,2,C03,Камера второй спальни · угол у окна,camera_pse_scenario,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,13,2,E09,Резервная точка в коридоре,unbudgeted_unknown,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,14,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,15,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,16,2,SPARE,Резерв RJ45,unused,Proposed actual netPower 16P; fixed grouping at AP30W/camera10W PSE reference; NOT configured
+V3_V4_move_C01,V4,SFP+1,,V3,Внутренняя оптика до V3,not PoE,Separate 10G optical link; modules unverified
+V3_V4_move_C01,V4,SFP+2,,SHED,Одна оптическая линия в шед,not PoE,10G goal; modules unverified

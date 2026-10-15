@@ -16,11 +16,20 @@ ends = {e['id']: e for e in d['endpoints']}
 candidates = {c['id']: c for c in d['candidates']}
 risers = {s['id']: s for s in g['risers']}
 garage_ends = [e for e in ends.values() if e['floor'] == 'garage']
-assert d['version'] == r['design_version'] == 5
-assert len(d['endpoints']) == len(ends) == 18
-assert len(candidates) == 3 and len(r['cables']) == 54
+assert d['version'] == r['design_version'] == 6
+assert len(d['endpoints']) == len(ends) == 24
+assert len(candidates) == 3 and len(r['cables']) == 72
 assert len(garage_ends) == 4 and len(risers) == 4
 assert len(r['garage_riser_alternatives']) == 48
+added_camera_ids={x['id'] for x in d['additional_camera_placements']['cameras']}
+assert added_camera_ids == {'C01','C02','C03','C04','C05','C06'}
+assert sum(e['kind']=='camera' for e in ends.values()) == 9
+for camera in d['additional_camera_placements']['cameras']:
+    e=ends[camera['id']]
+    assert e['floor']=='upper' and e['kind']=='camera' and e['power']=='PoE'
+    assert [e['x'],e['y'],e['z']] == camera['proposed_xyz_m']
+    assert e['ambiguities'] and camera['height_basis']
+    assert camera['opening_provenance'] or camera['asset_provenance']
 assert g['active_route_mode'] == 'outdoor_roof'
 assert all(x['comparison_only'] and not x['selected'] for x in r['garage_riser_alternatives'])
 assert g['route_contract']['garage_switch'] is False
@@ -202,12 +211,12 @@ for c in candidates.values():
 
 for s in r['summary']:
     rows = [x for x in r['cables'] if x['candidate'] == s['id']]
-    assert len(rows) == len({x['endpoint'] for x in rows}) == 18
+    assert len(rows) == len({x['endpoint'] for x in rows}) == 24
     for field in ['geometric_m','design_m','cut_m']:
         close(sum(x[field] for x in rows), s['copper_'+field])
         for floor in ['upper','garage']:
             close(sum(x[field] for x in rows if x['floor'] == floor), s[floor+'_'+field])
-    for floor, count in [('upper',14),('garage',4)]:
+    for floor, count in [('upper',20),('garage',4)]:
         assert s[floor+'_runs'] == count
     close(s['copper_geometric_m'], expected_total([s['x'],s['z']]))
     close(s['extra_copper_vs_best_grid_m'], s['copper_geometric_m']-r['grid_min']['copper_geometric_m'])
@@ -218,7 +227,14 @@ for s in r['summary']:
     old=next(x for x in historical['summary'] if x['id'] == s['id'])
     assert s['fiber'] == old['fiber'], 'Garage route update must not change fiber/power length proxy'
     close(s['historical_wall_comparison']['copper_geometric_m'],old['copper_geometric_m'])
-    close(s['historical_wall_comparison']['additional_geometry_m'],s['copper_geometric_m']-old['copper_geometric_m'])
+    common_rows=[x for x in rows if x['endpoint'] not in added_camera_ids]
+    assert len(common_rows)==s['historical_wall_comparison']['compared_endpoint_count']==18
+    close(s['historical_wall_comparison']['current_common_endpoint_geometric_m'],sum(x['geometric_m'] for x in common_rows))
+    close(s['historical_wall_comparison']['current_common_endpoint_cut_m'],sum(x['cut_m'] for x in common_rows))
+    close(s['historical_wall_comparison']['additional_geometry_m'],sum(x['geometric_m'] for x in common_rows)-old['copper_geometric_m'])
+    assert s['additional_camera_runs']==6
+    for field in ['geometric_m','design_m','cut_m']:
+        close(s['additional_camera_'+field],sum(x[field] for x in rows if x['endpoint'] in added_camera_ids))
 
 assert len(r['garage_roof_sensitivity']) == 3*len(roof['sensitivity_extra_common_outdoor_m'])
 for item in r['garage_roof_sensitivity']:
@@ -233,26 +249,28 @@ for x, z, total in r['grid']:
     assert poly.contains(Point(x,z))
     close(total, expected_total([x,z]))
 best = min(r['grid'], key=lambda row:row[2])
-assert r['grid_min']['endpoint_count'] == 18
+assert r['grid_min']['endpoint_count'] == 24
 assert best[:2] == [r['grid_min']['x'],r['grid_min']['z']]
 close(best[2], r['grid_min']['copper_geometric_m'])
 for e in ends.values():
     if e['kind'] == 'ap':
         assert Polygon(next(room['polygon'] for room in a['rooms'] if room['id'] == e['room'])).contains(Point(e['x'],e['z']))
-for filename, count in [('cable-schedule.csv',54),('historical-garage-wall-riser-alternatives-v4.csv',48),('garage-roof-sensitivity.csv',len(r['garage_roof_sensitivity']))]:
+    if e['id'] in added_camera_ids:
+        assert Polygon(next(room['polygon'] for room in a['rooms'] if room['id'] == e['room'])).contains(Point(e['x'],e['z']))
+for filename, count in [('cable-schedule.csv',72),('additional-camera-placements.csv',6),('historical-garage-wall-riser-alternatives-v4.csv',48),('garage-roof-sensitivity.csv',len(r['garage_roof_sensitivity']))]:
     with (R/'exports'/filename).open() as f:
         assert len(list(csv.DictReader(f))) == count
 for suffix in ['svg','png']:
     files = list((R/'figures').glob('*.'+suffix))
-    assert len(files) == 12, (suffix,len(files))
+    assert len(files) == 16, (suffix,len(files))
     for path in files:
         if suffix == 'svg':
             ET.parse(path)
         else:
             with Image.open(path) as im:
                 im.verify()
-h = (R/'atlas.html').read_text()
-assert h.count('<details>') == 12
+h = (R/'single-switch-comparison.html').read_text()
+assert h.count('<details>') == 16
 assert not re.search(r'<(?:script|img)[^>]+src=[\"\']https?',h)
 assert 'fetch(' not in h
 for href in re.findall(r'\]\(([^)]+)\)',(R/'README.md').read_text()):
@@ -261,9 +279,9 @@ for href in re.findall(r'\]\(([^)]+)\)',(R/'README.md').read_text()):
 receipt = json.loads((R/'infrastructure/provisioning-receipt.json').read_text())
 assert receipt['repository']['private'] is True
 verification = {
-    'date_local':'2026-10-14','design_version':5,'routes':54,'garage_routes':12,
-    'historical_garage_riser_alternatives':48,'independent_route_cost_checks':'all 54 current routes, 48 historical wall alternatives, and all current optimization grid points; historical wall paths are excluded from active grid',
-    'grid_points_checked':len(r['grid']),'fiber_routes':3,'figures':12,'figure_formats':['SVG','PNG'],
+    'date_local':'2026-10-14','design_version':6,'routes':72,'garage_routes':12,'camera_endpoints':9,
+    'historical_garage_riser_alternatives':48,'independent_route_cost_checks':'all 72 current routes, 48 historical wall alternatives, and all current optimization grid points; historical wall paths are excluded from active grid',
+    'grid_points_checked':len(r['grid']),'fiber_routes':3,'figures':16,'figure_formats':['SVG','PNG'],
     'accounting':'passed','route_containment':'attic paths and garage ceiling perimeter paths passed within assumed geometry; wall transitions checked separately',
     'garage_routing':'four independent outdoor cables via provisional roof entry R1; shortest garage perimeter arc per endpoint; exterior wall tail counted once',
     'garage_roof_sensitivity':'each additional common outdoor metre adds 4 total geometric metres and 4.6 design metres before rounding',

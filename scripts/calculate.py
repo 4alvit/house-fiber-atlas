@@ -114,6 +114,7 @@ def fiber(c,yard_depth=None,floor_drop=None):
  route=[[c['x'],c['y'],c['z']]]+[[x,p['attic_cable_y_m'],z] for x,z in path]+[[duct[0][0],p['attic_cable_y_m'],duct[0][1]]]+[[x,ground_y,z] for x,z in duct]+[[duct[-1][0],-floor_drop+f['shed_switch_above_yard_m'],duct[-1][1]],[shed[0],-floor_drop+f['shed_switch_above_yard_m'],shed[1]]]
  return dict(attic_m=attic,house_up_m=up,house_descent_m=descent,outside_offset_m=outside,duct_m=duct_m,shed_tail_m=shed_tail_m,shed_rise_m=rise,geometric_m=geom,design_m=geom*(1+p['route_allowance_fraction'])+p['fiber_slack_house_m']+p['fiber_slack_shed_m'],route_xyz=route,path_xz=path,duct_xz=duct)
 rows=[];summary=[]
+added_camera_ids={camera['id'] for camera in d.get('additional_camera_placements',{}).get('cameras',[])}
 wall_snapshot=json.loads((ROOT/garage['wall_riser_comparison_reference']).read_text())
 alternatives=[dict(x,selected=False,selected_in_wall_comparison=x['selected'],comparison_only=True) for x in wall_snapshot['garage_riser_alternatives']]
 for c in d['candidates']:
@@ -125,11 +126,18 @@ for c in d['candidates']:
   totals.update({floor+'_'+field:sum(x[field] for x in subset) for field in ['geometric_m','design_m','cut_m']})
  totals['components_m']={field:sum(x[field] for x in r) for field in ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m','garage_perimeter_m','garage_wall_tail_m','garage_endpoint_tail_m','roof_entry_m','roof_m','exterior_m','outdoor_m','slack_m']}
  previous=next(x for x in wall_snapshot['summary'] if x['id']==c['id'])
+ common_rows=[x for x in r if x['endpoint'] not in added_camera_ids]
+ added_rows=[x for x in r if x['endpoint'] in added_camera_ids]
+ totals['additional_camera_runs']=len(added_rows)
+ totals.update({'additional_camera_'+field:sum(x[field] for x in added_rows) for field in ['geometric_m','design_m','cut_m']})
  totals['garage_route_mode']='outdoor_roof'
- totals['historical_wall_comparison']={'status':'superseded internal-wall scenario, not the active route',
+ totals['historical_wall_comparison']={'status':'superseded internal-wall scenario; comparison excludes newly added cameras to retain the original endpoint set',
+                                      'compared_endpoint_count':len(common_rows),
                                       'copper_geometric_m':previous['copper_geometric_m'],
                                       'copper_cut_m':previous['copper_cut_m'],
-                                      'additional_geometry_m':sum(x['geometric_m'] for x in r)-previous['copper_geometric_m']}
+                                      'current_common_endpoint_geometric_m':sum(x['geometric_m'] for x in common_rows),
+                                      'current_common_endpoint_cut_m':sum(x['cut_m'] for x in common_rows),
+                                      'additional_geometry_m':sum(x['geometric_m'] for x in common_rows)-previous['copper_geometric_m']}
  summary.append(dict(**c,copper_geometric_m=sum(x['geometric_m'] for x in r),copper_design_m=sum(x['design_m'] for x in r),copper_cut_m=sum(x['cut_m'] for x in r),longest_cut_m=max(x['cut_m'] for x in r),fiber=f,**totals))
 # Prepare corner-to-terminal shortest distances once for the global 0.20m grid.
 terminals=[];endpoint_options=[]
@@ -173,12 +181,24 @@ results=dict(design_version=d['version'],assumptions=p,garage=garage,summary=sum
              garage_riser_alternatives=alternatives,garage_riser_alternatives_status='historical comparison only; all selected=false in current design',
              garage_wall_comparison_reference=garage['wall_riser_comparison_reference'],garage_roof_sensitivity=roof_sensitivity,
              grid_min={'x':best[0],'z':best[1],'copper_geometric_m':best[2],'grid_step_m':.2,'endpoint_count':len(d['endpoints']),
-                       'scope':'Global grid inside assumed attic footprint; full 18-run cost with four garage cables via the fixed provisional roof entry R1, outdoor route and shortest garage perimeter arcs; no historical wall riser optimization; not limited to mountable wall cavities'},grid=grid,fiber_sensitivity=sensitivity)
+                       'scope':f'Global grid inside assumed attic footprint; full {len(d["endpoints"])}-run cost with four garage cables via the fixed provisional roof entry R1, outdoor route and shortest garage perimeter arcs; no historical wall riser optimization; not limited to mountable wall cavities'},grid=grid,fiber_sensitivity=sensitivity)
 (ROOT/'data/results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
 def scalar_rows(rows):return [{k:v for k,v in row.items() if not isinstance(v,(list,dict,tuple))} for row in rows]
 for filename,data in [('cable-schedule.csv',scalar_rows(rows)),('garage-roof-sensitivity.csv',roof_sensitivity),('fiber-sensitivity.csv',sensitivity)]:
  with (ROOT/'exports'/filename).open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator="\n");w.writeheader();w.writerows(data)
+camera_export=[]
+for camera in d.get('additional_camera_placements',{}).get('cameras',[]):
+ x,y,z=camera['proposed_xyz_m']
+ camera_export.append(dict(id=camera['id'],name=camera['name'],room=camera['room'],x_m=x,y_m=y,z_m=z,
+                           user_description=camera['user_description'],placement_basis=camera['placement_basis'],
+                           height_basis=camera['height_basis'],power=camera['power'],
+                           opening_ids='; '.join(item['opening_id'] for item in camera['opening_provenance']),
+                           asset_ids='; '.join(item['asset_id'] for item in camera['asset_provenance']),
+                           ambiguities='; '.join(camera['ambiguities'])))
+if camera_export:
+ with (ROOT/'exports/additional-camera-placements.csv').open('w',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(camera_export[0]),lineterminator='\n');w.writeheader();w.writerows(camera_export)
 # Route-by-route vertex export for CAD/interchange, including all vertical runs.
 with (ROOT/'exports/route-vertices.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['candidate','endpoint','vertex','x_m','y_m','z_m'])

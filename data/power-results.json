@@ -5,7 +5,7 @@
     "schema": "house-fiber-atlas.power-design.v1",
     "date_local": "2026-10-14",
     "intent": "Direct battery DC from shed to house switch over a dedicated copper AWG12 feeder; no AC inverter in this switch feeder",
-    "implementation_status": "Design only. No live configuration or electrical wiring changed. Low-voltage operating boundary, protection and full endpoint capacity require resolution.",
+    "implementation_status": "Design only. No live configuration or wiring changed. User-confirmed battery range51.8–56.1V; voltage at switches, PoE loads, protection and installation remain to verify.",
     "switch": {
       "manufacturer": "MikroTik",
       "model": "netPower 16P",
@@ -19,8 +19,8 @@
       "rj45_ports": 16,
       "rj45_speed_gbps": 1,
       "sfp_plus_ports": 2,
-      "required_copper_lines": 18,
-      "copper_port_deficit": 2,
+      "required_copper_lines": 24,
+      "copper_port_deficit": 8,
       "high_voltage_input_v": [
         48,
         57
@@ -54,10 +54,11 @@
       "charge_upper_v": 56.1,
       "charge_upper_source": "User confirmed",
       "nominal_v": null,
-      "minimum_v": null,
+      "minimum_v": 51.8,
       "cell_count": null,
       "bms_disconnect_v": null,
-      "note": "Do not infer cell count or a56.1V minimum. Charge ceiling is not a transient guarantee. Never change pack charge limits just to suit a network switch."
+      "note": "User-confirmed operating range51.8–56.1V. Cell count, BMS threshold and transients are unverified. Do not change battery charge limits to suit network equipment.",
+      "minimum_source": "User corrected minimum to51.8V; supersedes earlier51.2V statement"
     },
     "input_limits_v": {
       "min": 48,
@@ -171,6 +172,28 @@
       "critical_dependency": "Must not depend on house or shed switch PoE or a software-controlled network power port. BMS or common battery failure remains shared.",
       "status": "User confirmed a5V Orion model. Exact article, input range over battery operating range, rated output current and delivery at Pi connector remain unverified. Base design uses one Orion5V stage, without assuming an intermediate12V rail.",
       "orion_output_user_confirmed_v": 5
+    },
+    "camera_expansion": {
+      "additional_cameras": 6,
+      "total_cameras": 9,
+      "additional_endpoint_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "supply": "Ethernet/PoE from house switch; user confirmed",
+      "models": null,
+      "measured_load_w": null,
+      "poe_class": null,
+      "known_requested_poe_loads": {
+        "mist_ap63": 5,
+        "cameras": 9
+      },
+      "additional_corridor_power": "Actual Ethernet/PoE support and demand of Zigbee/Samsung/reserve AP remain unverified",
+      "budget_status": "No measured full-system load assigned. Existing 40/80/120/160W DC scenarios are illustrative total switch-input loads, not certification of 5AP plus9cameras."
     }
   },
   "baselines": [
