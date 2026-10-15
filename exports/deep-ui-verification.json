@@ -1,0 +1,26 @@
+{
+  "schema": "house-fiber-atlas.deep-ui-verification.v1",
+  "date": "2026-10-14",
+  "status": "passed",
+  "browser": "Codex in-app browser",
+  "url": "http://127.0.0.1:8847/atlas.html",
+  "viewport_width_px": 319,
+  "document_scroll_width_px": 319,
+  "checks": [
+    "Default: V3 root, 24 cable rows, 8 failure rows",
+    "Default51.8V/60C/camera10W/PSEdrop0.5V: V2PSE50.203V, V3PSE50.025V",
+    "PSEdrop1V: both switches fail, displayed49.693V/49.513V",
+    "RootV2: interconnect failure leaves11endpoints/0garage/3cameras",
+    "G04 selection displays V3,22.70m geometry,29m cut",
+    "AWG12/10/8 table V3:50.025/50.488/50.773V",
+    "No horizontal overflow at319px",
+    "Four PNG/SVG figures independently inspected; AWG case selection corrected",
+    "Canvas TypeScript strict check passed"
+  ],
+  "temporary_viewport_override_reset": true,
+  "sha256": {
+    "atlas.html": "7265069bfb25ba627476b6854da59ca570b82515a7b329f2d5378f9736ca1e22",
+    "house-fiber-atlas.canvas.tsx": "0c601e0b6c75198a3f19f2c57a367df3d0a91c590dbf5a1e082a69457c958c7b",
+    "data/final-decision.json": "f1436484656edb73ecd7c168908be7afafd452255a9ae5c135b28d0e26eb45c0"
+  }
+}

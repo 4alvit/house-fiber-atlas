@@ -1,0 +1,3 @@
+entry_switch,shed_fiber_geometric_m,shed_fiber_cut_m,inter_fiber_cut_m,dc_one_way_m,local_endpoint_count,transit_endpoint_count,local_ap_ids,local_camera_ids,root_switch_failure_shed_disconnected_endpoints,second_switch_failure_shed_disconnected_endpoints,second_switch_failure_still_shed_connected_endpoints
+V2,24.039167553423766,34,15,65,11,13,"[""A1"", ""A2"", ""A4""]","[""C01"", ""C02"", ""C03""]",24,13,11
+V3,28.55003242571019,39,15,65,13,11,"[""A3"", ""A5""]","[""E02"", ""E03"", ""G04"", ""C04"", ""C05"", ""C06""]",24,11,13

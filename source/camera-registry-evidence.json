@@ -1,0 +1,17 @@
+{
+  "schema": "house-fiber-atlas.camera-registry-evidence.v1",
+  "date": "2026-10-14",
+  "method": "Read-only HA entity/device registry; deduplicated by device internally. Credentials, addresses, identifiers and media excluded.",
+  "scope": "Historical registry evidence, not a live inventory or a mapping to the nine planned camera endpoints.",
+  "records": [
+    {"zone_label": "front", "manufacturer": "tp-link", "model": "Tapo C120", "hardware_revision": null},
+    {"zone_label": "living", "manufacturer": "tp-link", "model": "Tapo C225", "hardware_revision": null},
+    {"zone_label": "dining", "manufacturer": "tp-link", "model": "Tapo C225", "hardware_revision": null},
+    {"zone_label": "kitchen", "manufacturer": "tp-link", "model": "Tapo C201", "hardware_revision": null},
+    {"zone_label": "bedroom", "manufacturer": "tp-link", "model": "Tapo C201", "hardware_revision": null},
+    {"zone_label": "studio", "manufacturer": "tp-link", "model": "Tapo C201", "hardware_revision": null},
+    {"zone_label": "unmapped", "manufacturer": "tp-link", "model": "Tapo C201", "hardware_revision": null}
+  ],
+  "owner_decision": "Будут новые Ethernet/PoE-камеры",
+  "design_consequence": "Do not use Tapo power specifications or PoE splitters in the planned camera budget. New native Ethernet/PoE camera models and peak PSE demand remain unknown."
+}

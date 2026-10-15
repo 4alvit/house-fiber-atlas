@@ -1,0 +1,1548 @@
+{
+  "schema": "house-fiber-atlas.deep-network-review.v1",
+  "review_date": "2026-10-14",
+  "scope": "Independent network, optical and installation review. No live network changes; base design files unchanged.",
+  "source_sha256": {
+    "data/design.json": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
+    "data/dual-results.json": "9d795702ab3b28533c1ca4a94fe281bc267b55ee8623a4486bb6439e3b4f720f",
+    "data/results.json": "78efb8c9a9a51d353f50de7f046a9853b8f65149750e3ef1c0e3378cbb02bd5b",
+    "data/inventory.json": "4172c17b0cef953bfaabf44762ea740f74609a28abb6a04edb1830a915fdbe85",
+    "data/power-design.json": "a497298d066d7b3ebb705a1c7b63196feeabb96c755b5e3ec45253d072f677a3",
+    "research/ruview-shed-ap-review.md": "776aa7e6bcdb6a1a5ffb4544c6398bf946e39fd3c9f75752bf196541684ca97c"
+  },
+  "base_pair_id": "V2_V3",
+  "recommended_root": "V3",
+  "decision": {
+    "status": "recommended_for_synthesis",
+    "reason": "Prioritize four garage connections and six camera paths to shed services when V2 or house interconnect fails.",
+    "extra_shed_fiber_cut_m": 5,
+    "extra_shed_fiber_geometric_m": 4.510864872286422,
+    "does_not_create_redundancy": true,
+    "does_not_change_copper_assignment": true,
+    "does_not_change_DC_routes": true
+  },
+  "endpoint_count": 24,
+  "camera_count": 9,
+  "new_native_ethernet_poe_cameras_confirmed": true,
+  "endpoints": [
+    {
+      "id": "E01",
+      "name": "Розетка между окнами",
+      "kind": "socket",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "E02",
+      "name": "Камера переднего порча",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "E03",
+      "name": "Камера окон зала",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "E04",
+      "name": "Телевизор в зале",
+      "kind": "tv",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "E05",
+      "name": "Телевизор во второй спальне",
+      "kind": "tv",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "E06",
+      "name": "Телевизор в студии",
+      "kind": "tv",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "E07",
+      "name": "Zigbee в коридоре",
+      "kind": "iot",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "E08",
+      "name": "Samsung в коридоре",
+      "kind": "iot",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "E09",
+      "name": "Резервная точка в коридоре",
+      "kind": "reserve",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "A1",
+      "name": "Mist AP63 — Дальняя спальня",
+      "kind": "ap",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "A2",
+      "name": "Mist AP63 — Вторая спальня",
+      "kind": "ap",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "A3",
+      "name": "Mist AP63 — Студия",
+      "kind": "ap",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "A4",
+      "name": "Mist AP63 — Кухня",
+      "kind": "ap",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "A5",
+      "name": "Mist AP63 — Зал",
+      "kind": "ap",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "G01",
+      "name": "Датчик уровня воды · Ethernet",
+      "kind": "iot",
+      "floor": "garage",
+      "switch_id": "V3"
+    },
+    {
+      "id": "G02",
+      "name": "Счётчик Victron · Ethernet",
+      "kind": "iot",
+      "floor": "garage",
+      "switch_id": "V3"
+    },
+    {
+      "id": "G03",
+      "name": "Vue3 ESPHome · Ethernet",
+      "kind": "iot",
+      "floor": "garage",
+      "switch_id": "V3"
+    },
+    {
+      "id": "G04",
+      "name": "Камера гаража → ворота",
+      "kind": "camera",
+      "floor": "garage",
+      "switch_id": "V3"
+    },
+    {
+      "id": "C01",
+      "name": "Камера студии · у шкафа",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "C02",
+      "name": "Камера дальней спальни · окно во двор",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "C03",
+      "name": "Камера второй спальни · угол у окна",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V2"
+    },
+    {
+      "id": "C04",
+      "name": "Камера студии · у окна",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "C05",
+      "name": "Камера столовой · у окна",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V3"
+    },
+    {
+      "id": "C06",
+      "name": "Камера кухни · у вытяжки",
+      "kind": "camera",
+      "floor": "upper",
+      "switch_id": "V3"
+    }
+  ],
+  "root_options": [
+    {
+      "id": "root_V2",
+      "entry_switch_id": "V2",
+      "downstream_switch_id": "V3",
+      "recommended": false,
+      "house_pair_id": "V2_V3",
+      "copper_cut_m": 282,
+      "shed_fiber_geometric_m": 24.039167553423763,
+      "shed_fiber_design_m": 33.64504268643732,
+      "shed_fiber_cut_m": 34,
+      "internal_fiber_geometric_m": 7.749999999999998,
+      "internal_fiber_design_m": 14.912499999999998,
+      "internal_fiber_cut_m": 15,
+      "total_two_cable_cut_m": 49,
+      "dc_feeders_unchanged": [
+        {
+          "switch_id": "V2",
+          "one_way_design_m": 30
+        },
+        {
+          "switch_id": "V3",
+          "one_way_design_m": 35
+        }
+      ],
+      "direct_endpoint_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "direct_endpoint_count": 11,
+      "direct_camera_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "direct_camera_count": 3,
+      "direct_garage_ids": [],
+      "direct_garage_count": 0,
+      "sfp_plus": [
+        {
+          "switch_id": "SHED",
+          "used_backbone": 1,
+          "free_before_NAS": 1
+        },
+        {
+          "switch_id": "V2",
+          "used_backbone": 2,
+          "free": 0
+        },
+        {
+          "switch_id": "V3",
+          "used_backbone": 1,
+          "free": 1
+        }
+      ],
+      "route_xyz_house_to_shed": [
+        [
+          3.37597,
+          1.4,
+          6.9
+        ],
+        [
+          3.37597,
+          3.0,
+          6.9
+        ],
+        [
+          4.55,
+          3.0,
+          0.0
+        ],
+        [
+          4.55,
+          3.0,
+          -0.2
+        ],
+        [
+          4.55,
+          -3.1599999999999997,
+          -0.2
+        ],
+        [
+          3.5,
+          -3.1599999999999997,
+          -0.2
+        ],
+        [
+          3.5,
+          -3.1599999999999997,
+          -5.0
+        ],
+        [
+          4.53,
+          -3.1599999999999997,
+          -5.0
+        ],
+        [
+          4.53,
+          -1.46,
+          -5.0
+        ],
+        [
+          4.53,
+          -1.46,
+          -5.5
+        ]
+      ]
+    },
+    {
+      "id": "root_V3",
+      "entry_switch_id": "V3",
+      "downstream_switch_id": "V2",
+      "recommended": true,
+      "house_pair_id": "V2_V3",
+      "copper_cut_m": 282,
+      "shed_fiber_geometric_m": 28.550032425710185,
+      "shed_fiber_design_m": 38.83253728956671,
+      "shed_fiber_cut_m": 39,
+      "internal_fiber_geometric_m": 7.749999999999998,
+      "internal_fiber_design_m": 14.912499999999998,
+      "internal_fiber_cut_m": 15,
+      "total_two_cable_cut_m": 54,
+      "dc_feeders_unchanged": [
+        {
+          "switch_id": "V2",
+          "one_way_design_m": 30
+        },
+        {
+          "switch_id": "V3",
+          "one_way_design_m": 35
+        }
+      ],
+      "direct_endpoint_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "direct_endpoint_count": 13,
+      "direct_camera_ids": [
+        "C04",
+        "C05",
+        "C06",
+        "E02",
+        "E03",
+        "G04"
+      ],
+      "direct_camera_count": 6,
+      "direct_garage_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
+      ],
+      "direct_garage_count": 4,
+      "sfp_plus": [
+        {
+          "switch_id": "SHED",
+          "used_backbone": 1,
+          "free_before_NAS": 1
+        },
+        {
+          "switch_id": "V3",
+          "used_backbone": 2,
+          "free": 0
+        },
+        {
+          "switch_id": "V2",
+          "used_backbone": 1,
+          "free": 1
+        }
+      ],
+      "route_xyz_house_to_shed": [
+        [
+          3.37597,
+          1.4,
+          11.45
+        ],
+        [
+          3.37597,
+          3.0,
+          11.45
+        ],
+        [
+          4.55,
+          3.0,
+          0.0
+        ],
+        [
+          4.55,
+          3.0,
+          -0.2
+        ],
+        [
+          4.55,
+          -3.1599999999999997,
+          -0.2
+        ],
+        [
+          3.5,
+          -3.1599999999999997,
+          -0.2
+        ],
+        [
+          3.5,
+          -3.1599999999999997,
+          -5.0
+        ],
+        [
+          4.53,
+          -3.1599999999999997,
+          -5.0
+        ],
+        [
+          4.53,
+          -1.46,
+          -5.0
+        ],
+        [
+          4.53,
+          -1.46,
+          -5.5
+        ]
+      ]
+    }
+  ],
+  "failure_assumptions": [
+    "Counts describe physical network paths assuming surviving devices remain powered and forwarding/VLAN configuration works.",
+    "NAS/HA/router services are assumed in shed for reachability comparison; service location and actual application continuity must be verified.",
+    "Locally switching isolated segments may lose central DHCP/DNS/routing or cross-switch applications.",
+    "Unavailable attachment does not necessarily mean a non-PoE endpoint itself loses power."
+  ],
+  "failure_domains": [
+    {
+      "root": "V2",
+      "failure": "house_interconnect_break",
+      "shed_reachable_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "shed_reachable_count": 11,
+      "shed_reachable_camera_count": 3,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "isolated_count": 13,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "Other house switch may still switch its own local ports. Physical path only; service configuration not verified."
+    },
+    {
+      "root": "V2",
+      "failure": "V2_switch_or_DC_branch_failure",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "attachment_unavailable_count": 11,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "isolated_count": 13,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "Unavailable means network attachment lost, not proof that independently powered endpoint electronics are off."
+    },
+    {
+      "root": "V2",
+      "failure": "V3_switch_or_DC_branch_failure",
+      "shed_reachable_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "shed_reachable_count": 11,
+      "shed_reachable_camera_count": 3,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "attachment_unavailable_count": 13,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "Unavailable means network attachment lost, not proof that independently powered endpoint electronics are off."
+    },
+    {
+      "root": "V2",
+      "failure": "shed_LAN_fiber_or_shed_switch_failure",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "isolated_count": 24,
+      "internet": "unavailable_if_gateway_router_in_shed",
+      "note": "House-house local switching can remain. NAS/HA in shed not reachable over this topology."
+    },
+    {
+      "root": "V2",
+      "failure": "PON_strand_only_failure",
+      "shed_reachable_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "shed_reachable_count": 24,
+      "shed_reachable_camera_count": 9,
+      "shed_reachable_garage_count": 4,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "unavailable",
+      "note": "Separate LAN strand and powered switches can retain local shed services."
+    },
+    {
+      "root": "V2",
+      "failure": "shared_shed_cable_cut",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "isolated_count": 24,
+      "internet": "unavailable",
+      "note": "Both PON and LAN strands share this cable; two fibers are not physical-path redundancy."
+    },
+    {
+      "root": "V2",
+      "failure": "common_battery_or_BMS_failure",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "attachment_unavailable_count": 24,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "house_network_unavailable",
+      "note": "Separate branch protection does not create independent energy sources."
+    },
+    {
+      "root": "V2",
+      "failure": "shared_garage_roof_route_failure",
+      "shed_reachable_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "shed_reachable_count": 20,
+      "shed_reachable_camera_count": 8,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
+      ],
+      "attachment_unavailable_count": 4,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "All four garage cables share external routing and R1 entry; root choice cannot remove this common cause."
+    },
+    {
+      "root": "V3",
+      "failure": "house_interconnect_break",
+      "shed_reachable_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "shed_reachable_count": 13,
+      "shed_reachable_camera_count": 6,
+      "shed_reachable_garage_count": 4,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "isolated_count": 11,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "Other house switch may still switch its own local ports. Physical path only; service configuration not verified."
+    },
+    {
+      "root": "V3",
+      "failure": "V2_switch_or_DC_branch_failure",
+      "shed_reachable_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "shed_reachable_count": 13,
+      "shed_reachable_camera_count": 6,
+      "shed_reachable_garage_count": 4,
+      "attachment_unavailable_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "attachment_unavailable_count": 11,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "Unavailable means network attachment lost, not proof that independently powered endpoint electronics are off."
+    },
+    {
+      "root": "V3",
+      "failure": "V3_switch_or_DC_branch_failure",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "A3",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "attachment_unavailable_count": 13,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A4",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "isolated_count": 11,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "Unavailable means network attachment lost, not proof that independently powered endpoint electronics are off."
+    },
+    {
+      "root": "V3",
+      "failure": "shed_LAN_fiber_or_shed_switch_failure",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "isolated_count": 24,
+      "internet": "unavailable_if_gateway_router_in_shed",
+      "note": "House-house local switching can remain. NAS/HA in shed not reachable over this topology."
+    },
+    {
+      "root": "V3",
+      "failure": "PON_strand_only_failure",
+      "shed_reachable_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "shed_reachable_count": 24,
+      "shed_reachable_camera_count": 9,
+      "shed_reachable_garage_count": 4,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "unavailable",
+      "note": "Separate LAN strand and powered switches can retain local shed services."
+    },
+    {
+      "root": "V3",
+      "failure": "shared_shed_cable_cut",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [],
+      "attachment_unavailable_count": 0,
+      "powered_switch_group_isolated_from_shed_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "isolated_count": 24,
+      "internet": "unavailable",
+      "note": "Both PON and LAN strands share this cable; two fibers are not physical-path redundancy."
+    },
+    {
+      "root": "V3",
+      "failure": "common_battery_or_BMS_failure",
+      "shed_reachable_ids": [],
+      "shed_reachable_count": 0,
+      "shed_reachable_camera_count": 0,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "attachment_unavailable_count": 24,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "house_network_unavailable",
+      "note": "Separate branch protection does not create independent energy sources."
+    },
+    {
+      "root": "V3",
+      "failure": "shared_garage_roof_route_failure",
+      "shed_reachable_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "shed_reachable_count": 20,
+      "shed_reachable_camera_count": 8,
+      "shed_reachable_garage_count": 0,
+      "attachment_unavailable_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
+      ],
+      "attachment_unavailable_count": 4,
+      "powered_switch_group_isolated_from_shed_ids": [],
+      "isolated_count": 0,
+      "internet": "depends_on_reachable_shed_path",
+      "note": "All four garage cables share external routing and R1 entry; root choice cannot remove this common cause."
+    }
+  ],
+  "hardware_constraints": [
+    {
+      "id": "three_switch_ports",
+      "status": "manufacturer_and_user_confirmed",
+      "finding": "Each netPower has16x1GbE and2x10GSFP+. House24runs fit32ports with8spare. Planned identical second house and shed units are user-confirmed, not live-discovered.",
+      "sources": [
+        "MT_PRODUCT"
+      ]
+    },
+    {
+      "id": "ten_gigabit_is_target",
+      "status": "purchase_gap",
+      "finding": "Identified purchase is1.25G BiDi. Two independent10G links need four verified transceivers, complementary wavelengths within each BiDi pair. Internal link may alternatively use a matched two-fiber10G-LR pair.",
+      "sources": [
+        "MT_BIDI",
+        "MT_OPTICS",
+        "PURCHASE_OPTICS"
+      ]
+    },
+    {
+      "id": "sfp_exhaustion_at_root",
+      "status": "topology_derivation",
+      "finding": "Root uses both SFP+ ports. Downstream switch and shed each retain one before extra equipment. A10G NAS can use shed spare SFP+; a house10G endpoint can use only downstream spare absent expansion."
+    },
+    {
+      "id": "router_and_client_bottlenecks",
+      "status": "manufacturer_plus_topology",
+      "finding": "ER-4 has three1GbE RJ45 and one1G SFP. WAN or inter-VLAN traffic through it is bounded by those ports. Same-VLAN10G forwarding may bypass it. NAS NIC/storage and actual routing remain unverified.",
+      "sources": [
+        "ER4",
+        "MT_BRIDGE"
+      ]
+    },
+    {
+      "id": "ap_uplink",
+      "status": "manufacturer",
+      "finding": "AP63 ETH0 can2.5GbE, but connected netPower RJ45 provides1GbE. ETH1 is not a general replacement PoE switch; its PSE function requires appropriate higher-power input.",
+      "sources": [
+        "AP_PORTS"
+      ]
+    },
+    {
+      "id": "known_camera_scope",
+      "status": "owner_update",
+      "finding": "Owner confirmed new native Ethernet/PoE cameras. Nine modeled camera endpoints include six new placements; old Tapo Wi-Fi camera power figures are not applicable. Exact new models, peak power and infrared/heater loads remain unknown."
+    },
+    {
+      "id": "hardware_offload",
+      "status": "configuration_gate",
+      "finding": "Preserve supported hardware-offloaded bridge/VLAN forwarding and verify it on installed firmware. A10G link-up indication is not a throughput measurement.",
+      "sources": [
+        "MT_BRIDGE"
+      ]
+    }
+  ],
+  "optical_acceptance": [
+    {
+      "id": "strand_map",
+      "status": "design",
+      "finding": "One two-fiber shed cable: strandA passive PON extension, strandB10G BiDi LAN. Separate house-house cable. No spare shed strand. PON path/termination at existing demarcation is separate from modeled LAN routing."
+    },
+    {
+      "id": "connector_polish",
+      "status": "must_verify",
+      "finding": "Purchased LC/UPC-SC/UPC and UPC adapters cannot directly mate to APC. A correctly terminated hybrid patch lead can change polish between ends, provided each mating pair matches. Photograph actual operator jack, original PON SFP/ONT and all cable ends.",
+      "sources": [
+        "UPC_APC",
+        "ATT",
+        "PURCHASE_FIBER"
+      ]
+    },
+    {
+      "id": "no_ONT_substitution",
+      "status": "architecture",
+      "finding": "Retain operator gateway/ONT and its original optical module. Ethernet SFP+ BiDi is not a PON optical module and does not reproduce provisioning.",
+      "sources": [
+        "ATT",
+        "MT_BIDI"
+      ]
+    },
+    {
+      "id": "optical_closure",
+      "status": "not_closed",
+      "finding": "For each10G wavelength/direction: minimum Tx minus receiver sensitivity must exceed measured installed loss plus chosen engineering reserve; maximum Tx minus minimum path loss must not overload receiver. For PON also obtain operator plant/splitter loss and allowed receive/return-loss budget. Check clean connector endfaces, measured loss, diagnostics and error counters before acceptance.",
+      "sources": [
+        "MT_OPTICS",
+        "UPC_APC"
+      ]
+    },
+    {
+      "id": "whole_reel_length",
+      "status": "purchase_plus_geometry",
+      "finding": "Using an uncut304.8m assembly leaves304.8m of glass per strand even if only39m route is needed. Coil storage is not optical shortening. Cutting requires appropriate retermination/splicing and updated loss test. The modeled39m is LAN installation cut length, not a complete AT&T extension measurement.",
+      "sources": [
+        "PURCHASE_FIBER"
+      ]
+    },
+    {
+      "id": "armor_and_ratings",
+      "status": "not_closed",
+      "finding": "Steel armor is conductive. Product listing does not establish wet-duct/direct-burial, UV, indoor flame rating, bend radius or pull limit. Review entry treatment/bonding for exact cable; fiber data transport does not make armor plus DC copper a galvanically isolated installation.",
+      "sources": [
+        "CORNING",
+        "PURCHASE_FIBER"
+      ]
+    }
+  ],
+  "installation_gates": [
+    {
+      "id": "wall_cavity",
+      "priority": "P0",
+      "finding": "Body is303x212x78mm. An assumed nominal2x4 cavity of3.5in=88.9mm leaves only10.9mm beyond body depth, before mounting, leads, bends, access and ventilation. This is not usable clearance. Fully flush installation is unproven; use a measured, accessible shallow projecting cabinet or furniture enclosure if needed. No manufacturer cavity clearance is invented.",
+      "sources": [
+        "MT_PRODUCT"
+      ]
+    },
+    {
+      "id": "thermal",
+      "priority": "P0",
+      "finding": "netPower ambient test rating to70C does not establish safe temperature inside a closed cavity. Log inlet/enclosure air and device/SFP temperature under hottest expected conditions and final load. Local heat is switch/SFP/conversion dissipation, not all remote PoE watts. Product16W versus manual21W maxima without attached loads differ; retain conservative21W model until measured.",
+      "sources": [
+        "MT_PRODUCT",
+        "MT_MANUAL"
+      ]
+    },
+    {
+      "id": "AWG12_termination",
+      "priority": "P0",
+      "finding": "Included screw-terminal DC adapter is specifiedAWG14-20, notAWG12. Verify a suitable transition/pigtail and terminal torque/rating; branch protection must protect the weakest segment. Do not force12AWG into an undersized terminal.",
+      "sources": [
+        "MT_MANUAL",
+        "VICTRON"
+      ]
+    },
+    {
+      "id": "DC_input_identification",
+      "priority": "P0",
+      "finding": "Manual reverses jack1/jack2 numbering between diagram and powering text. Identify high-voltage48-57V input by actual printed labels and measured polarity, not jack number.18-30V input is not a redundant51.8-56.1V input.",
+      "sources": [
+        "MT_MANUAL"
+      ]
+    },
+    {
+      "id": "wet_route",
+      "priority": "P0",
+      "finding": "AWG12 is size, not a cable listing. Southwire NM-B is dry-location cable and excludes burial in conduit/outdoor use. Exact owned jacket markings unknown. Select cable for wet external route, temperature, UV and indoor transition; an outdoor conduit does not establish a dry location.",
+      "sources": [
+        "SW_NMB",
+        "SW_SELECTOR"
+      ]
+    },
+    {
+      "id": "DC_protection",
+      "priority": "P0",
+      "finding": "Each house feeder and shed load branch needs designed DC isolation/protection, appropriate DC voltage and interruption ratings, termination and fault-current review. Common battery/BMS remains a common failure. Do not infer fuse size solely from12AWG or modeled normal current.",
+      "sources": [
+        "VICTRON"
+      ]
+    },
+    {
+      "id": "shield_bonding",
+      "priority": "P1",
+      "finding": "netPower manual specifies shielded peripheral cables. Resolve complete shield/earth/bonding scheme with actual copper, connectors, cabinets and external camera/garage paths; reject the unidentified CCA roll for permanent PoE.",
+      "sources": [
+        "MT_MANUAL",
+        "CORNING"
+      ]
+    },
+    {
+      "id": "R1_penetration",
+      "priority": "P0",
+      "finding": "Survey separate flashed/sealed roof penetration beside ventilation pipe; do not use live vent cavity. Confirm four-cable bundle support, drip/water route, firestopping and separation against actual construction. All heights and access are model assumptions."
+    },
+    {
+      "id": "AP_mounting",
+      "priority": "P0",
+      "finding": "AP63 wall/pole brackets are documented; face-down on insulation is not. Keep heat-dissipating surfaces free, mechanically support each3.4kg AP and confirm intended orientation/bracket arrangement. Five bodies total17kg, excluding brackets.",
+      "sources": [
+        "AP_MOUNT",
+        "AP_SPEC"
+      ]
+    },
+    {
+      "id": "AP_temperature",
+      "priority": "P0",
+      "finding": "AP63 rated ambient−40..55C with solar loading or−40..65C without solar. A50C+ attic leaves an unknown real margin; insulation contact can invalidate cooling assumptions. Measure at each mounting site, including roof radiation and loaded device temperature.",
+      "sources": [
+        "AP_SPEC"
+      ]
+    },
+    {
+      "id": "jurisdiction",
+      "priority": "P1",
+      "finding": "Site jurisdiction, adopted electrical/building code, circuit classification and permit requirements not established. OSHA1910.305 supplies general workplace principles only, not residential approval. Manufacturer guidance cannot certify this installation.",
+      "sources": [
+        "OSHA",
+        "SW_NMB",
+        "VICTRON"
+      ]
+    }
+  ],
+  "ruview": {
+    "status": "unqualified_experimental_sensing",
+    "sixth_AP_location": "Shed/house-facing position is a test candidate, not proven coverage.",
+    "facts": [
+      "ESP32-S3 is2.4GHz;5GHz AP channel cannot feed this CSI receiver.",
+      "Local firmware patches use associated traffic, disable promiscuous capture and normalize LLTF CSI.",
+      "Prior channel1 trial failed all three receiver associations and rolled back to channel11/20MHz baseline.",
+      "Preferred-BSSID recovery exists, but an additional AP does not itself add a simultaneous CSI measurement stream.",
+      "Current fall/posture claims remain unqualified; adding an AP cannot validate them."
+    ],
+    "local_evidence": [
+      "../ruview-home-sensing/firmware/patches/0005-associated-csi-qualification.patch",
+      "../ruview-home-sensing/firmware/patches/0009-associated-lltf-only.patch",
+      "../ruview-home-sensing/firmware/patches/0013-preferred-ap-recovery.patch",
+      "../ruview-home-sensing/docs/stability-2026-10-14.md",
+      "../ruview-home-sensing/docs/radio-and-proof-budget-2026-10-14.md",
+      "../ruview-home-sensing/inference/model-audit.md",
+      "../ruview-home-sensing/inference/fall-detection.md"
+    ],
+    "sources": [
+      "ESP",
+      "AP_SPEC"
+    ]
+  },
+  "prioritized_measurements": [
+    {
+      "priority": "P0",
+      "id": "M01",
+      "what": "Identify all actual loads",
+      "method": "Photograph9camera models and PoE labels,5house APs,optional sixth shed AP, NAS NIC, router/gateway and three switch revisions. Record cold-start/night/IR/heater peak and negotiated power.",
+      "purpose": "Closes PoE, shed capacity, thermal and bottleneck assumptions."
+    },
+    {
+      "priority": "P0",
+      "id": "M02",
+      "what": "Survey V2/V3 cavities and cabinet access",
+      "method": "Measure clear height,width,depth; locate studs, wet services, cables, fire/air barriers, door/TV/furniture clearance, lid and cable bend space.",
+      "purpose": "Select buildable enclosure before cutting drywall."
+    },
+    {
+      "priority": "P0",
+      "id": "M03",
+      "what": "Inspect cable jacket/terminations",
+      "method": "Record full markings for actual AWG12, permanent Ethernet and armored optical cable; obtain manufacturer ratings and minimum bend/pull limits. Check DC adapter wire-range mismatch.",
+      "purpose": "Wet route, shielding and connector suitability cannot be inferred from gauge or outdoor marketing."
+    },
+    {
+      "priority": "P0",
+      "id": "M04",
+      "what": "Close PON and LAN optical design",
+      "method": "Identify connector form/polish at every mating interface; record original optical module and operator loss budget; inspect/clean/test assembled fibers and both10G directions, including receiver overload limits.",
+      "purpose": "No APC/UPC mismatch; acceptable loss/return loss and stable error-free links."
+    },
+    {
+      "priority": "P0",
+      "id": "M05",
+      "what": "Verify branch input voltage and faults",
+      "method": "At minimum battery voltage and peak loads measure battery, each switch input and each high-load PoE port; capture startup transients, polarity and thermal terminal behavior; document DC protection ratings.",
+      "purpose": "Compare actual minima/maxima to input and PD requirements; theoretical pass is not commissioning."
+    },
+    {
+      "priority": "P0",
+      "id": "M06",
+      "what": "Survey outdoor paths and R1",
+      "method": "Measure shed route, each facade/roof segment, actual PON extension path, penetration flashing and garage endpoint positions.",
+      "purpose": "39mLAN/15minternal fiber and282mcopper remain modeled cuts with allowances."
+    },
+    {
+      "priority": "P1",
+      "id": "M07",
+      "what": "Heat-soak final enclosures and AP sites",
+      "method": "Log ambient at inlet and enclosure, device and SFP temperatures, with doors shut and operational worst load; observe both hottest room and attic conditions.",
+      "purpose": "Document margin below each actual device rating; no arbitrary clearance is claimed approved."
+    },
+    {
+      "priority": "P1",
+      "id": "M08",
+      "what": "Validate forwarding and bottlenecks",
+      "method": "Read-only bridge/VLAN/offload and port-rate audit, then planned test between10G-capable hosts; measure same-VLAN, routed, NAS-storage and concurrent camera traffic separately.",
+      "purpose": "Identify1G ER-4/clients versus10G backbone; avoid switch CPU bandwidth-test artifact."
+    },
+    {
+      "priority": "P1",
+      "id": "M09",
+      "what": "Commission failure domains deliberately",
+      "method": "During agreed maintenance test house interconnect, V2 and V3 branch loss, then record local recording, HA access, DHCP/lease survival and restore behavior.",
+      "purpose": "Verify V3-root preserves actual garage/NAS applications, not only physical topology."
+    },
+    {
+      "priority": "P2",
+      "id": "M10",
+      "what": "Qualification of sixth AP for RuView",
+      "method": "Retain baseline profile; conduct controlled transmitter-placement test with registered BSSID/channel/power and receiver association, packet continuity, CSI quality and calibrated ground truth.",
+      "purpose": "An extra AP without receiver association does not establish an added sensing path or valid fall detection."
+    }
+  ],
+  "source_refs": [
+    {
+      "id": "MT_PRODUCT",
+      "title": "MikroTik netPower 16P specifications",
+      "url": "https://mikrotik.com/product/netpower_16p",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Product page gives16W without attachments; manual gives21W. Neither validates a sealed wall cavity."
+    },
+    {
+      "id": "MT_MANUAL",
+      "title": "MikroTik netPower 16P manual",
+      "url": "https://help.mikrotik.com/docs/spaces/UM/pages/28606548/netPower%2B16P",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Contradictory jack numbering; use actual voltage labels. Model-specific physical installation still must be checked."
+    },
+    {
+      "id": "MT_BIDI",
+      "title": "MikroTik S+2332LC10D",
+      "url": "https://mikrotik.com/product/Splus2332LC10D",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Discontinued manufacturer example, not an availability or purchase recommendation."
+    },
+    {
+      "id": "MT_OPTICS",
+      "title": "MikroTik tested peripherals",
+      "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/13500447/Peripherals",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Check exact model and firmware compatibility; listed family does not validate unidentified purchased optics."
+    },
+    {
+      "id": "MT_BRIDGE",
+      "title": "MikroTik bridge and switch hardware offloading",
+      "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/328068/Bridging%2Band%2BSwitching",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Verify actual bridge/VLAN/offload configuration; no live changes made."
+    },
+    {
+      "id": "ER4",
+      "title": "Ubiquiti ER-4 Quick Start Guide",
+      "url": "https://dl.ui.com/qsg/ER-4/ER-4_EN.html",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Physical ports establish a1Gb/s ceiling, not guaranteed routed throughput."
+    },
+    {
+      "id": "ATT",
+      "title": "AT&T broadband performance",
+      "url": "https://about.att.com/sites/broadband/performance",
+      "kind": "operator",
+      "accessed_date": "2026-10-14",
+      "limits": "Describes BGW320 optical access. Does not authorize this extension or establish connector polish/optical budget."
+    },
+    {
+      "id": "UPC_APC",
+      "title": "Fluke Networks APC versus UPC",
+      "url": "https://www.flukenetworks.com/blog/cabling-chronicles/101-series-what-apc-connector-and-how-do-i-test-it",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Do not directly mate different polish types."
+    },
+    {
+      "id": "CORNING",
+      "title": "Corning AEN140 grounding metallic cable components",
+      "url": "https://www.corning.com/catalog/coc/documents/application-engineering-notes/AEN140.pdf",
+      "kind": "manufacturer_application_note",
+      "accessed_date": "2026-10-14",
+      "limits": "Historical note cites NEC2014; useful physical guidance, not a current local compliance determination."
+    },
+    {
+      "id": "SW_NMB",
+      "title": "Southwire Romex NM-B specifications",
+      "url": "https://www.southwire.com/wire-cable/building-wire/romex-sup-sup-brand-simpull-sup-sup-copper-type-nm-b-cable/p/SPEC10028",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Dry-location product restriction, not proof of the actual owned AWG12 cable type."
+    },
+    {
+      "id": "SW_SELECTOR",
+      "title": "Southwire building-wire selector",
+      "url": "https://www.southwire.com/building-wire-selector/technical-document",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "NM-B excludes burial in conduit and outdoor use; cable type matters beyond conductor gauge."
+    },
+    {
+      "id": "OSHA",
+      "title": "OSHA29CFR1910.305 wiring methods",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+      "kind": "government_regulation",
+      "accessed_date": "2026-10-14",
+      "limits": "Federal workplace rule, not assumed to govern this residential installation. Local jurisdiction and adopted code unverified."
+    },
+    {
+      "id": "VICTRON",
+      "title": "Victron Wiring Unlimited: DC wiring",
+      "url": "https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Cable, terminal and DC fuse/interrupt capacity guidance; no final fuse value selected here."
+    },
+    {
+      "id": "AP_SPEC",
+      "title": "Juniper AP63 datasheet",
+      "url": "https://www.juniper.net/us/en/products/access-points/ap63-access-point-datasheet.html",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Temperature specification assumes suitable installation, not burial in insulation."
+    },
+    {
+      "id": "AP_MOUNT",
+      "title": "Juniper AP63 mounting guide",
+      "url": "https://www.juniper.net/documentation/us/en/hardware/ap63/topics/topic-map/ap63-mounting.html",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Documented wall/pole methods. No documented approval found for loose face-down placement on insulation."
+    },
+    {
+      "id": "AP_PORTS",
+      "title": "Juniper AP63 components",
+      "url": "https://www.juniper.net/documentation/us/en/hardware/ap63/topics/reference/ap63-components.html",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "2.5GbE port in AP does not overcome1GbE switch ports."
+    },
+    {
+      "id": "AP_POWER",
+      "title": "Juniper AP PoE requirements",
+      "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/ref/ap-poe-requirements.html",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "Table and notes distinguish power modes; confirm actual power allocation and enabled features."
+    },
+    {
+      "id": "ESP",
+      "title": "Espressif ESP32-S3",
+      "url": "https://www.espressif.com/products/socs/esp32-s3",
+      "kind": "manufacturer",
+      "accessed_date": "2026-10-14",
+      "limits": "2.4GHz radio; no5GHz CSI capability inferred."
+    },
+    {
+      "id": "PURCHASE_FIBER",
+      "title": "Purchased armored OS2 listing",
+      "url": "https://www.amazon.com/dp/B0CWL795YZ",
+      "kind": "purchase_evidence",
+      "accessed_date": "2026-10-14",
+      "limits": "Listing/order evidence only; wet duct, UV, burial, flame and bend/pull certifications not established."
+    },
+    {
+      "id": "PURCHASE_OPTICS",
+      "title": "Identified purchased1.25G BiDi pair",
+      "url": "https://www.amazon.com/dp/B0DYSC8Y68",
+      "kind": "purchase_evidence",
+      "accessed_date": "2026-10-14",
+      "limits": "Does not establish availability of a10G pair."
+    }
+  ],
+  "limitations": [
+    "Geometry and counts audited against existing model; no onsite measurements.",
+    "No final local-code compliance claim or fuse/earthing design.",
+    "No independent identification of exact new camera, NAS or10G transceiver models.",
+    "V3-root recommendation must be propagated explicitly by synthesis; current base dual-results still describes V2-root.",
+    "Optical route allowance is not a physical length or loss test.",
+    "Unverified loads and thermal environment prevent unconditional commissioning approval."
+  ]
+}

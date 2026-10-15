@@ -1,0 +1,35 @@
+{
+  "schema": "house-fiber-atlas.deep-verification.v1",
+  "status": "passed",
+  "engineering_design_not_commissioned": true,
+  "routes": 28,
+  "ethernet_lines": 24,
+  "port_rows": 36,
+  "dc_scenario_count": 452,
+  "conversion_scenario_count": 36,
+  "failure_scenario_count": 16,
+  "power_counts": {
+    "scenarios": 216,
+    "sensitivity": 52,
+    "conductor_comparison": 96,
+    "geometry_comparison": 72,
+    "corridor_scenarios": 16,
+    "conversion_comparison": 36
+  },
+  "new_figure_pairs": 4,
+  "checks": [
+    "input hashes",
+    "nested and flattened topology agree",
+    "cable XYZ lengths and cut formulas",
+    "port assignment and SFP roles",
+    "failure partitions and garage priority",
+    "electrical reference and power conservation",
+    "embedded HTML/Canvas data agree",
+    "local HTML links exist"
+  ],
+  "sha256": {
+    "data/final-decision.json": "f1436484656edb73ecd7c168908be7afafd452255a9ae5c135b28d0e26eb45c0",
+    "atlas.html": "7265069bfb25ba627476b6854da59ca570b82515a7b329f2d5378f9736ca1e22",
+    "house-fiber-atlas.canvas.tsx": "0c601e0b6c75198a3f19f2c57a367df3d0a91c590dbf5a1e082a69457c958c7b"
+  }
+}

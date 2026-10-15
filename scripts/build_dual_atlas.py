@@ -127,7 +127,10 @@ Q('inventoryLinks').innerHTML=DATA.inventory_links.map(x=>`<a href="${esc(x.url)
 render();
 </script></html>'''
 html=html.replace('__DATA__',js).replace('__GALLERY__','\n'.join(gallery)).replace('__BATTERY_MIN__',str(power_design['battery']['minimum_v']).replace('.',','))
-(R/'atlas.html').write_text(html)
+deep_ready=(R/'data/final-decision.json').exists()
+if deep_ready:
+    html=html.replace('<main>', '<main><div class="decision"><b>Базовое сравнение 28 пар + 3 назначений</b><p>Эта версия выбирает ввод по минимуму оптики и не учитывает внутренние потери PSE. Текущее решение — ввод в V3 и уточнённая проверка питания. <a href="atlas.html">Открыть итоговый атлас</a></p></div>', 1).replace('АКТУАЛЬНАЯ СХЕМА', 'БАЗОВОЕ СРАВНЕНИЕ')
+(R/('route-explorer.html' if deep_ready else 'atlas.html')).write_text(html)
 # Canvas is generated below from the same embedded payload.
 canvas_template=r'''import { useState, useHostTheme, H1, H2, Text, Row, Button, Table, Select, Stat, Link, BarChart } from "cursor/canvas";
 const DATA=__DATA__;
@@ -206,7 +209,10 @@ export default function DualHouseFiberAtlas(){
 }
 '''
 canvas=canvas_template.replace('__DATA__',js).replace('__FIGURE_COUNT__',str(len(gallery))).replace('__BATTERY_MIN__',str(power_design['battery']['minimum_v']).replace('.',','))
-(R/'house-fiber-atlas.canvas.tsx').write_text(canvas)
-managed=Path('/Users/vmedvedev/.cursor/projects/Users-vmedvedev-victron/canvases/house-fiber-atlas.canvas.tsx')
+if deep_ready:
+    canvas=canvas.replace('<H1>Два домашних netPower 16P + третий в шеде</H1>', '<H1>Базовое сравнение 28 пар и 3 назначений</H1><Text>Сохранённая модель с выбором ввода по минимуму оптики, без внутренних потерь PSE. Текущее решение использует ввод в V3 и отдельную глубокую проверку питания.</Text>')
+name='route-explorer.canvas.tsx' if deep_ready else 'house-fiber-atlas.canvas.tsx'
+(R/name).write_text(canvas)
+managed=Path('/Users/vmedvedev/.cursor/projects/Users-vmedvedev-victron/canvases')/name
 managed.write_text(canvas)
 print(f'Built dual atlas and Canvas: {len(dual["pairs"])} pairs, {len(power["scenarios"])} feeder scenarios, {len(gallery)} figures.')
