@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-15",
+  "manufacturer": "Rheem",
+  "model": "XE50T10HM00U0",
+  "family": "Performance Platinum ProTerra, 120 V plug-in, shared circuit, HydroBoost",
+  "nominal_gallons": 50,
+  "identification_status": "Purchase identified from private email product ID and public retailer model listing; purchased appliance rating plate not inspected",
+  "purchase": {
+    "retailer": "The Home Depot",
+    "order_date_utc": "2024-12-02",
+    "delivery_date_utc": "2024-12-13",
+    "public_product_id": "317100789",
+    "public_store_sku": "1010059453",
+    "evidence": "Read-only IMAP search and BODY.PEEK retrieval of the owner's existing Gmail mailbox; only redacted product facts retained",
+    "order_message_sha256": "92d2887b80ecd498182de31a3ead3e8b7e86783f19c0445b18b0b43a7d61f85c",
+    "delivery_message_sha256": "1ca0574261b9f7f2a8c04bc3d64534f7490b885be318c4186b632b4752eeeb95"
+  },
+  "sources": [
+    "https://www.homedepot.com/p/Rheem-Performance-Platinum-ProTerra-50-Gal-120-Volt-Plug-in-Smart-Heat-Pump-Water-Heater-with-10-Year-Warranty-XE50T10HM00U0/317100789",
+    "https://www.rheem.com/product/rheem-performance-platinum-plug-in-heat-pump-water-heater-with-hydroboost-shared-circuit-xe50t10hm00u0/",
+    "https://files.myrheem.com/webpartners/ProductDocuments/36BBC57C-1B19-46DE-BB8A-386BB40BE2F4.pdf"
+  ],
+  "manual": {
+    "document": "AP22654 Rev 01 (2022)",
+    "sha256": "ff961161d547b1015a7cbc41435455e0537b8e839063f39a15b3c609bff2bbc8",
+    "status": "Current manufacturer-linked manual; match to supplied manual and rating plate before installation"
+  },
+  "privacy": "Raw messages, mailbox identifiers, names, addresses, order numbers and payment data are excluded."
+}

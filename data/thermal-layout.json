@@ -1,0 +1,293 @@
+{
+  "as_of": "2026-10-15",
+  "status": "Preliminary concept; unmeasured and unapproved for cutting",
+  "frame": "Existing house coordinates: X right, Y up, Z toward front facade; metres; not geographic north",
+  "heater_floor_point_xyz_m": [
+    5.83,
+    -2.86,
+    16.1
+  ],
+  "heater_point_source": "Owner: garage under living room in front of the wall-clock location. Clock in inventories/unit778.json: X5.83/Z15.53 (photo estimate). Heater Z16.10 assumes 0.57 m forward offset; final footprint not measured.",
+  "winter_freeze_context": "Owner reports no winter freezes; no measured design minimum supplied.",
+  "height_assumptions": {
+    "garage_floor_y_m": -2.86,
+    "service_above_garage_floor_m": 1.0,
+    "attic_y_m": 3.0
+  },
+  "manifold_xyz_m": [
+    4.2,
+    3.0,
+    11.4
+  ],
+  "common_one_way_vertices_xyz_m": [
+    [
+      5.83,
+      -1.8599999999999999,
+      16.1
+    ],
+    [
+      5.83,
+      3.0,
+      16.1
+    ],
+    [
+      4.2,
+      3.0,
+      11.4
+    ]
+  ],
+  "common_one_way_geometry_m": 9.834625614053785,
+  "common_pair_geometry_m": 19.66925122810757,
+  "common_pair_planning_cut_m": 26,
+  "loops": [
+    {
+      "id": "A",
+      "vertices_xyz_m": [
+        [
+          4.2,
+          3.0,
+          11.4
+        ],
+        [
+          4.2,
+          3.0,
+          4.2
+        ],
+        [
+          4.2,
+          3.0,
+          0.45
+        ],
+        [
+          2,
+          3.0,
+          0.45
+        ],
+        [
+          2,
+          3.0,
+          3.25
+        ],
+        [
+          3.8,
+          3.0,
+          3.25
+        ],
+        [
+          3.8,
+          3.0,
+          4.35
+        ],
+        [
+          0.7,
+          3.0,
+          4.35
+        ],
+        [
+          0.7,
+          3.0,
+          8.05
+        ],
+        [
+          2.7,
+          3.0,
+          8.05
+        ],
+        [
+          2.7,
+          3.0,
+          4.8
+        ],
+        [
+          3.9,
+          3.0,
+          4.8
+        ],
+        [
+          3.9,
+          3.0,
+          5.6
+        ],
+        [
+          7.1,
+          3.0,
+          5.6
+        ],
+        [
+          7.1,
+          3.0,
+          8.9
+        ],
+        [
+          4.7,
+          3.0,
+          8.9
+        ],
+        [
+          4.7,
+          3.0,
+          6.3
+        ],
+        [
+          4.6,
+          3.0,
+          6.3
+        ],
+        [
+          4.6,
+          3.0,
+          11.4
+        ],
+        [
+          4.2,
+          3.0,
+          11.4
+        ]
+      ],
+      "angular_centerline_m": 50.0,
+      "planning_cut_m": 57,
+      "status": "Concept routing envelope; not a shop drawing or verified clear path"
+    },
+    {
+      "id": "B",
+      "vertices_xyz_m": [
+        [
+          4.2,
+          3.0,
+          11.4
+        ],
+        [
+          3.8,
+          3.0,
+          11.4
+        ],
+        [
+          3.8,
+          3.0,
+          13.3
+        ],
+        [
+          0.7,
+          3.0,
+          13.3
+        ],
+        [
+          0.7,
+          3.0,
+          10.6
+        ],
+        [
+          2.8,
+          3.0,
+          10.6
+        ],
+        [
+          2.8,
+          3.0,
+          12.7
+        ],
+        [
+          4.6,
+          3.0,
+          12.7
+        ],
+        [
+          4.6,
+          3.0,
+          14.0
+        ],
+        [
+          6.9,
+          3.0,
+          14.0
+        ],
+        [
+          6.9,
+          3.0,
+          11.7
+        ],
+        [
+          5.2,
+          3.0,
+          11.7
+        ],
+        [
+          5.2,
+          3.0,
+          15.9
+        ],
+        [
+          5.2,
+          3.0,
+          19.8
+        ],
+        [
+          2.3,
+          3.0,
+          19.8
+        ],
+        [
+          2.3,
+          3.0,
+          16
+        ],
+        [
+          3.1,
+          3.0,
+          16
+        ],
+        [
+          3.1,
+          3.0,
+          19.1
+        ],
+        [
+          4.5,
+          3.0,
+          19.1
+        ],
+        [
+          4.5,
+          3.0,
+          16
+        ],
+        [
+          4.1,
+          3.0,
+          16
+        ],
+        [
+          4.1,
+          3.0,
+          11.4
+        ],
+        [
+          4.2,
+          3.0,
+          11.4
+        ]
+      ],
+      "angular_centerline_m": 50.00000000000001,
+      "planning_cut_m": 57,
+      "status": "Concept routing envelope; not a shop drawing or verified clear path"
+    }
+  ],
+  "collector_angular_centerline_total_m": 100.0,
+  "collector_planning_cut_total_m": 114,
+  "reference_model_note": "Thermal reference uses exactly 100 m active plus 20 m insulated common pipe. Geometry is approximately 100 m plus 19.67 m. Cut allowances are spare stock; if installed, include their volume/loss in the revised model.",
+  "installation_constraints": [
+    "Determine ceiling joists, roof members, wiring and HVAC before fixing a route; never drill or notch trusses from this drawing.",
+    "Each circuit has two distinct connections at M; coincident drawn endpoints are schematic, not a tee short circuit.",
+    "Use continuous rated oxygen-barrier tubing, compatible manifolds and swept bends meeting its exact minimum radius; no sharp field corners.",
+    "Maintain service access to APs and future ventilation ducts; separate water from energized equipment and place no joints over it.",
+    "Attic pipe must exchange heat with air, not be buried in insulation; shade/protect tubing from UV and hot flues.",
+    "Manifold requires a reachable supporting frame, leak detection and a containment/drain strategy; no hidden joints in the ceiling.",
+    "A roughly 200 L buffer belongs downstairs on verified support, never on the ceiling joists by default.",
+    "The paired water lines and sensor cable need an approved sealed penetration through any garage fire separation."
+  ],
+  "source_sha256": {
+    "source/architecture.json": "59757c0b150fd62b3fb19f35a90baae2e6e5d139cc1e9314112c410f5ee2051c",
+    "data/design.json": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
+    "data/mist-placement-analysis.json": "34d6f24111dd840808055fc43f83d694d930fa2c822883c847e0b7312f6f0ecd"
+  }
+}

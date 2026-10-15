@@ -1,0 +1,4 @@
+per_room_supply_m3_h,total_supply_m3_h,total_extract_m3_h,total_supply_cfm,one_person_co2_rise_ppm,two_person_co2_rise_ppm
+25,100,100,58.857777021102194,719.9999999999999,1439.9999999999998
+40,160,160,94.17244323376352,450.0,900.0
+60,240,240,141.25866485064526,300.0,600.0

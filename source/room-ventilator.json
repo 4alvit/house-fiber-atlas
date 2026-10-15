@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-15",
+  "identity_status": "Purchase matched; technical model and manual not identified",
+  "retailer": "AliExpress",
+  "order_date_local": "2024-09-16",
+  "order_title_verbatim_truncated": "Household Whole House Purific...",
+  "ordered_variant_verbatim": "1000, Ordinary type",
+  "quantity": 1,
+  "order_message_sha256": "e2d3f04d404392aa09237bec9e86e8480b470a55869002aa57fee57fe2cc1ad1",
+  "related_browsed_listing_title": "Household Whole House Purification Air Ventilation Recycle Systems Two-Way Flow Exhaust",
+  "listing_title_status": "Related shopping-reminder email; corroborative title only, not a technical datasheet or proof of exact product ID",
+  "owner_description": {
+    "air_heat_exchanger": true,
+    "filters": true,
+    "fan_speeds": 2,
+    "target_rooms": [
+      "Rear bedroom",
+      "Second bedroom",
+      "Studio",
+      "Living room"
+    ],
+    "size_and_power": "Owner describes it as powerful and bulky; no measured dimensions, electrical power or airflow supplied."
+  },
+  "unverified": [
+    "Manufacturer",
+    "Model",
+    "Meaning of variant 1000",
+    "Voltage and frequency",
+    "Four-port arrangement",
+    "Heat-recovery core type",
+    "Flow and available external pressure at both speeds",
+    "Port diameters",
+    "Mounting orientation",
+    "Dimensions and mass",
+    "Ambient temperature limit",
+    "Condensate and frost provisions",
+    "Filter classification and pressure drop"
+  ],
+  "access_limit": "Browser site-safety policy blocked the AliExpress orders page. No bypass attempted. Purchase evidence was obtained through existing read-only email access.",
+  "privacy": "No customer address, order number, account link, mail body or tracking token is retained.",
+  "model_followup": "On 2026-10-15 the owner could not provide a public product URL or nameplate; proceed with conditional layouts and defer equipment-specific selections."
+}

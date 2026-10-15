@@ -1,0 +1,62 @@
+"""Check meaningful cross-artifact invariants; no claim of physical commissioning."""
+from pathlib import Path
+import csv
+import hashlib
+import json
+import math
+import re
+
+R=Path(__file__).resolve().parents[1]
+read=lambda p:json.loads((R/p).read_text())
+h=read('data/attic-hydronic-analysis.json');d=h['reference_day']
+v=read('data/ventilation-heat-recovery.json');g=read('data/thermal-layout.json')
+rooms=read('data/room-ventilation-layout.json')
+close=lambda a,b:math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-8)
+loss=d['active_heat_loss_kwh']+d['hold_heat_loss_kwh']+d['draw_heat_loss_kwh']
+assert close(d['collected_heat_kwh'],loss+d['loop_heat_stranded_at_stop_kwh']+d['useful_potable_heat_kwh']+d['buffer_heat_remaining_kwh'])
+assert close(d['net_electric_saving_kwh_at_cop3'],d['useful_potable_heat_kwh']/3-d['collector_pump_kwh_at_20w']-d['controller_kwh_at_2w_24h'])
+assert h['reference_thermal_cold']['heat_w']>h['reference_thermal_warm']['heat_w']>0
+assert all(s['useful_potable_heat_kwh']<=s['collected_heat_kwh']+1e-8 for s in h['storage_scenarios'])
+for a in [35,45,55]:
+    for hc in [3,6,10]:
+        for length in [50,100,200]:
+            assert len([s for s in h['storage_scenarios'] if s['air_and_surroundings_c']==a and s['external_h_w_m2k']==hc and s['collector_length_m']==length and s['hx_ua_w_k']==600])==1
+for loop in g['loops']:
+    p=loop['vertices_xyz_m'];assert p[0]==p[-1]
+    assert close(sum(math.dist(a,b) for a,b in zip(p,p[1:])),50)
+    assert loop['planning_cut_m']==57
+assert close(g['common_pair_geometry_m'],2*g['common_one_way_geometry_m'])
+assert g['heater_floor_point_xyz_m']==[5.83,-2.86,16.10]
+assert g['collector_planning_cut_total_m']==114
+assert g['common_pair_planning_cut_m']==26
+assert len(list(csv.DictReader((R/'exports/room-ventilation-routes.csv').open())))==13
+for m in v['room_ventilation_scenarios']['flow_modes']:
+    assert m['total_supply_m3_h']==4*m['per_room_supply_m3_h']==m['total_extract_m3_h']
+for document in [g,rooms]:
+    for p,sha in document.get('source_sha256',{}).items():
+        local=R/p
+        if local.exists():assert hashlib.sha256(local.read_bytes()).hexdigest()==sha,(p,'stale source')
+
+html=(R/'thermal-study.html').read_text()
+embedded=json.loads(re.search(r'<script>const DATA=(.*?);const Q=',html,re.S).group(1).replace('<\\/','</'))
+assert embedded['hydronic']==h
+assert embedded['ventilation']==v['room_ventilation_scenarios']
+assert embedded['layout']==g and embedded['room_layout']==rooms
+assert embedded['heater']['model']=='XE50T10HM00U0'
+assert embedded['ventilator']['ordered_variant_verbatim']=='1000, Ordinary type'
+assert '__FIG' not in html and '__DATA__' not in html
+assert not re.search(r'[А-Яа-яЁё]',html)
+for href in re.findall(r'href="([^"]+)"',html):
+    if not href.startswith(('https:','http:','#','mailto:')):assert (R/href.split('#')[0]).exists(),href
+managed=Path('/Users/vmedvedev/.cursor/projects/Users-vmedvedev-victron/canvases/thermal-study.canvas.tsx')
+assert managed.read_bytes()==(R/'thermal-study.canvas.tsx').read_bytes()
+for bad in ['orderId=', 'rowan_msg_id', 'unsubscribe?token=', 'HOMEASSISTANT_TOKEN', 'alvit.work@gmail']:
+    assert bad not in html and bad not in (R/'thermal-study.canvas.tsx').read_text(),bad
+inputs=['data/attic-hydronic-analysis.json','data/thermal-layout.json','data/room-ventilation-layout.json',
+        'data/ventilation-heat-recovery.json','source/heat-pump-water-heater.json','source/room-ventilator.json',
+        'thermal-study.html','thermal-study.canvas.tsx']
+receipt={'status':'passed','scope':'Calculated energy balances, geometry lengths, scenario coverage, data freshness, links and redaction; not physical commissioning',
+         'storage_cases':len(h['storage_scenarios']),'room_routes':13,
+         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in inputs}}
+(R/'exports/thermal-study-verification.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print('Thermal study checks passed: energy conservation, 27 selectable cases, routes, metadata, links and redaction.')

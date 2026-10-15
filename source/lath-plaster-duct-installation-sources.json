@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-15",
+  "report": "research/lath-plaster-duct-installation.md",
+  "purpose": "Conditional ceiling-opening method and primary references for the four-room ventilation request.",
+  "owner_reported": {
+    "lath_and_plaster_rooms": [
+      "living room",
+      "studio",
+      "second bedroom",
+      "far bedroom"
+    ],
+    "exceptions": [
+      "corridor",
+      "kitchen"
+    ],
+    "exceptions_actual_material": "Not established; absence of lath and plaster does not prove gypsum board."
+  },
+  "equipment_status": "AliExpress purchase described as large filtered heat-exchange unit with two speeds; exact model and boot dimensions not identified in this installation review.",
+  "no_site_measurements": true,
+  "opening_dimensions_assigned": false,
+  "hazard_presence_asserted": false,
+  "recommended_method_status": "Practical synthesis, conditional on surveyed ceiling layers, soundness, material assessment and actual equipment/boot instructions. Not a tested procedure for this house.",
+  "core_sequence": [
+    "Resolve unit, air paths and actual terminal rough openings",
+    "Assess materials before drilling or cutting",
+    "Inspect joists, lath, plaster keys and hidden services",
+    "Provide compatible backing, structural boot support and dust containment",
+    "Score and cut mineral plaster in shallow controlled passes",
+    "Support waste and cut wood lath separately with suitable blade",
+    "Mechanically fasten boot to framing",
+    "Seal duct core, ceiling air barrier and insulation vapor jacket separately",
+    "Support ducts, preserve required separation and commission both speeds"
+  ],
+  "perimeter_drilling_assessment": "Few registration/starter holes may assist after inspection; full-perimeter drilling is not the preferred default because it does not support lath and can leave a fragile scalloped edge. This is a practical mechanical assessment, not an experiment.",
+  "dependencies_unresolved": [
+    "unit make/model/manual",
+    "terminal/boot rough openings",
+    "room airflow and duct-loss design",
+    "ceiling construction/material assessment",
+    "joist and utility locations",
+    "support detail",
+    "air and vapor-control layers",
+    "required fire separation"
+  ],
+  "sources": [
+    {
+      "id": "epa-lead",
+      "publisher": "US EPA",
+      "title": "Lead-Safe Renovations for DIYers",
+      "url": "https://www.epa.gov/lead/lead-safe-renovations-diyers",
+      "supports": "Age screening, testing, containment, HEPA dust control and cleanup; no claim of lead in this house.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "epa-asbestos",
+      "publisher": "US EPA",
+      "title": "Asbestos and home remodeling",
+      "url": "https://www.epa.gov/asbestos/im-remodeling-my-home-do-i-need-be-concerned-about-asbestos-building-materials",
+      "supports": "Appearance cannot identify asbestos; suspected material to be disturbed warrants professional sampling.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "nps-plaster",
+      "publisher": "US National Park Service",
+      "title": "Should I Replace My Plaster Ceiling?",
+      "url": "https://www.nps.gov/articles/should-i-replace-my-plaster-ceiling.htm",
+      "supports": "Secure lath and gently support plaster during repairs; failed plaster keys change the repair scope.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "bosch-tool",
+      "publisher": "Bosch",
+      "title": "GOP 18V-28 operating instructions, 1 609 92A 5NM",
+      "url": "https://pt-pro.resource.bosch.com/media/gop-18v-28-100038962-original-pdf-335694.pdf",
+      "supports": "Hidden-service detection, insulated grip and supported workpiece; not approval of a complete ceiling-cutting procedure.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "fein-plaster",
+      "publisher": "FEIN",
+      "title": "Carbide segment saw blade 63502169210",
+      "url": "https://fein.com/en_in/accessories/carbide-saw-blade-63502169210/",
+      "supports": "Blade explicitly lists cutting slots in plaster; segment geometry limits overcut at corners.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "fein-wood",
+      "publisher": "FEIN",
+      "title": "Titan long-life oscillating saw blade 99100000096",
+      "url": "https://fein.com/en_us/full-accessory-range/titan-long-life-oscillating-saw-blade-99100000096/",
+      "supports": "Bi-metal example rated for wood with nails; distinguish this from the mineral-layer blade.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "truss-manufacturer",
+      "publisher": "Truss Components of Washington",
+      "title": "Can You Cut or Modify a Truss?",
+      "url": "https://www.trusscomponents.com/blog/can-you-cut-or-modify-a-truss",
+      "supports": "Seek manufacturer/engineering review before truss changes; no universal field modification detail.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "sws-boot",
+      "publisher": "National Laboratory of the Rockies, Standard Work Specifications",
+      "title": "Mechanical Fastening, 5.0105.1i",
+      "url": "https://sws.nlr.gov/spec/501051",
+      "supports": "Where accessible, attach boot hanger to framing and boot to hanger with mechanical fasteners.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "pnnl-boot",
+      "publisher": "Pacific Northwest National Laboratory, Building America Solution Center",
+      "title": "Sealing Duct Boots to Floor or Drywall",
+      "url": "https://basc.pnnl.gov/resource-guides/sealing-duct-boots-floor-or-drywall",
+      "supports": "Seal boot-to-ceiling boundary and insulate boot; existing plaster needs compatible preparation.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "adc-fifth",
+      "publisher": "Air Duct Council",
+      "title": "Flexible Duct Performance and Installation Standards, fifth edition",
+      "url": "https://airductcouncil.org/ADC_Free/ADC_Green_Book_5th.pdf",
+      "supports": "Public baseline for connections, vapor jacket and horizontal support: maximum 4 ft intervals, 1.5 in width, 0.5 in/ft sag. Current product requirements still govern.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "adc-current",
+      "publisher": "Air Duct Council",
+      "title": "Technical Papers and Standards",
+      "url": "https://airductcouncil.org/technical-papers-standards/",
+      "supports": "Lists sixth edition; fifth edition is not presented as the current binding standard.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "ul-dampers",
+      "publisher": "UL Solutions",
+      "title": "Dampers Marking and Application Guide",
+      "url": "https://www.ul.com/thecodeauthority/knowledge/duct-fire-dampers-guide",
+      "supports": "Rated assembly and air-opening type determine protection; ordinary perimeter seal is not a substitute.",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "id": "pnnl-hrv",
+      "publisher": "Pacific Northwest National Laboratory, Building America Solution Center",
+      "title": "Balanced HRV/ERV checklist",
+      "url": "https://basc.pnnl.gov/home-improvement-expert/checklists/balanced-hrverv",
+      "supports": "Use actual equipment design and measured balanced operation; unit identity is unresolved.",
+      "accessed_on": "2026-10-15"
+    }
+  ]
+}

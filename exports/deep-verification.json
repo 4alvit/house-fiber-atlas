@@ -18,6 +18,8 @@
   },
   "new_figure_pairs": 5,
   "current_feeder_scenario_count": 864,
+  "mist_placement_assignments": 120,
+  "mist_proposed_room_count": 5,
   "selected_conductor": "AWG10, one per polarity",
   "checks": [
     "input hashes",
@@ -30,11 +32,13 @@
     "864 unique conductor scenarios",
     "new gauge results agree with earlier independent comparison",
     "embedded HTML/Canvas data agree",
+    "observed radios remain separate from proposed five-room mapping",
+    "120 AP assignments and fixed coordinates verified",
     "local HTML links exist"
   ],
   "sha256": {
     "data/final-decision.json": "c7a3713395fe1260c7af4684d2774b7a8c92176b298c51044d3ebbde31712065",
-    "atlas.html": "1cb2be5f7e3d70ed302b1f53488392d60a908c2b3c6ac505373bfb770d28cd6a",
-    "house-fiber-atlas.canvas.tsx": "4417eb363d21158d8a6203ee8a71deebed8b0261197134574e51a017ab1de9ea"
+    "atlas.html": "0cb5cb8b8feb54eaaee0c724725df8af3165fb6a4ef3463ecb4a7c177b0175dd",
+    "house-fiber-atlas.canvas.tsx": "f9bf946a1b3ac77d8d982c5dcb4a478f48cad5b2291e6eea3cb39b10a78989d0"
   }
 }

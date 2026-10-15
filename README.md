@@ -4,6 +4,8 @@
 
 Open the **[final interactive atlas](atlas.html)** for the selected layout, 24 routes, power scenarios, conductor-size comparisons and failure matrix. It is self-contained and makes no network requests. The [Canvas](house-fiber-atlas.canvas.tsx) presents the same analysis inside Codex. The private repository was created through Terraform under `4alvit`.
 
+The **[heat and ventilation study](thermal-study.html)** adds the identified Rheem water heater, a conditional attic PEX collector, separate attic ventilation, two four-room duct layouts and the lath-and-plaster installation sequence. Its [Canvas](thermal-study.canvas.tsx) compares useful heat, electricity savings and duct-pressure scenarios. All text and figures in this repository are in English.
+
 ![Final layout](review-figures/17-final-layout-and-topology.png)
 
 ## The specific decision
@@ -59,11 +61,30 @@ NM-B is for dry indoor sections only. CCA is excluded from permanent PoE runs. S
 
 ![Failure domains](review-figures/20-failure-domains.png)
 
-The [five saved Mist pages](research/mist-radio-review.md), captured May 6, 2026, show **five separate 80 MHz blocks on 5 GHz**, with three marked DFS. All five 2.4 GHz radios use 20 MHz: AP0/AP4 share channel 6, AP2/AP3 share channel 1, and AP1 uses channel 11. Confirm the room mapping and coverage before disabling radios; the earlier generic three-radio suggestion does not override this observed configuration. Samsung, the reserve AP and the sixth Mist still need inclusion.
+The [five saved Mist pages](research/mist-radio-review.md), captured May 6, 2026, show **five separate 80 MHz blocks on 5 GHz**, with three marked DFS. All five 2.4 GHz radios use 20 MHz: AP0/AP4 share channel 6, AP2/AP3 share channel 1, and AP1 uses channel 11. All 120 assignments were compared. **Proposed placement: rear bedroom AP4; second bedroom AP2; studio AP0; kitchen AP1; living room AP3.** Reused-channel separations are 9.93 m and 11.96 m. This keeps the non-DFS radios at opposite ends. The assignment is a geometry-based starting point, not verified RF coverage or a live configuration. Samsung, the reserve AP and the sixth Mist still need inclusion. See the [placement analysis and alternatives](research/mist-placement-analysis.md).
 
 All five AP63 pages report **Full Power and 25.5 W requested/required/allocated via LLDP**. These are negotiation values, not measured consumption; the 30 W PSE allowance per AP remains unchanged. See the [ten-radio schedule](exports/mist-radio-schedule.csv) and [source evidence](source/mist-radio-snapshot.json).
 
 ![Observed Mist channels](radio-figures/22-mist-radio-snapshot.png)
+
+## Heat recovery and room ventilation
+
+The purchased water heater is **Rheem XE50T10HM00U0**, 50 gallons, 120 V plug-in, shared-circuit HydroBoost. The order and delivery emails identify a public product ID that matches the retailer's model listing. The owner plans to install it in the garage below the living room near the upstairs clock and reports no winter freezing. Customer details and raw mail are excluded; [redacted provenance](source/heat-pump-water-heater.json) records the evidence.
+
+**First use and measure the original heat pump, then evaluate paired attic process-air ducts.** The manufacturer's linked manual permits inlet/outlet ducts and attic terminations, but its temperature and room-louver figures conflict with other sections/current specifications. Actual temperatures, airflow, fittings and the correct applicable limits must be resolved. Attic ventilation, the Rheem process-air path and the room ventilation system use three separate duct networks; the first two share the attic air reservoir.
+
+The optional water-loop study uses **two 50 m branches of ¾-inch oxygen-barrier PEX**, 2 L/min total and a hypothetical 200 L nonpotable buffer with an immersed listed double-wall potable coil. In one explicit scenario it collects 3.517 kWh, delivers 1.132 kWh to a 150 L draw and saves only 0.209 kWh of electricity after pump/control use at marginal COP 3. Those are model results, not measured daily yields. Preheated inlet compatibility with HydroBoost is unresolved; **do not directly circulate potable tank water through the attic or modify the factory mixer from this study**.
+
+The AliExpress ventilator purchase was matched to **“Household Whole House Purific...”**, variant **“1000, Ordinary type”**, ordered September 16, 2024. The technical model and fan curves remain unknown; “1000” is not treated as verified airflow. The recommended starting layout has supply and extract in each of the four rooms: **8 terminals, 51.02 m of hypothetical branches**. Four supplies plus one central extract reduce this to **31.83 m**, but need verified closed-door transfer paths. Both exclude outdoor ducts, unit connections and actual fitting allowances.
+
+- [Combined decision and procurement worksheet](research/thermal-integration-design.md)
+- [Thermal/hydraulic calculations and control sequence](research/attic-hydronic-review.md)
+- [Rheem ducts and attic ventilation](research/ventilation-heat-recovery.md)
+- [Room ventilation, pressure, transfer and commissioning](research/room-ventilation-design.md)
+- [Lath-and-plaster ceiling opening and installation sequence](research/lath-plaster-duct-installation.md)
+- [Five new mechanical PNG/SVG figures](thermal-figures/), [water-loop XYZ vertices](exports/thermal-route-vertices.csv), [room-duct routes](exports/room-ventilation-routes.csv)
+
+The drawings are coordinated concepts; unit dimensions/ratings, supports, penetrations, ceiling material conditions and field routes must be verified before cutting or installation.
 
 ## Files and reproduction
 
@@ -82,9 +103,19 @@ All five AP63 pages report **Full Power and 25.5 W requested/required/allocated 
 .venv-atlas/bin/python scripts/calculate_feeder_options.py
 .venv-atlas/bin/python scripts/calculate_decision.py
 .venv-atlas/bin/python scripts/render_deep_review.py
+.venv-atlas/bin/python scripts/analyze_mist_placement.py
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
+.venv-atlas/bin/python scripts/analyze_attic_hydronics.py
+.venv-atlas/bin/python scripts/analyze_ventilation.py
+.venv-atlas/bin/python scripts/verify_ventilation.py
+.venv-atlas/bin/python scripts/render_thermal_layout.py
+.venv-atlas/bin/python scripts/render_attic_hydronic_figures.py
+.venv-atlas/bin/python scripts/render_room_ventilation_layout.py
+.venv-atlas/bin/python scripts/render_air_circuits.py
+.venv-atlas/bin/python scripts/build_thermal_study.py
+.venv-atlas/bin/python scripts/verify_thermal_study.py
 ```
 
 Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.

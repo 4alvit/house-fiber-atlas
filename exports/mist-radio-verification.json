@@ -19,6 +19,15 @@
   },
   "all_configuration_and_statistics_widths_match": true,
   "unconfirmed_room_mapping": true,
+  "observed_room_mapping_unconfirmed": true,
+  "proposed_mapping": {
+    "AP0": "A3",
+    "AP1": "A4",
+    "AP2": "A2",
+    "AP3": "A5",
+    "AP4": "A1"
+  },
+  "placement_analysis_sha256": "34d6f24111dd840808055fc43f83d694d930fa2c822883c847e0b7312f6f0ecd",
   "electrical_model_changed": false,
   "live_network_changed": false
 }
