@@ -1,0 +1,24 @@
+{
+  "schema": "house-fiber-atlas.mist-radio-verification.v1",
+  "status": "passed",
+  "source_sha256": "70b9865ceca04cce3fa4221cd79627b7d458e3f1c17fd1dd16501d3d0b00fa15",
+  "access_points": 5,
+  "radio_rows": 10,
+  "nominal_overlapping_pairs": {
+    "2.4": [
+      [
+        "AP0",
+        "AP4"
+      ],
+      [
+        "AP2",
+        "AP3"
+      ]
+    ],
+    "5": []
+  },
+  "all_configuration_and_statistics_widths_match": true,
+  "unconfirmed_room_mapping": true,
+  "electrical_model_changed": false,
+  "live_network_changed": false
+}

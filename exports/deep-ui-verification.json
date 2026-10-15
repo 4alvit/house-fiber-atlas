@@ -22,14 +22,17 @@
     "Historical single-switch selector: V3 produces 325 m copper and 35 m one-way DC",
     "All 21 English PNG/SVG figures visually inspected; long labels adjusted",
     "All three Canvas files pass TypeScript strict checking",
-    "English conductor selector fits the 390 px mobile viewport without page overflow"
+    "English conductor selector fits the 390 px mobile viewport without page overflow",
+    "Mist evidence section shows all five AP rows, configuration/statistics powers and source links",
+    "Mist section fits 1280 px and 390 px viewports without page overflow"
   ],
   "temporary_viewport_override_used": true,
   "sha256": {
-    "atlas.html": "54b2bef2b0495fbeff1dab1691449058a3759795c216dd6aac5f2c0f5fc5b689",
-    "house-fiber-atlas.canvas.tsx": "6ba5ceefbf52110f5c725b3a8cb8cec1f6ade16fb5018b9a7dfb4147a791a84f",
+    "atlas.html": "1cb2be5f7e3d70ed302b1f53488392d60a908c2b3c6ac505373bfb770d28cd6a",
+    "house-fiber-atlas.canvas.tsx": "4417eb363d21158d8a6203ee8a71deebed8b0261197134574e51a017ab1de9ea",
     "data/final-decision.json": "c7a3713395fe1260c7af4684d2774b7a8c92176b298c51044d3ebbde31712065",
-    "data/feeder-options.json": "8e8510460ef3db92cbac0a69b30eebceba1f6e7264a057e0f1a41c61980babf7"
+    "data/feeder-options.json": "8e8510460ef3db92cbac0a69b30eebceba1f6e7264a057e0f1a41c61980babf7",
+    "source/mist-radio-snapshot.json": "70b9865ceca04cce3fa4221cd79627b7d458e3f1c17fd1dd16501d3d0b00fa15"
   },
   "language": "en",
   "viewport_override_restored": true,

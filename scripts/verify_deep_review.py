@@ -75,6 +75,13 @@ for old in p['conductor_comparison']:
 html=(R/'atlas.html').read_text()
 embedded=json.JSONDecoder().raw_decode(html.split('const DATA=',1)[1])[0]
 assert embedded['decision']==d and len(embedded['power'])==864 and len(embedded['failures'])==16
+radio=read('source/mist-radio-snapshot.json')
+assert embedded['radio_snapshot']==radio
+assert len(radio['access_points'])==5
+radio_check=read('exports/mist-radio-verification.json')
+assert radio_check['source_sha256']==hashlib.sha256((R/'source/mist-radio-snapshot.json').read_bytes()).hexdigest()
+assert len(list(csv.DictReader((R/'exports/mist-radio-schedule.csv').open())))==10
+assert all((R/f'radio-figures/22-mist-radio-snapshot.{ext}').exists() for ext in ['svg','png'])
 assert embedded['schedule'][0]['cut']==q['cables'][0]['cut_m']
 assert 'fetch(' not in html and '<script src=' not in html
 canvas=(R/'house-fiber-atlas.canvas.tsx').read_text()

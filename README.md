@@ -59,7 +59,11 @@ NM-B is for dry indoor sections only. CCA is excluded from permanent PoE runs. S
 
 ![Failure domains](review-figures/20-failure-domains.png)
 
-Five APs do not provide five independent 2.4 GHz channels: the initial radio plan is 20 MHz and three spatially separated APs on 1/6/11; initially disable 2.4 GHz on the other two and check IoT coverage. Samsung, the reserve AP and the sixth Mist belong in the same interference plan. [Mist: non-overlapping channels](https://www.mist.com/documentation/vble-impact-2-4-ghz-wifi/).
+The [five saved Mist pages](research/mist-radio-review.md), captured May 6, 2026, show **five separate 80 MHz blocks on 5 GHz**, with three marked DFS. All five 2.4 GHz radios use 20 MHz: AP0/AP4 share channel 6, AP2/AP3 share channel 1, and AP1 uses channel 11. Confirm the room mapping and coverage before disabling radios; the earlier generic three-radio suggestion does not override this observed configuration. Samsung, the reserve AP and the sixth Mist still need inclusion.
+
+All five AP63 pages report **Full Power and 25.5 W requested/required/allocated via LLDP**. These are negotiation values, not measured consumption; the 30 W PSE allowance per AP remains unchanged. See the [ten-radio schedule](exports/mist-radio-schedule.csv) and [source evidence](source/mist-radio-snapshot.json).
+
+![Observed Mist channels](radio-figures/22-mist-radio-snapshot.png)
 
 ## Files and reproduction
 
@@ -78,6 +82,7 @@ Five APs do not provide five independent 2.4 GHz channels: the initial radio pla
 .venv-atlas/bin/python scripts/calculate_feeder_options.py
 .venv-atlas/bin/python scripts/calculate_decision.py
 .venv-atlas/bin/python scripts/render_deep_review.py
+.venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
 ```

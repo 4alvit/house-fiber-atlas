@@ -34,7 +34,7 @@
   ],
   "sha256": {
     "data/final-decision.json": "c7a3713395fe1260c7af4684d2774b7a8c92176b298c51044d3ebbde31712065",
-    "atlas.html": "54b2bef2b0495fbeff1dab1691449058a3759795c216dd6aac5f2c0f5fc5b689",
-    "house-fiber-atlas.canvas.tsx": "6ba5ceefbf52110f5c725b3a8cb8cec1f6ade16fb5018b9a7dfb4147a791a84f"
+    "atlas.html": "1cb2be5f7e3d70ed302b1f53488392d60a908c2b3c6ac505373bfb770d28cd6a",
+    "house-fiber-atlas.canvas.tsx": "4417eb363d21158d8a6203ee8a71deebed8b0261197134574e51a017ab1de9ea"
   }
 }

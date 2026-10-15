@@ -1,0 +1,11 @@
+archive,ap_name,captured_at,band_ghz,enabled,primary_channel,primary_center_mhz,width_mhz,nominal_low_mhz,nominal_high_mhz,bonded_20mhz_channels,dfs_label_present,configured_power,statistics_power_dbm_per_chain,clients_at_capture,design_endpoint_id
+Heaven50.mhtml,AP0,2026-05-06T15:24:54-07:00,2.4,True,6,2437,20,2427,2447,6,False,Use site setting,17.0,6,
+Heaven50.mhtml,AP0,2026-05-06T15:24:54-07:00,5,True,104,5520,80,5490,5570,100 104 108 112,True,22.0,18.0,0,
+Heaven51.mhtml,AP1,2026-05-06T15:26:04-07:00,2.4,True,11,2462,20,2452,2472,11,False,Use site setting,8.0,4,
+Heaven51.mhtml,AP1,2026-05-06T15:26:04-07:00,5,True,120,5600,80,5570,5650,116 120 124 128,True,22.0,18.0,0,
+Heaven52.mhtml,AP2,2026-05-06T15:26:15-07:00,2.4,True,1,2412,20,2402,2422,1,False,Use site setting,18.0,0,
+Heaven52.mhtml,AP2,2026-05-06T15:26:15-07:00,5,True,136,5680,80,5650,5730,132 136 140 144,True,22.0,18.0,0,
+Heaven53.mhtml,AP3,2026-05-06T15:26:29-07:00,2.4,True,1,2412,20,2402,2422,1,False,Use site setting,8.0,0,
+Heaven53.mhtml,AP3,2026-05-06T15:26:29-07:00,5,True,149,5745,80,5735,5815,149 153 157 161,False,21.0,18.0,0,
+Heaven54.mhtml,AP4,2026-05-06T15:26:40-07:00,2.4,True,6,2437,20,2427,2447,6,False,Use site setting,8.0,2,
+Heaven54.mhtml,AP4,2026-05-06T15:26:40-07:00,5,True,36,5180,80,5170,5250,36 40 44 48,False,23.0,18.0,0,
