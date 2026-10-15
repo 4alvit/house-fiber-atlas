@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1016.39952pt" height="512.39952pt" viewBox="0 0 1016.39952 512.39952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1232.39952pt" height="728.39952pt" viewBox="0 0 1232.39952 728.39952" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-14T20:59:22.893911</dc:date>
+    <dc:date>2026-10-14T21:14:47.689266</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,133 +21,204 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 512.39952
-L 1016.39952 512.39952
-L 1016.39952 0
+   <path d="M 0 728.39952
+L 1232.39952 728.39952
+L 1232.39952 0
 L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 21.514279 301.292318
-L 243.385601 301.292318
-L 243.385601 151.591871
-L 21.514279 151.591871
+    <path d="M 25.111758 216.235158
+L 329.611638 216.235158
+L 329.611638 102.945794
+L 25.111758 102.945794
 z
-" clip-path="url(#pcd58c3bd50)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 436.628366 333.835894
-L 708.599664 333.835894
-L 708.599664 125.557011
-L 436.628366 125.557011
+    <path d="M 720.087954 216.235158
+L 1207.287762 216.235158
+L 1207.287762 102.945794
+L 720.087954 102.945794
 z
-" clip-path="url(#pcd58c3bd50)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 870.546719 362.844923
+L 1207.287762 362.844923
+L 1207.287762 259.551679
+L 870.546719 259.551679
+z
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 25.111758 499.458568
+L 329.611638 499.458568
+L 329.611638 329.524522
+L 25.111758 329.524522
+z
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 720.087954 519.450809
+L 974.434913 519.450809
+L 974.434913 389.501244
+L 720.087954 389.501244
+z
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 1010.258428 492.794488
+L 1207.287762 492.794488
+L 1207.287762 422.821645
+L 1010.258428 422.821645
+z
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 1010.258428 602.751812
+L 1207.287762 602.751812
+L 1207.287762 532.778969
+L 1010.258428 532.778969
+z
+" clip-path="url(#p79e1dd6483)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
-    <path d="M 243.385601 229.696452
-L 436.628366 229.696452
-" clip-path="url(#pcd58c3bd50)" style="fill: none; stroke: #007c83; stroke-width: 3; stroke-linecap: square"/>
+    <path d="M 329.611638 166.254556
+L 720.087954 166.254556
+" clip-path="url(#p79e1dd6483)" style="fill: none; stroke: #b56527; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
-    <path d="M 708.599664 229.696452
-L 744.385361 229.696452
-L 744.385361 86.504721
-L 780.171058 86.504721
-" clip-path="url(#pcd58c3bd50)" style="fill: none; stroke: #637980; stroke-linecap: square"/>
+    <path d="M 329.611638 439.481846
+L 720.087954 439.481846
+" clip-path="url(#p79e1dd6483)" style="fill: none; stroke: #007c83; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
-    <path d="M 708.599664 229.696452
-L 744.385361 229.696452
-L 744.385361 184.135447
-L 780.171058 184.135447
-" clip-path="url(#pcd58c3bd50)" style="fill: none; stroke: #637980; stroke-linecap: square"/>
+    <path d="M 870.546719 322.860442
+L 845.470258 322.860442
+L 845.470258 389.501244
+" clip-path="url(#p79e1dd6483)" style="fill: none; stroke: #637980; stroke-width: 1.7; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
-    <path d="M 708.599664 229.696452
-L 744.385361 229.696452
-L 744.385361 255.731313
-L 780.171058 255.731313
-" clip-path="url(#pcd58c3bd50)" style="fill: none; stroke: #637980; stroke-linecap: square"/>
+    <path d="M 974.434913 459.474087
+L 1010.258428 459.474087
+" clip-path="url(#p79e1dd6483)" style="fill: none; stroke: #007c83; stroke-width: 1.7; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
-    <path d="M 708.599664 229.696452
-L 744.385361 229.696452
-L 744.385361 327.327179
-L 780.171058 327.327179
-" clip-path="url(#pcd58c3bd50)" style="fill: none; stroke: #637980; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_6">
-    <path d="M 708.599664 229.696452
-L 744.385361 229.696452
-L 744.385361 398.923044
-L 780.171058 398.923044
-" clip-path="url(#pcd58c3bd50)" style="fill: none; stroke: #637980; stroke-linecap: square"/>
+    <path d="M 938.611398 519.450809
+L 938.611398 569.431411
+L 1010.258428 569.431411
+" clip-path="url(#p79e1dd6483)" style="fill: none; stroke: #007c83; stroke-width: 1.7; stroke-linecap: square"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="35.828558" y="180.99497" transform="rotate(-0 35.828558 180.99497)">Свитч в шеде</text>
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="25.111758" y="62.961312" transform="rotate(-0 25.111758 62.961312)">ДОМ</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(35.828558 214.767061)">Модель / питание / нагрузка</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(35.828558 230.921748)">уточняются отдельно</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(35.828558 249.974873)">Собственное питание</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(35.828558 266.801436)">SFP+ 10GBASE-LR</text>
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="720.087954" y="62.961312" transform="rotate(-0 720.087954 62.961312)">ШЕД · питание и охлаждение на месте</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="450.942645" y="154.961125" transform="rotate(-0 450.942645 154.961125)">V1 · свитч в шкафу студии</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="38.008223" y="126.78302" transform="rotate(-0 38.008223 126.78302)">Существующий ввод AT&amp;T</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(450.942645 188.797826)">24 RJ45 + минимум 2 SFP+</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(450.942645 205.886107)">Порты 1–5: AP63, 2.5GbE PoE</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(450.942645 223.234544)">6–14: остальные девять линий</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(450.942645 239.971263)">15–24: десять свободных портов</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(450.942645 256.797826)">SFP+ 1: шед; SFP+ 2: резерв</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 156.933409)">Оптика входит напрямую — подтверждено.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 173.360753)">Точное место ввода ещё не нанесено.</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007c83" x="340.006983" y="203.661592" transform="rotate(-0 340.006983 203.661592)">OS2 · 10 Гбит/с</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="732.98442" y="126.78302" transform="rotate(-0 732.98442 126.78302)">AT&amp;T gateway + штатный PON-модуль</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(293.264015 257.761486)">2 активные жилы</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(303.43589 269.76422)">LC/UPC duplex</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(292.643702 281.766173)">+ запасные жилы</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 156.867784)">Перенести исходное оптическое окончание.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 173.106846)">Модель и допустимый оптический бюджет уточнить.</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="787.328198" y="89.102377" transform="rotate(-0 787.328198 89.102377)">A1–A5 · 5 AP63</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b56527" x="523.05862" y="139.598235" transform="rotate(-0 523.05862 139.598235)">ЖИЛА A · AT&amp;T PON</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="787.328198" y="186.733103" transform="rotate(-0 787.328198 186.733103)">E01 · дальняя розетка</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(464.744558 193.363265)">Пассивное удлинение</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(445.185964 209.571077)">Без Ethernet-SFP и без свитча</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="787.328198" y="258.328969" transform="rotate(-0 787.328198 258.328969)">E02–E03 · 2 камеры</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="883.443184" y="283.330781" transform="rotate(-0 883.443184 283.330781)">h3 · OpenWrt / ER-4</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="787.328198" y="329.924835" transform="rotate(-0 787.328198 329.924835)">E04–E06 · 3 телевизора</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(883.443184 313.712732)">WAN и LAN: порты 1 Гбит/с.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(883.443184 329.627576)">IP Passthrough у AT&amp;T — по модели.</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 1031.752537 218.236538
+Q 1031.752537 237.894264 1031.752537 255.651332
+" style="fill: none; stroke: #637980; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1033.752537 251.651332
+L 1031.752537 255.651332
+L 1029.752537 251.651332
+" style="fill: none; stroke: #637980; stroke-width: 1.7; stroke-linecap: round"/>
    </g>
    <g id="text_11">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="787.328198" y="401.520701" transform="rotate(-0 787.328198 401.520701)">E07–E09 · коридор</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="38.008223" y="353.302686" transform="rotate(-0 38.008223 353.302686)">V1 · свитч дома</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.671418 329.626578)">Звезда: отдельный кабель к каждой точке.</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.671418 347.837594)">Оптика передаёт данные, не питание.</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.671418 366.379469)">Локальная сеть / WAN-шлюз в этом задании не определены.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 383.5512)">24 RJ45 + ≥2 SFP+</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 399.970731)">1–5: пять AP63, PoE</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 415.948856)">6–14: остальные девять линий</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 431.724637)">15–24: свободные RJ45</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(440.206935 417.42714)">PoE: ≥150 Вт бюджета только для пяти AP.</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(440.206935 433.904484)">Ориентир 250 Вт всего — уточнить по моделям и классам.</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(440.206935 450.992765)">Ethernet / PoE Zigbee и Samsung пока не подтверждены.</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="732.98442" y="413.279408" transform="rotate(-0 732.98442 413.279408)">Свитч шеда · LAN</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle" x="508.19976" y="19.435" transform="rotate(-0 508.19976 19.435)">Топология и порты · два свитча, 14 медных линий, один оптический линк</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 443.488859)">10G SFP+ к дому</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 459.926359)">PoE / 2.5GbE для A6</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 475.488859)">Порт NAS — по адаптеру</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007c83" x="523.05862" y="406.161445" transform="rotate(-0 523.05862 406.161445)">ЖИЛА B · 10G BiDi LAN</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(450.734401 481.192153)">Купленная пара A/B в SFP+</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(429.813308 496.126528)">Встречные Tx/Rx; модели уточнить</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637980" x="730.835009" y="349.516763" transform="rotate(-0 730.835009 349.516763)">1G LAN</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="1023.154894" y="446.600747" transform="rotate(-0 1023.154894 446.600747)">Synology</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="1023.154894" y="477.778011" transform="rotate(-0 1023.154894 477.778011)">10G — только с 10G NIC</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="1023.154894" y="556.558071" transform="rotate(-0 1023.154894 556.558071)">A6 · Mist в шеде</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="1023.154894" y="587.908772" transform="rotate(-0 1023.154894 587.908772)">Локальный PoE-кабель</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(28.694109 554.609543)">Домашняя медь: 168 м к нарезке; 14 линий.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(28.694109 572.041105)">Четыре локальных соединения шеда — отдельно.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(28.694109 589.904074)">Их длины зависят от компоновки оборудования.</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(415.588074 554.897433)">LAN V1 ↔ шед: 36,9 м с запасом — оценка.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(415.588074 572.497433)">Полная длина AT&amp;T пока не посчитана:</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(415.588074 590.183371)">её исходная точка отличается от свитча V1.</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.694109 658.456695)">Две жилы = два сервиса, запасной жилы нет. Общий кабель не даёт резервирования.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.694109 676.056695)">10G к NAS в одной VLAN проходит через свитчи; интернет и меж-VLAN через ER-4 ограничены его гигабитными портами.</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: middle" x="616.19976" y="21.637031" transform="rotate(-0 616.19976 21.637031)">Две жилы до шеда · раздельно AT&amp;T PON и 10G Ethernet</text>
    </g>
   </g>
-  <g id="text_15">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="508.19976" y="503.037411" transform="rotate(-0 508.19976 503.037411)">Проектная схема • 14.10.2026 • характеристики AP: Juniper; оборудование свитчей ещё не выбрано</text>
+  <g id="text_26">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="616.19976" y="719.037411" transform="rotate(-0 616.19976 719.037411)">Источники: подтверждение владельца; AT&amp;T BGW320 FAQ; Ubiquiti ER-4 QSG; подробности в research/bidi-att-shed-review.md • 14.10.2026</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pcd58c3bd50">
-   <rect x="7.2" y="34.435" width="1001.99952" height="455.610056"/>
+  <clipPath id="p79e1dd6483">
+   <rect x="7.2" y="39.637031" width="1217.99952" height="666.408024"/>
   </clipPath>
  </defs>
 </svg>

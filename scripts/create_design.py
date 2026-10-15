@@ -27,4 +27,41 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'front entry
 {'id':'V3','name':'Студия · перегородка у входа','x':3.37597,'y':1.4,'z':11.45,'preferred':False,'basis':'East B3 partition shared with dining room (not hall); furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':[4.55,0.0],'house_drop_xz':[4.55,-.20],'waypoints_xz':[[4.55,-.20],[3.50,-.20],[3.50,-5.00],[4.53,-5.00]],'shed_switch_xz':[4.53,-5.50],'shed_switch_above_yard_m':1.4,'basis':'Proposed protected perimeter/central-clear-lane duct, through provisional gap between play and solar zones; utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
+d['version']=2
+d['user_confirmed'].update({
+ 'att_input':'fiber directly into gateway',
+ 'fiber_strands_available':2,
+ 'purchased_lan_optics':'single-strand 10G; exact complementary Tx/Rx pair unverified',
+ 'shed_equipment':['AT&T gateway with original optical termination','h3 OpenWrt EdgeRouter 4','Synology','LAN switch','sixth Mist AP']})
+d['fiber'].update({
+ 'calculation_scope':'house LAN switch to shed LAN switch; NOT full AT&T service extension',
+ 'strands':[{'id':'A','service':'AT&T PON','termination':'original AT&T optical module and gateway in shed','active_ethernet_optics':False},
+            {'id':'B','service':'10G Ethernet LAN','termination':'complementary purchased BiDi pair in switch SFP+ ports','active_ethernet_optics':True}],
+ 'spare_strands':0,
+ 'att_feeder_length_m':None,
+ 'att_feeder_basis':'current demarc location and path to shared outdoor duct unknown; field measure separately',
+ 'connector_status':'verify exact types/polish; do not directly mate APC and UPC',
+ 'redundancy':'two services share cable/duct, not redundant paths'})
+d['shed']={
+ 'router':{'name':'h3','model':'EdgeRouter 4','software':'OpenWrt','physical_port_limit_gbps':1},
+ 'gateway_model':None,'synology_model':None,'synology_nic_gbps':None,
+ 'ap':{'id':'A6','model':'Mist (AP63 assumed; confirm)','x':4.53,'z':-5.11,'height_above_yard_m':1.8,
+       'basis':'proposed house-facing shed facade; outside metal cladding if present; coordinates and height unmeasured',
+       'orientation':'face toward house; reproducible 90-degree housing rotation is an experiment, not verified pure H polarization',
+       'role':'candidate 2.4GHz transmitter for associated ESP32-S3 CSI receiver; not a CSI receiver itself'},
+ 'local_cables':[{'id':'S01','from':'AT&T LAN','to':'h3 WAN','length_m':None},
+                 {'id':'S02','from':'h3 LAN','to':'shed switch LAN','length_m':None},
+                 {'id':'S03','from':'Synology NIC','to':'shed switch LAN','length_m':None},
+                 {'id':'S04','from':'A6 Mist PoE','to':'shed switch PoE LAN','length_m':None}],
+ 'local_length_basis':'rack/device layout and penetrations not surveyed; excluded from 168m house copper total'}
+d['sensing']={
+ 'source':'ruview-home-sensing local records read 2026-10-14; not a live status check',
+ 'receiver_type':'ESP32-S3, 2.4GHz associated-only, single receive stream, 64 LLTF I/Q pairs',
+ 'receivers':[{'id':'N1','name':'living/dining clock','x':5.49,'y':1.50,'z':15.53},
+              {'id':'N2','name':'kitchen fridge cabinet','x':7.24,'y':1.50,'z':6.38},
+              {'id':'N3','name':'kitchen microwave','x':4.91,'y':1.50,'z':9.10}],
+ 'geometry_basis':'existing documented centres; phase centres/plan offsets approximate',
+ 'new_receiver':'recommended for simultaneous additional link; location to qualify, not installed by this task',
+ 'polarization':'unverified; compare controlled mounting orientations',
+ 'recognition_status':'experimental; no claimed improvement or qualified fall/posture/position detection'}
 (r/'data/design.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')

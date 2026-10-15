@@ -13,6 +13,18 @@ with (r/'exports/port-schedule.csv').open('w',newline='') as f:
  ends=[e for e in d['endpoints'] if e['kind']=='ap']+[e for e in d['endpoints'] if e['kind']!='ap']
  for i,e in enumerate(ends,1):w.writerow([i,e['id'],e['name'],'2.5GbE PoE; validate negotiated mode' if e['kind']=='ap' else 'PoE only if endpoint supports it'])
  for i in range(15,25):w.writerow([i,'SPARE','Резерв',''])
- w.writerow(['SFP+1','SHED','Оптика до шеда','10GBASE-LR OS2 duplex'])
+ w.writerow(['SFP+1','SHED','Оптика до шеда','10G BiDi on strand B; complementary pair; exact modules unverified'])
  w.writerow(['SFP+2','SPARE','Резерв',''])
+with (r/'exports/shed-connections.csv').open('w',newline='') as f:
+ w=csv.writer(f,lineterminator="\n");w.writerow(['connection','from','to','medium','length_m','note'])
+ for link in d['shed']['local_cables']:
+  w.writerow([link['id'],link['from'],link['to'],'copper',link['length_m'],'local layout unmeasured; excluded from house cable total'])
+ w.writerow(['F-A','existing AT&T fiber entry','original AT&T optical termination in shed','single-mode strand A','','passive PON extension; exact whole route unknown; no Ethernet switch'])
+ w.writerow(['F-B','house switch SFP+','shed switch SFP+','single-mode strand B','','10G BiDi; route estimate in cable/fiber calculations'])
+with (r/'exports/sensing-link-geometry.csv').open('w',newline='') as f:
+ import math
+ ap=d['shed']['ap'];ap_y=ap['height_above_yard_m']-d['parameters']['yard_below_upper_floor_m']
+ w=csv.writer(f,lineterminator="\n");w.writerow(['candidate_transmitter','receiver','straight_3d_distance_m','status'])
+ for node in d['sensing']['receivers']:
+  w.writerow([ap['id'],node['id'],round(math.dist([ap['x'],ap_y,ap['z']],[node['x'],node['y'],node['z']]),2),'potential path only; requires actual associated BSSID; NOT measured RF range or coverage'])
 print('Exported room dimensions and port assignments.')

@@ -6,6 +6,10 @@
   "select_E01": "6.51m attic +1.60m up +2.65m down rendered",
   "allowance_20_percent": "V2 recalculated to164m /34.8m /22m",
   "canvas_typescript": "strict TypeScript check passed against installed cursor/canvas SDK",
-  "static_figures": "8 PNG/SVG figures visually inspected",
-  "physical_tests": "not performed"
+  "static_figures": "new figures08 and09 plus updated04 and05 inspected; prior01-03/06-07 unchanged except SVG metadata",
+  "physical_tests": "not performed; no existing network or RuView configuration changed",
+  "design_version": 2,
+  "new_topology": "two distinct strands A=PON, B=10G BiDi verified in rendered browser text",
+  "switch_to_v3": "162m copper /38.8m LAN fiber /20m longest rendered",
+  "technical_review": "second agent reviewed topology/rates/thermal and found no material errors"
 }

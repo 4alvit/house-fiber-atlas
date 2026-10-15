@@ -8,6 +8,12 @@ a=json.loads((R/'source/architecture.json').read_text());d=json.loads((R/'data/d
 assert len(d['endpoints'])==14 and len({e['id'] for e in d['endpoints']})==14
 assert len(d['candidates'])==3 and len(r['cables'])==42
 assert d['user_confirmed']['porch']=='front entry'
+assert d['user_confirmed']['att_input']=='fiber directly into gateway'
+assert len(d['fiber']['strands'])==2 and d['fiber']['spare_strands']==0
+assert d['fiber']['att_feeder_length_m'] is None
+assert d['fiber']['strands'][0]['active_ethernet_optics'] is False
+assert d['fiber']['strands'][1]['service']=='10G Ethernet LAN'
+assert d['shed']['router']['physical_port_limit_gbps']==1
 assert {e['room'] for e in d['endpoints'] if e['kind']=='ap'}=={'B1','B2','B3','K','L'}
 assert d['fiber']['house_drop_xz']==d['fiber']['waypoints_xz'][0], 'Fiber exterior drop has two conflicting coordinates'
 assert all(c['y']==d['parameters']['switch_y_m'] for c in d['candidates']), 'Grid baseline uses one fixed mounting height; update grid comparison for unequal heights'
@@ -27,17 +33,17 @@ for s in r['summary']:
 for x in d['endpoints']:
  if x['kind']=='ap':assert Polygon(next(room['polygon'] for room in a['rooms'] if room['id']==x['room'])).contains(Point(x['x'],x['z']))
 for suffix in ['svg','png']:
- files=list((R/'figures').glob('*.'+suffix));assert len(files)==8,(suffix,len(files))
+ files=list((R/'figures').glob('*.'+suffix));assert len(files)==9,(suffix,len(files))
  for p in files:
   if suffix=='svg':ET.parse(p)
   else:
    with Image.open(p) as im:im.verify()
-h=(R/'atlas.html').read_text();assert h.count('<details>')==8
+h=(R/'atlas.html').read_text();assert h.count('<details>')==9
 assert not re.search(r'<(?:script|img)[^>]+src=[\"\']https?',h)
 assert 'fetch(' not in h
 for href in re.findall(r'\]\(([^)]+)\)',(R/'README.md').read_text()):
  if not href.startswith('http'):assert (R/href).exists(),href
 receipt=json.loads((R/'infrastructure/provisioning-receipt.json').read_text());assert receipt['repository']['private'] is True
-verification={'date_local':'2026-10-14','routes':42,'fiber_routes':3,'figures':8,'figure_formats':['SVG','PNG'],'accounting':'passed','route_containment':'passed within assumed footprint','portable_html':'passed, embedded SVG/data, no external requests','independent_shortest_path_review':'research/independent-calculation-check.json','limitations':'No physical survey, construction clearance or RF coverage test performed'}
+verification={'date_local':'2026-10-14','routes':42,'fiber_routes':3,'figures':9,'figure_formats':['SVG','PNG'],'accounting':'passed','route_containment':'passed within assumed footprint','portable_html':'passed, embedded SVG/data, no external requests','independent_shortest_path_review':'research/independent-calculation-check.json','limitations':'No physical survey, construction clearance or RF coverage test performed'}
 (R/'exports/verification.json').write_text(json.dumps(verification,indent=2)+'\n')
 print(json.dumps(verification,indent=2))

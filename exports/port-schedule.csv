@@ -23,5 +23,5 @@ port,endpoint,name,note
 22,SPARE,Резерв,
 23,SPARE,Резерв,
 24,SPARE,Резерв,
-SFP+1,SHED,Оптика до шеда,10GBASE-LR OS2 duplex
+SFP+1,SHED,Оптика до шеда,10G BiDi on strand B; complementary pair; exact modules unverified
 SFP+2,SPARE,Резерв,

@@ -1,0 +1,7 @@
+connection,from,to,medium,length_m,note
+S01,AT&T LAN,h3 WAN,copper,,local layout unmeasured; excluded from house cable total
+S02,h3 LAN,shed switch LAN,copper,,local layout unmeasured; excluded from house cable total
+S03,Synology NIC,shed switch LAN,copper,,local layout unmeasured; excluded from house cable total
+S04,A6 Mist PoE,shed switch PoE LAN,copper,,local layout unmeasured; excluded from house cable total
+F-A,existing AT&T fiber entry,original AT&T optical termination in shed,single-mode strand A,,passive PON extension; exact whole route unknown; no Ethernet switch
+F-B,house switch SFP+,shed switch SFP+,single-mode strand B,,10G BiDi; route estimate in cable/fiber calculations

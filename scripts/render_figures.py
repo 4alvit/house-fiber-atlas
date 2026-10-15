@@ -80,14 +80,14 @@ fig,axs=plt.subplots(1,2,figsize=(14,10),layout='constrained');ax=axs[0];base(ax
 for zone in a['yard']['zones']:
  x0,z0,x1,z1=zone['bounds_m'];ax.add_patch(Rectangle((x0,z0),x1-x0,z1-z0,facecolor='#e8e0ce' if zone['id']=='shed' else '#e3e8e9',edgecolor=MUT,lw=1,ls='--'));ax.text((x0+x1)/2,(z0+z1)/2,{'shed':'ШЕД','solar':'Солнечные панели','play':'Игровая зона'}[zone['id']],ha='center',va='center',fontsize=9,rotation=90 if zone['id']=='play' else 0)
 s=r['summary'][0];f=s['fiber'];ax.plot([x[0] for x in f['path_xz']],[x[1] for x in f['path_xz']],lw=2,c=ACC,label='По чердаку')
-ax.plot([x[0] for x in f['duct_xz']],[x[1] for x in f['duct_xz']],lw=2,ls='--',c=ORANGE,label='Наружная трасса — гипотеза');ax.scatter(s['x'],s['z'],c=INK,s=70,marker='D');ax.text(s['x']+.2,s['z'],'V1');ax.scatter(4.53,-5.5,c=INK,s=70,marker='D');ax.legend(loc='lower right',fontsize=9);ax.set_title('Оптика OS2 · вид сверху',weight='bold')
+ax.plot([x[0] for x in f['duct_xz']],[x[1] for x in f['duct_xz']],lw=2,ls='--',c=ORANGE,label='Наружная трасса — гипотеза');ax.scatter(s['x'],s['z'],c=INK,s=70,marker='D');ax.text(s['x']+.2,s['z'],'V1');ax.scatter(4.53,-5.5,c=INK,s=70,marker='D');ax.legend(loc='lower right',fontsize=9);ax.set_title('LAN V1 → шед · вид сверху',weight='bold')
 ax=axs[1];path=f['route_xyz'];xx=[0]
 for u,v in zip(path,path[1:]):xx.append(xx[-1]+math.hypot(u[0]-v[0],u[2]-v[2]))
 ax.plot(xx,[v[1] for v in path],'-o',lw=2,c=ACC,markersize=4)
 for y,label in [(0,'Пол второго этажа'),(2.7,'Потолок, принято 2,7 м'),(-2.86,'Двор, условная отметка −2,86 м')]:ax.axhline(y,c=MUT,lw=.7,ls=':');ax.text(.3,y+.12,label,fontsize=9,color=MUT)
-ax.set_xlabel('Накопленная горизонтальная длина трассы, м');ax.set_ylabel('Y, м относительно пола второго этажа');ax.set_ylim(-4,4.6);ax.set_title('Развёртка V1 → шед',weight='bold');ax.grid(alpha=.15)
+ax.set_xlabel('Накопленная горизонтальная длина трассы, м');ax.set_ylabel('Y, м относительно пола второго этажа');ax.set_ylim(-4,4.6);ax.set_title('Развёртка LAN V1 → шед',weight='bold');ax.grid(alpha=.15)
 ax.text(.02,.96,f"Геометрия: {f['geometric_m']:.1f} м\n+15% и петли 3 + 3 м: {f['design_m']:.1f} м\n50 м — предварительный типоразмер,\nзаказывать после замера трассы.",transform=ax.transAxes,va='top',fontsize=11,bbox={'facecolor':'white','edgecolor':'none','alpha':.9})
-fig.supxlabel('Двор 7 м и межэтажная отметка — допущения. Глубина трубы 0,30 м лишь для модели, не монтажное требование.\n'+caption,fontsize=9);save(fig,'04-fiber-site-section')
+fig.supxlabel('Расчёт только LAN. Длина полного пути AT&T пока неизвестна. Двор 7 м и межэтажная отметка — допущения. Глубина трубы 0,30 м лишь для модели, не монтажное требование.\n'+caption,fontsize=9);save(fig,'04-fiber-site-section')
 # RF channels.
 fig=plt.figure(figsize=(13,11),layout='constrained');gs=fig.add_gridspec(1,2,width_ratios=[1,1.1]);ax=fig.add_subplot(gs[0]);base(ax)
 rf=[('A1','1','36'),('A2','выкл.','149'),('A3','6','44'),('A4','выкл.','157'),('A5','11','161')]
@@ -95,7 +95,7 @@ for id,two,five in rf:
  e=next(e for e in d['endpoints'] if e['id']==id);ax.scatter(e['x'],e['z'],s=90,c=ACC,marker='s');ax.annotate(id+'\n2,4: '+two+'\n5: '+five,(e['x'],e['z']),(e['x']+.35,e['z']-.4),fontsize=8,weight='bold',color=INK)
 bx=fig.add_subplot(gs[1]);bx.axis('off');bx.text(0,1,'Пять кабелей ≠ пять радио 2,4 ГГц',fontsize=18,weight='bold',va='top',color=INK)
 bx.text(0,.92,'Стартовый план; ширина везде 20 МГц.\nЧастотный регион: США — подтвердить в Mist.\n\nA1 / A3 / A5: 2,4 ГГц на 1 / 6 / 11.\nA2 / A4: сначала только 5 ГГц.\n\n5 ГГц: 36 / 149 / 44 / 157 / 161.\nРазные 20-МГц каналы. Не ставить 80 МГц\nс теми же номерами без нового планирования.\n\nРезервная AP: радио выключены до отказа.\nSamsung: учесть в этом же плане либо\nотключить Wi-Fi, если он не нужен.\nZigbee: канал задаёт координатор;\nне менять отдельно на роутере.\n\nЛицом вниз — проверить на временном\nкреплении. Не класть корпус на вату.\nКрепить к конструкции, не к гипсокартону.\n\nНет расчётных «кругов покрытия»:\nсостав потолка и радиозатухание неизвестны.\nСтоловую обязательно проверить отдельно.',fontsize=12,va='top',linespacing=1.55,color=INK)
-fig.supxlabel('Источники: Juniper AP63 / Mist RRM; полный список в research/hardware-review.md • 14.10.2026\nЭто пусковой план, не результат RF-обследования.',fontsize=9);save(fig,'05-radio-plan')
+fig.supxlabel('Источники: Juniper AP63 / Mist RRM; полный список в research/hardware-review.md • 14.10.2026\nПроект нового развёртывания. Не применять к текущему RuView без отдельного теста. A6 шеда: см. рисунок 09.',fontsize=9);save(fig,'05-radio-plan')
 # Cabinet detail, schematic dimensions not equipment fit.
 fig,axs=plt.subplots(1,2,figsize=(14,8),layout='constrained');ax=axs[0]
 for room in a['rooms']:
@@ -133,16 +133,52 @@ for row in r['cables']:line3(row['candidate']+'_'+row['endpoint'],row['route_xyz
 for s in r['summary']:line3(s['id']+'_FIBER',s['fiber']['route_xyz'])
 out+=['0','ENDSEC','0','EOF'];(R/'exports/routes-3d.dxf').write_text('\n'.join(out)+'\n')
 print('Rendered base figures and CAD traces (DXF, model metre units).')
-# Topology and explicit home port allocation (device models still unconfirmed).
-fig,ax=plt.subplots(figsize=(14,7),layout='constrained');ax.set_xlim(0,14);ax.set_ylim(0,7);ax.axis('off')
+# Two independent services over the user's two fibers.
+fig,ax=plt.subplots(figsize=(17,10),layout='constrained');ax.set_xlim(0,17);ax.set_ylim(0,10);ax.axis('off')
 def block(x,y,w,h,title,body):
- ax.add_patch(Rectangle((x,y),w,h,facecolor='#f2f5f5',edgecolor=INK,lw=1.2));ax.text(x+.2,y+h-.3,title,fontsize=13,weight='bold',va='top',color=INK);ax.text(x+.2,y+h-.8,body,fontsize=10,va='top',linespacing=1.7,color=INK)
-block(.2,2.9,3.1,2.3,'Свитч в шеде','Модель / питание / нагрузка\nуточняются отдельно\nСобственное питание\nSFP+ 10GBASE-LR')
-block(6.0,2.4,3.8,3.2,'V1 · свитч в шкафу студии','24 RJ45 + минимум 2 SFP+\nПорты 1–5: AP63, 2.5GbE PoE\n6–14: остальные девять линий\n15–24: десять свободных портов\nSFP+ 1: шед; SFP+ 2: резерв')
-ax.plot([3.3,6.0],[4,4],lw=3,c=ACC);ax.text(4.65,4.4,'OS2 · 10 Гбит/с',ha='center',weight='bold',color=ACC);ax.text(4.65,3.2,'2 активные жилы\nLC/UPC duplex\n+ запасные жилы',ha='center',fontsize=10)
-for y,label in [(6.2,'A1–A5 · 5 AP63'),(4.7,'E01 · дальняя розетка'),(3.6,'E02–E03 · 2 камеры'),(2.5,'E04–E06 · 3 телевизора'),(1.4,'E07–E09 · коридор')]:
- ax.plot([9.8,10.3,10.3,10.8],[4,4,y,y],c=MUT,lw=1);ax.text(10.9,y,label,va='center',fontsize=10)
-ax.text(.3,1.9,'Звезда: отдельный кабель к каждой точке.\nОптика передаёт данные, не питание.\nЛокальная сеть / WAN-шлюз в этом задании не определены.',fontsize=11,linespacing=1.7,color=INK)
-ax.text(6.05,.6,'PoE: ≥150 Вт бюджета только для пяти AP.\nОриентир 250 Вт всего — уточнить по моделям и классам.\nEthernet / PoE Zigbee и Samsung пока не подтверждены.',fontsize=10,linespacing=1.7,color=INK)
-ax.set_title('Топология и порты · два свитча, 14 медных линий, один оптический линк',fontsize=16,pad=15,weight='bold')
-fig.supxlabel('Проектная схема • 14.10.2026 • характеристики AP: Juniper; оборудование свитчей ещё не выбрано',fontsize=9);save(fig,'08-network-topology')
+ ax.add_patch(Rectangle((x,y),w,h,facecolor='#f2f5f5',edgecolor=INK,lw=1.2));ax.text(x+.18,y+h-.22,title,fontsize=12,weight='bold',va='top',color=INK);ax.text(x+.18,y+h-.65,body,fontsize=10,va='top',linespacing=1.6,color=INK)
+ax.text(.25,9.65,'ДОМ',fontsize=16,weight='bold',color=INK);ax.text(9.95,9.65,'ШЕД · питание и охлаждение на месте',fontsize=16,weight='bold',color=INK)
+block(.25,7.35,4.25,1.7,'Существующий ввод AT&T','Оптика входит напрямую — подтверждено.\nТочное место ввода ещё не нанесено.')
+block(9.95,7.35,6.8,1.7,'AT&T gateway + штатный PON-модуль','Перенести исходное оптическое окончание.\nМодель и допустимый оптический бюджет уточнить.')
+ax.plot([4.5,9.95],[8.1,8.1],lw=3,c=ORANGE)
+ax.text(7.2,8.5,'ЖИЛА A · AT&T PON',ha='center',weight='bold',color=ORANGE)
+ax.text(7.2,7.45,'Пассивное удлинение\nБез Ethernet-SFP и без свитча',ha='center',fontsize=10,linespacing=1.5)
+block(12.05,5.15,4.7,1.55,'h3 · OpenWrt / ER-4','WAN и LAN: порты 1 Гбит/с.\nIP Passthrough у AT&T — по модели.')
+ax.annotate('',xy=(14.3,6.7),xytext=(14.3,7.35),arrowprops={'arrowstyle':'->','color':MUT,'lw':1.7})
+block(.25,3.1,4.25,2.55,'V1 · свитч дома','24 RJ45 + ≥2 SFP+\n1–5: пять AP63, PoE\n6–14: остальные девять линий\n15–24: свободные RJ45')
+block(9.95,2.8,3.55,1.95,'Свитч шеда · LAN','10G SFP+ к дому\nPoE / 2.5GbE для A6\nПорт NAS — по адаптеру')
+ax.plot([4.5,9.95],[4,4],lw=3,c=ACC)
+ax.text(7.2,4.5,'ЖИЛА B · 10G BiDi LAN',ha='center',weight='bold',color=ACC)
+ax.text(7.2,3.15,'Купленная пара A/B в SFP+\nВстречные Tx/Rx; модели уточнить',ha='center',fontsize=10,linespacing=1.5)
+ax.plot([12.05,11.7,11.7],[5.75,5.75,4.75],c=MUT,lw=1.7);ax.text(10.1,5.35,'1G LAN',fontsize=10,color=MUT)
+block(14.0,3.2,2.75,1.05,'Synology','10G — только с 10G NIC')
+block(14.0,1.55,2.75,1.05,'A6 · Mist в шеде','Локальный PoE-кабель')
+ax.plot([13.5,14],[3.7,3.7],c=ACC,lw=1.7);ax.plot([13.0,13.0,14.0],[2.8,2.05,2.05],c=ACC,lw=1.7)
+ax.text(.3,2.45,'Домашняя медь: 168 м к нарезке; 14 линий.\nЧетыре локальных соединения шеда — отдельно.\nИх длины зависят от компоновки оборудования.',fontsize=11,va='top',linespacing=1.6)
+ax.text(5.7,2.45,'LAN V1 ↔ шед: 36,9 м с запасом — оценка.\nПолная длина AT&T пока не посчитана:\nеё исходная точка отличается от свитча V1.',fontsize=11,va='top',linespacing=1.6)
+ax.text(.3,.45,'Две жилы = два сервиса, запасной жилы нет. Общий кабель не даёт резервирования.\n10G к NAS в одной VLAN проходит через свитчи; интернет и меж-VLAN через ER-4 ограничены его гигабитными портами.',fontsize=11,linespacing=1.6,color=INK)
+ax.set_title('Две жилы до шеда · раздельно AT&T PON и 10G Ethernet',fontsize=19,pad=18,weight='bold')
+fig.supxlabel('Источники: подтверждение владельца; AT&T BGW320 FAQ; Ubiquiti ER-4 QSG; подробности в research/bidi-att-shed-review.md • 14.10.2026',fontsize=9);save(fig,'08-network-topology')
+
+# Potential RF paths to the documented receivers, explicitly not coverage.
+fig=plt.figure(figsize=(14,12),layout='constrained');gs=fig.add_gridspec(1,2,width_ratios=[1,1.25]);ax=fig.add_subplot(gs[0]);base(ax,False);ax.set_ylim(21.25,-7.5);ax.set_yticks(range(-6,22,2))
+zone=next(z for z in a['yard']['zones'] if z['id']=='shed');x0,z0,x1,z1=zone['bounds_m'];ax.add_patch(Rectangle((x0,z0),x1-x0,z1-z0,facecolor=GRAY,edgecolor=MUT));ax.text((x0+x1)/2,(z0+z1)/2,'ШЕД',ha='center',va='center')
+ap=d['shed']['ap'];ay=ap['height_above_yard_m']-d['parameters']['yard_below_upper_floor_m']
+ax.scatter(ap['x'],ap['z'],marker='s',c=ACC,s=90,zorder=6);ax.text(ap['x']+.25,ap['z']+.45,'A6',weight='bold',color=ACC)
+distances=[]
+for n in d['sensing']['receivers']:
+ distance=math.dist([ap['x'],ay,ap['z']],[n['x'],n['y'],n['z']]);distances.append(f"{n['id']}: {distance:.1f} м")
+ ax.plot([ap['x'],n['x']],[ap['z'],n['z']],ls='--',lw=1.2,c=ACC,alpha=.8);ax.scatter(n['x'],n['z'],c=INK,s=50,zorder=5);ax.text(n['x']-.2,n['z']+.5,n['id'],weight='bold',ha='right')
+for room in a['rooms']:
+ if room['id'] in ['B1','B2','B3','K','L']:ax.text(*room['label'],room['id'],color=MUT,fontsize=10)
+ax.set_title('Возможные пути A6 → ESP32',fontsize=14,weight='bold')
+bx=fig.add_subplot(gs[1]);bx.axis('off');bx.text(0,1,'Новый передатчик ≠ новый CSI-приёмник',fontsize=17,weight='bold',va='top',color=INK)
+sections=[
+ (.94,'Геометрия для испытания','A6 на обращённой к дому стене шеда; при металле — снаружи.\nВысота 1,8 м над двором предложена, не измерена.\nN1: часы в зале; N2: холодильник; N3: микроволновка.\nПрямые 3D-дистанции: '+ ' · '.join(distances)+'.'),
+ (.77,'Что действительно добавит информацию','Текущие ESP32-S3 принимают CSI от своего AP, только 2,4 ГГц.\nДля дополнительного одновременного пути — ещё один\nприёмник с подтверждённой привязкой к BSSID шеда.\nПерепривязка прежнего ESP32 заменяет его старый путь.'),
+ (.59,'Поворот корпуса — проверяемая гипотеза','У AP63 не подтверждён режим чистой H-поляризации.\nСначала фиксируем место, высоту и направление лица;\nзатем сравниваем исходную ориентацию и поворот 90°.\nДля каждой конфигурации — отдельная калибровка.'),
+ (.41,'Сравнение по этапам','1. A6 выкл./вкл.: помехи, пропуски, устойчивость сети.\n2. Подтверждённый линк A6 → CSI-приёмник: 2,4 ГГц / 20 МГц.\n3. Фиксированные канал, мощность и BSSID: тест ориентации.\n4. Независимые сессии: пусто / ходьба / сидит / стоит.'),
+ (.23,'Граница выводов','Пунктир — геометрия, не покрытие и не активные линки.\nПути пересекают двор, стены и перекрытие; фоновые\nдвижения могут мешать. Улучшение поз, координат и\nдетекции падений пока не продемонстрировано.')]
+for y,title,body in sections:
+ bx.text(0,y,title,fontsize=12,weight='bold',va='top',color=ACC);bx.text(0,y-.035,body,fontsize=10.5,va='top',linespacing=1.7,color=INK)
+fig.supxlabel('Источник: config/placements.json и прошивка RuView, ESP32-S3 datasheet, Juniper AP63 • 14.10.2026\nКоординаты модели; положение A6 и перепад высот условны. Частоты действующей сети этим проектом не менялись.',fontsize=9);save(fig,'09-shed-sensing')
