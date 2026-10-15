@@ -1,27 +1,27 @@
 port,endpoint,name,note,allocation_basis
-1,A1,Mist AP63 — Дальняя спальня,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-2,A2,Mist AP63 — Вторая спальня,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-3,A3,Mist AP63 — Студия,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-4,A4,Mist AP63 — Кухня,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-5,A5,Mist AP63 — Зал,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-6,C01,Камера студии · у шкафа,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-7,C02,Камера дальней спальни · окно во двор,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-8,C03,Камера второй спальни · угол у окна,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-9,C04,Камера студии · у окна,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-10,C05,Камера столовой · у окна,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-11,C06,Камера кухни · у вытяжки,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
-12,E01,Розетка между окнами,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-13,E02,Камера переднего порча,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-14,E03,Камера окон зала,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-15,E04,Телевизор в зале,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-16,E05,Телевизор во второй спальне,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-17,E06,Телевизор в студии,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-18,E07,Zigbee в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-19,E08,Samsung в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-20,E09,Резервная точка в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-21,G01,Датчик уровня воды · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-22,G02,Счётчик Victron · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+1,A1,Mist AP63 — Rear bedroom,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+2,A2,Mist AP63 — Middle bedroom,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+3,A3,Mist AP63 — Studio,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+4,A4,Mist AP63 — Kitchen,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+5,A5,Mist AP63 — Living room,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+6,C01,Studio camera · near wardrobe,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+7,C02,Rear-bedroom camera · yard window,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+8,C03,Middle-bedroom camera · window corner,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+9,C04,Studio camera · near window,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+10,C05,Dining-room camera · near window,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+11,C06,Kitchen camera · near range hood,"Additional camera confirmed as PoE by user; model, maximum power and PoE compatibility unverified; coordinates provisional",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+12,E01,Socket between windows,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+13,E02,Front porch camera,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+14,E03,Living-room window camera,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+15,E04,Living-room TV,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+16,E05,Middle-bedroom TV,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+17,E06,Studio TV,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+18,E07,Corridor Zigbee,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+19,E08,Corridor Samsung,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+20,E09,Corridor reserve AP,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+21,G01,Water-level sensor · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+22,G02,Victron meter · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
 23,G03,Vue3 ESPHome · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-24,G04,Камера гаража → ворота,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-SFP+1,SHED,Оптика до шеда,Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP,Hypothetical target assignment; actual netPower has 2 SFP+ cages
-SFP+2,SPARE,Резерв SFP+,,Hypothetical target assignment; not counted as a copper RJ45 port
+24,G04,Garage camera → gates,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+SFP+1,SHED,Fiber to shed,Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP,Hypothetical target assignment; actual netPower has 2 SFP+ cages
+SFP+2,SPARE,Spare SFP+,,Hypothetical target assignment; not counted as a copper RJ45 port

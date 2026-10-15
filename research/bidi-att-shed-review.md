@@ -1,55 +1,55 @@
-# Две жилы: AT&T в шед и отдельный 10G LAN
+# Two fiber strands: AT&T to the shed and a separate 10G LAN
 
-Проверено 14 октября 2026 года. Уточнение пользователя заменяет исходный вариант с двухволоконным LR-линком: закупленные одноволоконные 10G-модули следует использовать для LAN после проверки маркировок. **Пользователь подтвердил: AT&T сейчас приходит оптикой непосредственно в gateway.** Поэтому ниже выбран пассивный перенос оптического пути в шед. Точная модель AT&T gateway, модели SFP, Synology и значение имени `h3` пока не подтверждены.
+Checked on October 14, 2026. The user's clarification replaces the initial dual-fiber LR link: the purchased single-fiber 10G modules are to be used for the LAN after their markings are checked. **The user confirmed that AT&T currently enters the gateway directly over fiber.** The design below therefore selects a passive extension of the optical path to the shed. The exact AT&T gateway model, SFP models, Synology model and meaning of the name `h3` remain unconfirmed.
 
-## Рекомендуемая топология
+## Recommended topology
 
-**Жила A — пассивное продолжение ввода AT&T:** существующий оптический ввод AT&T в доме → одна одномодовая жила до шеда → исходный совместимый PON-модуль AT&T → исходный gateway в шеде.
+**Strand A — passive extension of the AT&T service entry:** existing AT&T optical entry in the house → one single-mode fiber strand to the shed → original compatible AT&T PON module → original gateway in the shed.
 
-**Жила B — Ethernet 10G:** домашний коммутатор SFP+ → BiDi-модуль A → одна одномодовая жила → комплементарный BiDi-модуль B → коммутатор шеда SFP+.
+**Strand B — 10G Ethernet:** house switch SFP+ → BiDi module A → one single-mode fiber strand → complementary BiDi module B → shed switch SFP+.
 
-**В шеде:** LAN-порт AT&T gateway → WAN-порт OpenWrt-маршрутизатора; его LAN-порт → коммутатор шеда. Synology и дополнительная Mist AP подключаются к LAN-коммутатору шеда. Домашний и шедовый коммутаторы несут домашний LAN/VLAN по жиле B. NAS и дом в одной VLAN обмениваются трафиком через коммутаторы, без маршрутизатора в пути.
+**In the shed:** AT&T gateway LAN port → OpenWrt router WAN port; its LAN port → shed switch. Synology and the additional Mist AP connect to the shed LAN switch. The house and shed switches carry the house LAN/VLANs over strand B. NAS-to-house traffic within one VLAN passes through the switches, without the router in the path.
 
-Это выбранная архитектура для подтверждённого прямого оптического ввода AT&T; при монтаже остаётся проверить, что пассивное удлинение укладывается в оптический бюджет. Никаких обычных Ethernet-SFP на жиле A не требуется. Две жилы выполняют разные функции; это не резервирование. Обрыв общего кабеля нарушит оба соединения.
+This is the selected architecture for the confirmed direct AT&T fiber entry; installation still requires verifying that the passive extension fits the optical budget. Strand A does not require ordinary Ethernet SFPs. The two strands serve different functions and do not provide redundancy. A break in the shared cable will interrupt both connections.
 
-## AT&T: удлиняется PON, а не Ethernet
+## AT&T: extending PON, not Ethernet
 
-AT&T документирует два подключения BGW320: оптика с зелёными окончаниями к оптическому модулю и Ethernet-кабель от отдельного ONT. **В этом доме подтверждён первый вариант; вариант с отдельным ONT не используется в проекте.** При переносе за пределы существующего кабеля AT&T предлагает технический выезд. [AT&T: BGW320 FAQ](https://www.att.com/support/article/u-verse-high-speed-internet/KM1395833/).
+AT&T documents two BGW320 connections: fiber with green ends to the optical module, and an Ethernet cable from a separate ONT. **The first option is confirmed in this house; the separate-ONT option is not used in the design.** AT&T offers a technician visit when moving beyond the existing cable's reach. [AT&T: BGW320 FAQ](https://www.att.com/support/article/u-verse-high-speed-internet/KM1395833/).
 
-В руководстве **Nokia BGW320-505** показаны PON-модули GPON/alternate GPON/XGS-PON с разъёмом **SC/APC**, а также отдельный **1GbE WAN-порт ONT** и **5GbE LAN-порт**. Это первичный документ производителя, доступный через архив материалов FCC; данные относятся именно к -505. [Nokia, Product Guide, стр. 20–21](https://fccid.io/2ADZRBGW321/User-Manual/User-Manual-6215013.pdf).
+The **Nokia BGW320-505** manual shows GPON/alternate GPON/XGS-PON modules with an **SC/APC** connector, as well as a separate **1GbE ONT WAN port** and **5GbE LAN port**. This is a primary manufacturer document available through an FCC document archive; the data apply specifically to the -505. [Nokia, Product Guide, pp. 20–21](https://fccid.io/2ADZRBGW321/User-Manual/User-Manual-6215013.pdf).
 
-Обычный 10G Ethernet BiDi-модуль **не заменяет PON-модуль AT&T**, даже если корпус тоже называется SFP/SFP+. На жиле A сохраняются исходный PON-сигнал и исходный терминал. Для прямого оптического подключения BGW320 AT&T отдельно описывает связку fiber jack → SFP ONT → gateway. [AT&T: Performance Characteristics](https://about.att.com/sites/broadband/performance).
+An ordinary 10G Ethernet BiDi module **does not replace the AT&T PON module**, even if its form factor is also called SFP/SFP+. Strand A retains the original PON signal and terminal. For a direct BGW320 optical connection, AT&T separately describes the fiber jack → SFP ONT → gateway chain. [AT&T: Performance Characteristics](https://about.att.com/sites/broadband/performance).
 
-Существующий gateway переносится в шед **вместе с исходным оптическим PON-модулем**; до него проходит отдельная жила A. Между домашним вводом и этим модулем нет Ethernet-свитча, медиаконвертера либо купленной LAN BiDi-оптики. На итоговой схеме подписать жилу A как «пассивное продолжение AT&T PON», жилу B — как «10G Ethernet BiDi LAN».
+The existing gateway moves to the shed **together with its original optical PON module**; the separate strand A runs to that module. There is no Ethernet switch, media converter or purchased LAN BiDi optic between the house entry and this module. Label strand A “passive AT&T PON extension” and strand B “10G Ethernet BiDi LAN” on the final diagram.
 
-Для собственного маршрутизатора после gateway использовать предусмотренный AT&T **IP Passthrough**; это не физическая замена PON-терминала. AT&T описывает DHCPS-fixed с MAC-адресом WAN-интерфейса устройства. На схеме отметить эту функцию, но настройки действующей сети этим исследованием не менялись. [AT&T: BGW210/BGW320 IP Passthrough](https://www.att.com/support/article/u-verse-high-speed-internet/KM1322413/), [AT&T: принцип IP Passthrough](https://www.att.com/support/smallbusiness/article-modal/smb-internet/KM1188700/).
+For a personal router downstream of the gateway, use AT&T's supported **IP Passthrough**; this does not physically replace the PON terminal. AT&T describes DHCPS-fixed using the device's WAN-interface MAC address. Show this function on the diagram, but this research did not change the operating network's settings. [AT&T: BGW210/BGW320 IP Passthrough](https://www.att.com/support/article/u-verse-high-speed-internet/KM1322413/), [AT&T: IP Passthrough principle](https://www.att.com/support/smallbusiness/article-modal/smb-internet/KM1188700/).
 
-## Что проверить у закупленных BiDi-модулей
+## Checks for the purchased BiDi modules
 
-Для жилы B нужны **два взаимодополняющих 10G-модуля**, а не два произвольных одноволоконных SFP. Пример производителя: один передаёт на 1330 нм и принимает 1270 нм, второй — наоборот. Это пример, не утверждение о закупленных модулях: пары 1270/1330, 1310/1490 и другие варианты нельзя смешивать по одному лишь названию BiDi. Проверить SKU, скорость, Tx/Rx, тип одномодового волокна, разъём, расстояние/оптический бюджет, температурный диапазон и поддержку в каждом свитче. [Cisco: 10GBASE-BX pair](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html).
+Strand B requires **two complementary 10G modules**, not any two single-fiber SFPs. A manufacturer example has one transmitting at 1330 nm and receiving at 1270 nm, with the other doing the reverse. This is an example, not a claim about the purchased modules: 1270/1330, 1310/1490 and other pairs cannot be mixed merely because they are called BiDi. Check SKU, speed, Tx/Rx, single-mode fiber type, connector, distance/optical budget, temperature range and support in each switch. [Cisco: 10GBASE-BX pair](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html).
 
-**APC и UPC нельзя стыковать напрямую.** PON обычно оконечен SC/APC; LAN BiDi часто LC/UPC, но маркировку купленного оборудования нужно прочитать. Смешанный кабель с SC/APC на одном конце и LC/UPC на другом сам по себе возможен, если каждый конец соединяется с парным разъёмом того же типа полировки. Он не является переходником протокола PON ↔ Ethernet. Для жилы A предпочтительно сохранить минимальное число соединений и согласованные APC-окончания операторского пути. [Fluke Networks: APC и UPC](https://www.flukenetworks.com/blog/cabling-chronicles/101-series-what-apc-connector-and-how-do-i-test-it).
+**APC and UPC must not be mated directly.** PON commonly terminates in SC/APC; LAN BiDi often uses LC/UPC, but the purchased equipment's markings must be read. A hybrid cable with SC/APC at one end and LC/UPC at the other is possible, provided each end mates with a connector of the same polish type. It is not a PON ↔ Ethernet protocol adapter. For strand A, prefer a minimum number of connections and matched APC terminations in the operator's path. [Fluke Networks: APC and UPC](https://www.flukenetworks.com/blog/cabling-chronicles/101-series-what-apc-connector-and-how-do-i-test-it).
 
-## EdgeRouter 4 и реальные скорости
+## EdgeRouter 4 and actual speeds
 
-У **Ubiquiti ER-4** три RJ45 10/100/1000 и один **1Gbps SFP**. SFP+ 10G-линк в этот порт не закладывать. OpenWrt не меняет физические ограничения портов. Официальный предел окружающей температуры **−10…+50 °C**, максимальное потребление 13 Вт; у вентиляционных отверстий требуется не менее 20 мм свободного пространства. [Ubiquiti: ER-4 Quick Start и спецификация](https://dl.ui.com/qsg/ER-4/ER-4_EN.html).
+The **Ubiquiti ER-4** has three 10/100/1000 RJ45 ports and one **1Gbps SFP** port. Do not design a 10G SFP+ link into that port. OpenWrt does not change the physical port limits. The official ambient-temperature range is **−10…+50°C**, maximum consumption is 13 W, and at least 20 mm of clearance is required at the ventilation openings. [Ubiquiti: ER-4 Quick Start and specifications](https://dl.ui.com/qsg/ER-4/ER-4_EN.html).
 
-Если `h3` — именно ER-4 с OpenWrt, его оставить для маршрутизации интернета, а 10G соединить **между свитчами напрямую**. Интернет и меж-VLAN-трафик, проходящие через один гигабитный порт ER-4, ограничены этим портом; реальные показатели с firewall/VPN зависят также от конфигурации. Для интернета быстрее 1 Гбит/с нужен другой маршрут с подходящими портами. AT&T оценивает полезную скорость через гигабитный Ethernet примерно до 940 Мбит/с. [AT&T: ограничения Ethernet-портов](https://about.att.com/sites/broadband/performance).
+If `h3` is the ER-4 running OpenWrt, retain it for Internet routing and connect 10G **directly between the switches**. Internet and inter-VLAN traffic passing through one ER-4 gigabit port are limited by that port; actual firewall/VPN performance also depends on configuration. Internet faster than 1 Gbps requires another path with suitable ports. AT&T estimates useful throughput over gigabit Ethernet at approximately 940 Mbps. [AT&T: Ethernet port limitations](https://about.att.com/sites/broadband/performance).
 
-10G между свитчами не делает Synology автоматически 10-гигабитной: модель NAS, установленный сетевой адаптер, порт свитча и дисковая подсистема должны соответствовать задаче. Если `h3` и ER-4 — разные устройства, на схеме нужно отдельно указать, кто маршрутизирует WAN и VLAN.
+10G between switches does not automatically make the Synology a 10-gigabit endpoint: the NAS model, installed network adapter, switch port and storage subsystem must suit the task. If `h3` and the ER-4 are different devices, the diagram must identify separately which routes WAN and VLAN traffic.
 
-## Шед: ограничение температуры задаёт не Mist
+## Shed: Mist does not set the temperature limit
 
-Для **BGW320-505** Nokia указывает окружающую температуру **0…+41,7 °C**, вертикальную установку, минимум 100 мм сверху и отсутствие закрытого невентилируемого шкафа. Приведённое максимальное потребление — 41,73 Вт. Эти цифры нельзя автоматически переносить на BGW320-500 или другой gateway. [Nokia Product Guide, стр. 30 и 36](https://fccid.io/2ADZRBGW321/User-Manual/User-Manual-6215013.pdf).
+For the **BGW320-505**, Nokia specifies **0…+41.7°C** ambient temperature, vertical installation, at least 100 mm clearance above, and no closed unventilated enclosure. The stated maximum consumption is 41.73 W. These figures must not automatically be applied to the BGW320-500 or another gateway. [Nokia Product Guide, pp. 30 and 36](https://fccid.io/2ADZRBGW321/User-Manual/User-Manual-6215013.pdf).
 
-AT&T также прямо связывает индикацию перегрева с недостаточным пространством вокруг, под и над gateway. Поэтому до постоянного переноса измерить летнюю температуру у оборудования, проверить вентиляцию шеда и паспорт NAS. [AT&T: BGW320 LED status](https://www.att.com/idpassets/images/support/pdf/BGW320-light-status.pdf).
+AT&T also explicitly links overtemperature indications to insufficient space around, below and above the gateway. Before a permanent move, therefore, measure summer temperatures at the equipment, check shed ventilation and review the NAS specifications. [AT&T: BGW320 LED status](https://www.att.com/idpassets/images/support/pdf/BGW320-light-status.pdf).
 
-Дополнительную Mist AP шеда включить в общий радиоплан. Поворот корпуса и «горизонтальная поляризация» не дают гарантированного подавления помех от домашних AP: ориентация корпуса не равна независимому радиоканалу. Нужны фактическая модель/антенны, неперекрывающиеся каналы с учётом ширины и проверка покрытия двора. У AP63 встроенные антенны и 4×4 MIMO. [Juniper AP63 Datasheet](https://www.juniper.net/us/en/products/access-points/ap63-access-point-datasheet.html).
+Include the additional shed Mist AP in the overall radio plan. Rotating the enclosure and using “horizontal polarization” do not guarantee suppression of interference from the house APs: enclosure orientation is not an independent radio channel. The actual model/antennas, non-overlapping channels accounting for channel width, and yard-coverage verification are needed. The AP63 has integrated antennas and 4×4 MIMO. [Juniper AP63 Datasheet](https://www.juniper.net/us/en/products/access-points/ap63-access-point-datasheet.html).
 
-## Минимум данных для окончательного выпуска схемы
+## Minimum information for final diagram release
 
-- Модель gateway AT&T и фото/маркировка его текущего оптического PON-модуля; текущая скорость тарифа. Прямой оптический ввод уже подтверждён.
-- SKU и Tx/Rx обеих закупленных одноволоконных 10G-оптик. Модели свитчей позднее уточнены: два netPower16P; см. direct-dc-hardware-review.md.
-- Тип/полировка окончаний каждой из двух жил, допустимый радиус и наружный температурный рейтинг кабеля.
-- Является ли `h3` именем ER-4; модель Synology и его сетевого адаптера; модель/антенны Mist шеда.
-- Пиковая температура шеда. Приёмка после переноса: PON optical levels и сервис AT&T; отдельно DOM обоих BiDi и локальный двунаправленный 10GbE-тест между соответствующими проводными узлами.
+- AT&T gateway model and photo/markings of its current optical PON module; current service-plan speed. Direct fiber entry is already confirmed.
+- SKU and Tx/Rx of both purchased single-fiber 10G optics. The switch models were clarified later: two netPower16P units; see direct-dc-hardware-review.md.
+- Connector/polish type at each end of both strands, permitted bend radius and the cable's outdoor temperature rating.
+- Whether `h3` is the ER-4's name; Synology model and network adapter; shed Mist model/antennas.
+- Peak shed temperature. Acceptance after relocation: PON optical levels and AT&T service; separately, DOM on both BiDi optics and a local bidirectional 10GbE test between suitably equipped wired endpoints.

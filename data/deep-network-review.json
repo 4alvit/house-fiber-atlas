@@ -3,9 +3,9 @@
   "review_date": "2026-10-14",
   "scope": "Independent network, optical and installation review. No live network changes; base design files unchanged.",
   "source_sha256": {
-    "data/design.json": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
-    "data/dual-results.json": "9d795702ab3b28533c1ca4a94fe281bc267b55ee8623a4486bb6439e3b4f720f",
-    "data/results.json": "78efb8c9a9a51d353f50de7f046a9853b8f65149750e3ef1c0e3378cbb02bd5b",
+    "data/design.json": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
+    "data/dual-results.json": "a6269ae1cc50ad24b8b3fd870da4155437537e70c2627f5d18dcc39298235593",
+    "data/results.json": "7351a6393d157e3dffbf706dc6b66c39affc49b3f14a90a646bd6d2482bc47fe",
     "data/inventory.json": "4172c17b0cef953bfaabf44762ea740f74609a28abb6a04edb1830a915fdbe85",
     "data/power-design.json": "a497298d066d7b3ebb705a1c7b63196feeabb96c755b5e3ec45253d072f677a3",
     "research/ruview-shed-ap-review.md": "776aa7e6bcdb6a1a5ffb4544c6398bf946e39fd3c9f75752bf196541684ca97c"
@@ -27,112 +27,112 @@
   "endpoints": [
     {
       "id": "E01",
-      "name": "Розетка между окнами",
+      "name": "Socket between windows",
       "kind": "socket",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "E02",
-      "name": "Камера переднего порча",
+      "name": "Front porch camera",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "E03",
-      "name": "Камера окон зала",
+      "name": "Living-room window camera",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "E04",
-      "name": "Телевизор в зале",
+      "name": "Living-room TV",
       "kind": "tv",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "E05",
-      "name": "Телевизор во второй спальне",
+      "name": "Middle-bedroom TV",
       "kind": "tv",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "E06",
-      "name": "Телевизор в студии",
+      "name": "Studio TV",
       "kind": "tv",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "E07",
-      "name": "Zigbee в коридоре",
+      "name": "Corridor Zigbee",
       "kind": "iot",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "E08",
-      "name": "Samsung в коридоре",
+      "name": "Corridor Samsung",
       "kind": "iot",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "E09",
-      "name": "Резервная точка в коридоре",
+      "name": "Corridor reserve AP",
       "kind": "reserve",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "A1",
-      "name": "Mist AP63 — Дальняя спальня",
+      "name": "Mist AP63 — Rear bedroom",
       "kind": "ap",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "A2",
-      "name": "Mist AP63 — Вторая спальня",
+      "name": "Mist AP63 — Middle bedroom",
       "kind": "ap",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "A3",
-      "name": "Mist AP63 — Студия",
+      "name": "Mist AP63 — Studio",
       "kind": "ap",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "A4",
-      "name": "Mist AP63 — Кухня",
+      "name": "Mist AP63 — Kitchen",
       "kind": "ap",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "A5",
-      "name": "Mist AP63 — Зал",
+      "name": "Mist AP63 — Living room",
       "kind": "ap",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "switch_id": "V3"
     },
     {
       "id": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "switch_id": "V3"
@@ -146,49 +146,49 @@
     },
     {
       "id": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "switch_id": "V3"
     },
     {
       "id": "C01",
-      "name": "Камера студии · у шкафа",
+      "name": "Studio camera · near wardrobe",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "C02",
-      "name": "Камера дальней спальни · окно во двор",
+      "name": "Rear-bedroom camera · yard window",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "C03",
-      "name": "Камера второй спальни · угол у окна",
+      "name": "Middle-bedroom camera · window corner",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V2"
     },
     {
       "id": "C04",
-      "name": "Камера студии · у окна",
+      "name": "Studio camera · near window",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "C05",
-      "name": "Камера столовой · у окна",
+      "name": "Dining-room camera · near window",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V3"
     },
     {
       "id": "C06",
-      "name": "Камера кухни · у вытяжки",
+      "name": "Kitchen camera · near range hood",
       "kind": "camera",
       "floor": "upper",
       "switch_id": "V3"

@@ -520,7 +520,7 @@
   "summary": [
     {
       "id": "V1",
-      "name": "Шкаф студии · сухая задняя стенка",
+      "name": "Studio wardrobe · dry rear partition",
       "x": 0.81,
       "y": 1.4,
       "z": 9.0443,
@@ -646,7 +646,7 @@
     },
     {
       "id": "V2",
-      "name": "Вторая спальня · перегородка у TV",
+      "name": "Middle bedroom · partition near TV",
       "x": 3.37597,
       "y": 1.4,
       "z": 6.9,
@@ -772,7 +772,7 @@
     },
     {
       "id": "V3",
-      "name": "Студия · перегородка у входа",
+      "name": "Studio · entrance partition",
       "x": 3.37597,
       "y": 1.4,
       "z": 11.45,
@@ -901,7 +901,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -994,7 +994,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -1180,7 +1180,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -1273,7 +1273,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -1357,7 +1357,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -1525,7 +1525,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -1618,7 +1618,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -1702,7 +1702,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -1870,7 +1870,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -1965,7 +1965,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -2059,7 +2059,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -2198,7 +2198,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -2301,7 +2301,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -2422,7 +2422,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -2516,7 +2516,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -2655,7 +2655,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -2758,7 +2758,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -3336,7 +3336,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GW",
@@ -3439,7 +3439,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE",
@@ -3551,7 +3551,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -3645,7 +3645,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -3757,7 +3757,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -3842,7 +3842,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -3981,7 +3981,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -4084,7 +4084,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -4205,7 +4205,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -4290,7 +4290,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -4429,7 +4429,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -4532,7 +4532,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -5101,7 +5101,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GW",
@@ -5195,7 +5195,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE",
@@ -5307,7 +5307,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -5401,7 +5401,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -5513,7 +5513,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -5598,7 +5598,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -5737,7 +5737,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -5840,7 +5840,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -5961,7 +5961,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -6046,7 +6046,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -6185,7 +6185,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -6288,7 +6288,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -6857,7 +6857,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GW",
@@ -6951,7 +6951,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE",
@@ -7063,7 +7063,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -7157,7 +7157,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE-N",

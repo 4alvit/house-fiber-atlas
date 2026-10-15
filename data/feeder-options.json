@@ -2,9 +2,9 @@
   "schema": "house-fiber-atlas.feeder-options.v1",
   "date": "2026-10-15",
   "source_sha256": {
-    "data/deep-power-analysis.json": "89ea490eb00de34dd203b2fc85931acd9717795b75e0a4758f215af7c8a00fa6",
+    "data/deep-power-analysis.json": "cf4aa322f009fa23b3bafa4d99c8f0cff1a3d9849163fbda9a746c2d9c86a8b0",
     "scripts/deep_power_analysis.py": "b4fde4458eef35d443fcc324706eb682c7df83e12b2f8f007ba82a79206a0c6b",
-    "scripts/calculate_feeder_options.py": "dd7abe32ff87a44b2945d4ddeadd5ce5c880ef6927a23dc14f46b37065447402"
+    "scripts/calculate_feeder_options.py": "36504f2e6c545f66fc7bfdc11c7d3f7f969aaa6944870de335c3a1a59eccdea5"
   },
   "owner_decision": "Use available copper AWG10; owner offered duplicate runs.",
   "selected_option": "awg10",
@@ -12,7 +12,7 @@
   "options": [
     {
       "id": "awg12",
-      "label": "AWG12 · прежнее сравнение",
+      "label": "AWG12 · previous comparison",
       "awg": 12,
       "parallel_count": 1,
       "ohms_per_1000ft": 1.662,
@@ -20,7 +20,7 @@
     },
     {
       "id": "awg10",
-      "label": "AWG10 · выбран",
+      "label": "AWG10 · selected",
       "awg": 10,
       "parallel_count": 1,
       "ohms_per_1000ft": 1.04,
@@ -28,7 +28,7 @@
     },
     {
       "id": "awg8",
-      "label": "AWG8 · сравнение",
+      "label": "AWG8 · comparison",
       "awg": 8,
       "parallel_count": 1,
       "ohms_per_1000ft": 0.653,
@@ -36,7 +36,7 @@
     },
     {
       "id": "parallel_awg10",
-      "label": "2×AWG10 · идеальная параллель, не монтаж",
+      "label": "2×AWG10 · ideal parallel, not an installation design",
       "awg": 10,
       "parallel_count": 2,
       "ohms_per_1000ft": 1.04,

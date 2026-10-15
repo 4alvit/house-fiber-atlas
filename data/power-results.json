@@ -199,7 +199,7 @@
   "baselines": [
     {
       "candidate": "V1",
-      "name": "Шкаф студии · сухая задняя стенка",
+      "name": "Studio wardrobe · dry rear partition",
       "route_geometric_m": 26.827081408162492,
       "one_way_design_m": 33,
       "conductor_total_m": 66,
@@ -261,7 +261,7 @@
     },
     {
       "candidate": "V2",
-      "name": "Вторая спальня · перегородка у TV",
+      "name": "Middle bedroom · partition near TV",
       "route_geometric_m": 24.039167553423763,
       "one_way_design_m": 30,
       "conductor_total_m": 60,
@@ -323,7 +323,7 @@
     },
     {
       "candidate": "V3",
-      "name": "Студия · перегородка у входа",
+      "name": "Studio · entrance partition",
       "route_geometric_m": 28.550032425710185,
       "one_way_design_m": 35,
       "conductor_total_m": 70,

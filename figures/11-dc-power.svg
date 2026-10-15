@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-14T21:44:30.702705</dc:date>
+    <dc:date>2026-10-15T12:59:45.363752</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 8.5896 211.5936 8.5896 219.7152
 L 8.5896 430.8768
 Q 8.5896 438.9984 16.9272 438.9984
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 333.0612 225.8064
@@ -53,7 +53,7 @@ Q 324.7236 123.6096 324.7236 131.7312
 L 324.7236 217.6848
 Q 324.7236 225.8064 333.0612 225.8064
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 805.5252 259.6464
@@ -66,7 +66,7 @@ Q 797.1876 79.6176 797.1876 87.7392
 L 797.1876 251.5248
 Q 797.1876 259.6464 805.5252 259.6464
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 333.0612 408.5424
@@ -79,7 +79,7 @@ Q 324.7236 306.3456 324.7236 314.4672
 L 324.7236 400.4208
 Q 324.7236 408.5424 333.0612 408.5424
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 805.5252 432.2304
@@ -92,7 +92,7 @@ Q 797.1876 279.2736 797.1876 287.3952
 L 797.1876 424.1088
 Q 797.1876 432.2304 805.5252 432.2304
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 333.0612 618.3504
@@ -105,7 +105,7 @@ Q 324.7236 516.1536 324.7236 524.2752
 L 324.7236 610.2288
 Q 324.7236 618.3504 333.0612 618.3504
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #007c83; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 590.1372 631.8864
@@ -118,7 +118,7 @@ Q 581.7996 489.0816 581.7996 497.2032
 L 581.7996 623.7648
 Q 581.7996 631.8864 590.1372 631.8864
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 972.2772 631.8864
@@ -131,29 +131,29 @@ Q 963.9396 489.0816 963.9396 497.2032
 L 963.9396 623.7648
 Q 963.9396 631.8864 972.2772 631.8864
 z
-" clip-path="url(#p2aefe61939)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p92182c140d)" style="fill: #f0f5f4; stroke: #416caa; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 288.594 568.944
 L 288.594 176.4
-" clip-path="url(#p2aefe61939)" style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p92182c140d)" style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="7.2" y="27.504" transform="rotate(-0 7.2 27.504)">Два свитча и контроллер: три отдельные ветви DC</text>
+    <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="7.2" y="27.504" transform="rotate(-0 7.2 27.504)">Two switches and controller: three separate DC branches</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637980" x="7.2" y="68.112" transform="rotate(-0 7.2 68.112)">Проектная схема • общая батарея, раздельная защита и обслуживание • 14 октября 2026</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637980" x="7.2" y="68.112" transform="rotate(-0 7.2 68.112)">Proposed layout • shared battery, separate protection and servicing • 2026-10-14</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="26.6544" y="240.042047" transform="rotate(-0 26.6544 240.042047)">LiFePO₄ · 36 кВт·ч</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="26.6544" y="240.042047" transform="rotate(-0 26.6544 240.042047)">LiFePO₄ · 36 kWh</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 274.493603)">Верх заряда: 56,1 В</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 291.543603)">Минимум: 51,8 В</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 307.975712)">по данным владельца</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 274.590712)">Charge upper limit: 56.1 V</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 292.706337)">Minimum: 51.8 V</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 308.690712)">reported by owner</text>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 322.7054)"/>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 343.077744)">Солнце: до 16 кВт·ч/день</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 359.125712)">по данным владельца</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 342.790712)">Solar: up to 16 kWh/day</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(26.6544 359.840712)">reported by owner</text>
    </g>
    <g id="patch_10">
     <path d="M 233.619901 325.296
@@ -165,10 +165,10 @@ L 279.954786 327.496
 " style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="342.7884" y="152.05707" transform="rotate(-0 342.7884 152.05707)">F1 / DC-разъединение</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="342.7884" y="152.058047" transform="rotate(-0 342.7884 152.058047)">F1 / DC disconnect</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="342.7884" y="186.700384" transform="rotate(-0 342.7884 186.700384)">Защита у батареи</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="342.7884" y="186.606712" transform="rotate(-0 342.7884 186.606712)">Protection at battery</text>
    </g>
    <g id="patch_11">
     <path d="M 290.591889 176.4
@@ -189,22 +189,22 @@ L 787.160467 178.6
 " style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_7">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e3540" x="656.1432" y="164.522456" transform="rotate(-0 656.1432 164.522456)">AWG12 Cu · V1 ≈ 33 м</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e3540" x="656.1432" y="164.522456" transform="rotate(-0 656.1432 164.522456)">AWG12 Cu · V1 ≈ 33 m</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="815.2524" y="108.066047" transform="rotate(-0 815.2524 108.066047)">ДОМ · MikroTik netPower 16P</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="815.2524" y="108.066047" transform="rotate(-0 815.2524 108.066047)">HOUSE · MikroTik netPower 16P</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 142.997994)">Высоковольтный вход 48–57 В</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 142.614712)">High-voltage input 48–57 V</text>
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 160.730337)">16×1GbE PoE + 2×10G SFP+</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 176.756822)">Для 24 линий не хватает 8 RJ45</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 193.667603)">Предел PoE: 1,4 А на каждую группу 8 портов</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 176.714712)">24 lines need 8 more RJ45 ports</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 193.764712)">PoE limit: 1.4 A per group of 8 ports</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="342.7884" y="334.79307" transform="rotate(-0 342.7884 334.79307)">F2 / DC-разъединение</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="342.7884" y="334.794047" transform="rotate(-0 342.7884 334.794047)">F2 / DC disconnect</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="342.7884" y="369.629744" transform="rotate(-0 342.7884 369.629744)">Отдельная ветвь</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="342.7884" y="369.342712" transform="rotate(-0 342.7884 369.342712)">Separate branch</text>
    </g>
    <g id="patch_13">
     <path d="M 290.591889 359.136
@@ -225,21 +225,21 @@ L 787.160467 361.336
 " style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e3540" x="656.1432" y="347.258456" transform="rotate(-0 656.1432 347.258456)">Местная длина не измерена</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e3540" x="656.1432" y="347.258456" transform="rotate(-0 656.1432 347.258456)">Local length not measured</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="815.2524" y="307.782594" transform="rotate(-0 815.2524 307.782594)">ШЕД · такой же netPower 16P</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="815.2524" y="307.72107" transform="rotate(-0 815.2524 307.72107)">SHED · same netPower 16P</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 342.173603)">Тот же вход 48–57 В и пределы PoE</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 359.320712)">10G к дому; A6 по 1GbE/PoE</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 376.369853)">Нагрузка и короткий фидер считаются отдельно</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 342.270712)">Same 48–57 V input and PoE limits</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 359.825166)">10G to house; A6 on 1GbE/PoE</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(815.2524 376.370712)">Load and short feeder calculated separately</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="342.7884" y="544.60107" transform="rotate(-0 342.7884 544.60107)">F3 / защита DC</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007c83" x="342.7884" y="544.602047" transform="rotate(-0 342.7884 544.602047)">F3 / DC protection</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="342.7884" y="578.981416" transform="rotate(-0 342.7884 578.981416)">Питание контроллера</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="342.7884" y="579.150712" transform="rotate(-0 342.7884 579.150712)">Controller supply</text>
    </g>
    <g id="patch_15">
     <path d="M 290.591889 568.944
@@ -260,12 +260,12 @@ L 571.774679 571.144
 " style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #416caa" x="599.8644" y="517.530047" transform="rotate(-0 599.8644 517.530047)">Victron Orion → 5 В</text>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #416caa" x="599.8644" y="517.530047" transform="rotate(-0 599.8644 517.530047)">Victron Orion → 5 V</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(599.8644 552.067541)">Выход подтверждён владельцем</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(599.8644 568.959416)">Артикул, диапазон входа</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(599.8644 585.079572)">и ток — проверить</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(599.8644 552.078712)">Output confirmed by owner</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(599.8644 569.128712)">Verify SKU, input range</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(599.8644 586.178712)">and current rating</text>
    </g>
    <g id="patch_17">
     <path d="M 872.837597 568.944
@@ -277,38 +277,38 @@ L 953.912596 571.144
 " style="fill: none; stroke: #007c83; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_19">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e3540" x="916.6932" y="557.066456" transform="rotate(-0 916.6932 557.066456)">5 В DC</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e3540" x="916.6932" y="557.066456" transform="rotate(-0 916.6932 557.066456)">5 V DC</text>
    </g>
    <g id="text_20">
     <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #416caa" x="982.0044" y="517.530047" transform="rotate(-0 982.0044 517.530047)">Pi 3 · Venus OS</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(982.0044 551.981603)">Через POWER IN</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(982.0044 569.762072)">Роль Cerbo / GX</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(982.0044 587.075041)">Не зависит от PoE</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(982.0044 553.144337)">Via POWER IN</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(982.0044 569.762072)">Cerbo / GX role</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(982.0044 586.178712)">Independent of PoE</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 513.445641)">Линии показывают ветви.</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 529.048453)">В каждой — подача и возврат.</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 546.027125)">Общий BMS остаётся общей</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 563.114078)">точкой отключения.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 513.614937)">Lines show branches.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 529.049312)">Each has supply and return.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 546.614937)">Shared BMS remains a common</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #637980" transform="translate(14.148 562.049312)">point of disconnection.</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="14.148" y="687.384" transform="rotate(-0 14.148 687.384)">AWG12 нельзя зажать в штатный адаптер AWG14–20: нужен рассчитанный переход. NM-B — только в сухих помещениях.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="14.148" y="687.384" transform="rotate(-0 14.148 687.384)">AWG12 does not fit the stock AWG14–20 adapter: use a rated transition. NM-B is for dry locations only.</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="14.148" y="716.4864" transform="rotate(-0 14.148 716.4864)">Наружный участок требует подходящего влажностного исполнения. Номиналы DC-защиты и заземление уточняются по месту.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="14.148" y="716.4864" transform="rotate(-0 14.148 716.4864)">Outdoor sections require suitable wet-location cable. DC protection ratings and grounding need site verification.</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637980" x="14.148" y="748.296" transform="rotate(-0 14.148 748.296)">Источники: HA registry; подтверждения владельца; MikroTik netPower 16P; Raspberry Pi power supply. Это не монтажная электрическая схема.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #637980" x="14.148" y="748.296" transform="rotate(-0 14.148 748.296)">Sources: HA registry; owner confirmations; MikroTik netPower 16P; Raspberry Pi power supply. Not an installation wiring diagram.</text>
    </g>
   </g>
   <g id="text_26">
-   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b56527" x="622.8" y="795.24" transform="rotate(-0 622.8 795.24)">СЦЕНАРИЙ СРАВНЕНИЯ: один свитч в доме. Актуальные четыре ветви питания — рисунок 16.</text>
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b56527" x="622.8" y="795.24" transform="rotate(-0 622.8 795.24)">COMPARISON SCENARIO: one house switch. The four power branches are shown in figure 16.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p2aefe61939">
+  <clipPath id="p92182c140d">
    <rect x="7.2" y="7.2" width="1250.64" height="744.48"/>
   </clipPath>
  </defs>

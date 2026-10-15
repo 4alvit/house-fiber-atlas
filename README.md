@@ -1,76 +1,76 @@
 # House Fiber Atlas
 
-**Выбор после независимой проверки: V2 во второй спальне у TV и V3 у входа в студию; единственный оптический кабель из шеда приходит в V3. Между V3 и V2 отдельная оптика. Каждый домашний свитч имеет независимый DC-фидер от батареи шеда.** Третий такой же MikroTik netPower 16P расположен в шеде.
+**Decision after independent review: V2 in the second bedroom by the TV and V3 by the studio entrance; the single optical cable from the shed terminates at V3. A separate fiber cable connects V3 and V2. Each house switch has an independent DC feeder from the shed battery.** A third identical MikroTik netPower 16P is located in the shed.
 
-Откройте **[итоговый интерактивный атлас](atlas.html)**: выбранная схема, 24 трассы, сценарии питания, сравнение сечений и матрица отказов. Он автономен и не делает сетевых запросов. [Canvas](house-fiber-atlas.canvas.tsx) показывает тот же анализ внутри Codex. Приватный репозиторий создан Terraform в `4alvit`.
+Open the **[final interactive atlas](atlas.html)** for the selected layout, 24 routes, power scenarios, conductor-size comparisons and failure matrix. It is self-contained and makes no network requests. The [Canvas](house-fiber-atlas.canvas.tsx) presents the same analysis inside Codex. The private repository was created through Terraform under `4alvit`.
 
-![Итоговое размещение](review-figures/17-final-layout-and-topology.png)
+![Final layout](review-figures/17-final-layout-and-topology.png)
 
-## Конкретное решение
+## The specific decision
 
-- **V2:** X=3,376; Z=6,90; Y=1,40 м. Восточная перегородка второй спальни, доступ из комнаты, у TV. 11 линий, пять свободных RJ45.
-- **V3:** X=3,376; Z=11,45; Y=1,40 м. Перегородка студии, у входа, доступ из студии. 13 линий, три свободных RJ45.
-- **Ethernet:** 282 м нарезки на 24 кабеля; геометрия модели 193,25 м. Самый длинный отрезок — 29 м.
-- **Оптика:** шед → V3 **39 м**; отдельная V3 ↔ V2 **15 м**. Это два физических кабеля, не два кабеля из шеда.
-- **DC:** к V2 **30 м**, к V3 **35 м** в одну сторону. **Выбран медный AWG10**, по одной рабочей паре к каждому свитчу. Дополнительный кабель — возможный отключённый резерв; параллель 2×AWG10 не принята в монтаж.
-- **Батарея:** подтверждённые владельцем 51,8–56,1 В, 36 кВт·ч; до 16 кВт·ч солнечной выработки за солнечный день. Raspberry Pi 3 получает отдельную ветку через заявленный владельцем Orion 5 В; точный артикул неизвестен.
+- **V2:** X=3.376; Z=6.90; Y=1.40 m. East partition of the second bedroom, accessible from the room, by the TV. 11 runs, five spare RJ45 ports.
+- **V3:** X=3.376; Z=11.45; Y=1.40 m. Studio partition by the entrance, accessible from the studio. 13 runs, three spare RJ45 ports.
+- **Ethernet:** 282 m of cut cable for 24 runs; modeled geometry 193.25 m. The longest cut is 29 m.
+- **Fiber:** shed → V3 **39 m**; separate V3 ↔ V2 **15 m**. These are two physical cables, not two cables from the shed.
+- **DC:** **30 m** to V2 and **35 m** to V3, one way. **Copper AWG10 is selected**, with one active conductor pair to each switch. An additional cable is a possible disconnected spare; parallel 2×AWG10 has not been adopted for installation.
+- **Battery:** owner-confirmed 51.8–56.1 V, 36 kWh; up to 16 kWh of solar generation per sunny day. Raspberry Pi 3 has a separate branch through the owner-reported 5 V Orion; the exact part number is unknown.
 
-Ввод в V3 добавляет **5 м оптики** относительно ввода в V2. При отказе V2 либо внутренней оптики V3 сохраняет путь в шед для четырёх гаражных точек и шести из девяти камер. Это приоритет доступности; резервного маршрута нет. Работа приложений, DHCP/VLAN и записи ещё не проверена.
+Entry at V3 adds **5 m of fiber** compared with entry at V2. If V2 or the internal fiber fails, V3 retains a path to the shed for the four garage endpoints and six of the nine cameras. This prioritizes availability; there is no redundant route. Application operation, DHCP/VLAN behavior and recording have not yet been verified.
 
-Длины рассчитаны по HA 3d, а не обмерены. X вправо на плане, Z к переднему фасаду, Y вверх от пола верхнего этажа. Высота ниш 1,40 м — допущение. Отрезки Ethernet = `ceil(геометрия × 1,15 + 2 м)`, оптика = `ceil(геометрия × 1,15 + 6 м)`, DC = `ceil(геометрия × 1,15 + 2 м)`. 39 м описывают LAN-трассу; полный путь AT&T PON ещё не обмерен. Если 305-м сборка остаётся целой, её оптическая длина остаётся 305 м.
+Lengths were calculated from HA 3d, not measured on site. X points right on the plan, Z toward the front facade, and Y upward from the upper-floor level. The 1.40 m cabinet height is an assumption. Ethernet cuts = `ceil(geometry × 1.15 + 2 m)`, fiber = `ceil(geometry × 1.15 + 6 m)`, DC = `ceil(geometry × 1.15 + 2 m)`. The 39 m figure describes the LAN route; the complete AT&T PON path has not been measured. If the 305 m assembly remains intact, its optical length remains 305 m.
 
-## Три варианта и результат поиска
+## Three options and the search results
 
-1. **Выбраны исходные V2/V3, 282 м.** Из восьми первоначальных мест и 28 пар они лучшие по реальному пути и нарезке. Камера кухни C06 остаётся на V3.
-2. **Геометрическая альтернатива, 275 м.** Поиск 1018 точек семи сухих простенков дал прежние 11+13 назначений при B2 Z≈6,44 и студии Z≈12,40. Обе X≈3,376; Y=1,40 м. Внутренняя оптика 17 м, DC 30+36 м; при вводе в студию LAN из шеда 40 м. Экономия реального пути всего 2,15 м. По исходной мебели студийная точка попадает вдоль кровати, B2 — почти над решёткой. Поэтому она не заменяет основной выбор. Минимум 275 м доказан только для указанного ограниченного математического домена, не всех физических мест дома.
-3. **Если сохранить шкаф важнее метража — V1/V3, 309 м**, с AP кухни A4 на V1 и 11+13 портами. V1 — сухая стенка шкафа студии, общая со второй спальней, не стенка ванной. Самостоятельной электрической гарантии у этого варианта нет.
+1. **The original V2/V3 positions are selected, 282 m.** They are best for both actual path length and cut length among the eight original positions and 28 pairs. Kitchen camera C06 stays on V3.
+2. **Geometric alternative, 275 m.** A search of 1018 points on seven dry wall sections retained the same 11+13 assignments at B2 Z≈6.44 and studio Z≈12.40. Both have X≈3.376; Y=1.40 m. Internal fiber is 17 m, DC is 30+36 m; with entry at the studio, the LAN fiber from the shed is 40 m. The actual path saving is only 2.15 m. In the original furniture layout, the studio position lies alongside the bed and B2 is almost above a vent grille. It therefore does not replace the main choice. The 275 m minimum is proved only within the specified restricted mathematical domain, not across every physical location in the house.
+3. **If preserving the cupboard matters more than cable length: V1/V3, 309 m**, with kitchen AP A4 on V1 and 11+13 ports. V1 is the dry wall of the studio cupboard shared with the second bedroom, not the bathroom wall. This option has no independent electrical guarantee.
 
-Подъём исходных V2/V3 с 1,4 до 1,8 м сокращает нарезку до 268 м, но меняет видимость и доступ. Дополнительный метр общего наружного гаражного пути увеличивает нарезку основной схемы с 282 до 289 м: обмер этого участка важнее сантиметровой оптимизации стены.
+Raising the original V2/V3 positions from 1.4 to 1.8 m reduces cut length to 268 m, but changes visibility and access. An additional meter of the shared outdoor garage route increases the main layout's cut length from 282 to 289 m: measuring that section matters more than optimizing wall positions by centimeters.
 
-![Геометрия](review-figures/18-geometry-and-sensitivity.png)
+![Geometry](review-figures/18-geometry-and-sensitivity.png)
 
-## Питание: AWG10, редакция 15.10.2026
+## Power: AWG10, revision 15.10.2026
 
-**Выбран одиночный медный AWG10 на каждую полярность, отдельная линия к V2 и V3.** Два кабеля 30 + 35 = **65 м**, или 130 м токоведущих жил без защитных проводников. Если заложить ещё по кабелю в резерв, всего получится 130 м кабеля. Резерв оставить отключённым, изолированным и промаркированным; автоматического переключения нет.
+**A single copper AWG10 conductor per polarity is selected, with an independent run to V2 and V3.** Two cables, 30 + 35 = **65 m**, or 130 m of current-carrying conductors excluding protective conductors. Adding one spare cable alongside each would bring the total to 130 m of cable. Leave the spares disconnected, insulated and labeled; there is no automatic switchover.
 
-При батарее 51,8 В, жиле 60°C, контактах каждой петли 0,02 Ом, 21 Вт на свитч, AP по 30 Вт PSE и камерах по 10 Вт PSE:
+At a battery voltage of 51.8 V, conductor temperature of 60°C, 0.02 Ω of contacts in each loop, 21 W per switch, 30 W PSE per AP and 10 W PSE per camera:
 
-- **AWG10, падение внутри PSE 0,5 В:** V2/V3 = **50,598 / 50,488 В**. Потери двух фидеров 4,217 Вт; от батареи 288,591 Вт, или 6,926 кВт·ч/сутки при постоянном режиме.
-- **Идеальные 2×AWG10 на полярность:** **50,924 / 50,870 В**; потери фидеров 2,232 Вт. Экономия от батареи около **2,00 Вт / 0,048 кВт·ч в сутки**. Основной выигрыш — запас напряжения.
-- При внутреннем падении **1 В** дальний свитч: **49,981 В** на одиночном AWG10 и **50,366 В** в двойной модели. Реальное внутреннее падение не измерено.
+- **AWG10, internal PSE drop 0.5 V:** V2/V3 = **50.598 / 50.488 V**. Loss in both feeders is 4.217 W; battery draw is 288.591 W, or 6.926 kWh/day under continuous operation in this mode.
+- **Ideal 2×AWG10 per polarity:** **50.924 / 50.870 V**; feeder loss is 2.232 W. Battery-side saving is approximately **2.00 W / 0.048 kWh per day**. The main benefit is voltage margin.
+- At an internal drop of **1 V**, the farther switch has **49.981 V** on single AWG10 and **50.366 V** in the doubled-conductor model. The actual internal drop has not been measured.
 
-**Двойная медь — сравнение, не принятая схема параллельного подключения.** Применимость исключения NEC 310.10(G) к этому силовому фидеру не установлена. Дополнительный отключённый кабель не уменьшает сопротивление. Подробнее: [решение AWG10 и первичные источники](research/awg10-feeders.md).
+**Doubled copper is a comparison, not an adopted parallel-wiring scheme.** Whether the NEC 310.10(G) exception applies to this power feeder has not been established. An additional disconnected cable does not reduce resistance. See the [AWG10 decision and primary sources](research/awg10-feeders.md).
 
-HV netPower: 48–57 В на входе, 0,6 А на порт, 1,4 А на восьмёрку, 2,8 А суммарно. Для полного Type 2 принято 50–57 В PSE. LV-вход не является вторым HV-входом; повышающего преобразователя нет. Двойная медь не увеличивает пределы PoE. В данном сценарии равные камеры ограничены примерно 13,50 Вт PSE на AWG10 и 13,71 Вт в двойной модели; это не допуск будущих моделей. [MikroTik](https://mikrotik.com/product/netpower_16p), [Type 2](https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF).
+netPower HV limits: 48–57 V input, 0.6 A per port, 1.4 A per eight-port group, 2.8 A total. Full Type 2 operation is assessed at 50–57 V PSE. The LV input is not a second HV input; there is no boost converter. Doubled copper does not increase the PoE limits. In this scenario, uniform camera power is limited to approximately 13.50 W PSE on AWG10 and 13.71 W in the doubled-conductor model; this does not qualify future camera models. [MikroTik](https://mikrotik.com/product/netpower_16p), [Type 2](https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF).
 
-**Камеры будут новые, с собственными Ethernet/PoE.** Их модели и пики неизвестны; десять остальных линий также не имеют полного бюджета мощности. Приведённая энергия исключает шедовый свитч, NAS, роутеры, Pi3 и прочие нагрузки. Нужны проверка пуска и реальных потерь, подходящие окончания и DC-защита. Прямое питание от батареи сохраняется.
+**The cameras will be new units with native Ethernet/PoE.** Their models and peaks are unknown; the ten other runs also lack a complete power budget. The energy figures exclude the shed switch, NAS, routers, Pi3 and other loads. Startup and actual losses, suitable terminations and DC protection must be checked. Direct battery power is retained.
 
-![AWG10: сравнение](review-figures/21-awg10-feeders.png)
+![AWG10 comparison](review-figures/21-awg10-feeders.png)
 
-## Сеть и монтаж
+## Network and installation
 
-Один кабель шед–дом: жила A для AT&T PON, B для LAN BiDi. Найдена купленная OS2-сборка LC/UPC–SC/UPC со стальной бронёй; пригодность оболочки для трассы не подтверждена. Нельзя напрямую сопрягать APC и UPC. Штатное PON-окончание сохраняется; generic Ethernet SFP не заменяет PON.
+One shed–house cable: strand A for AT&T PON, B for LAN BiDi. A purchased steel-armored OS2 LC/UPC–SC/UPC assembly was identified; its jacket suitability for the route has not been confirmed. APC and UPC must not mate directly. The original PON termination is retained; a generic Ethernet SFP does not replace PON.
 
-Найденная в Amazon пара SFP — **1,25G**. Заявленные купленные **10G** пока не идентифицированы; для двух BiDi-линий нужны две совместимые комплементарные пары. RJ45 netPower и интерфейсы EdgeRouter 4 — 1G; 10G backbone не означает 10G через маршрутизатор или к каждому AP. NAS требует подтверждения модели/NIC.
+The SFP pair found on Amazon is **1.25G**. The reported purchased **10G** modules have not yet been identified; two BiDi links require two compatible complementary pairs. netPower RJ45 and EdgeRouter 4 interfaces are 1G; a 10G backbone does not mean 10G through the router or to every AP. The NAS model/NIC needs confirmation.
 
-Корпус netPower 303×212×78 мм. Условная полость 2×4 глубиной 88,9 мм оставляет лишь 10,9 мм сверх корпуса, без разъёмов, крепления и воздуха. Нужен обслуживаемый отсек с вентиляцией в комнату; возможно выступание в мебель. Монтаж заподлицо не доказан. Штатный DC-адаптер принимает AWG14–20: более толстый фидер требует рассчитанного перехода. Номиналы DC-защиты здесь не назначены.
+The netPower body is 303×212×78 mm. An assumed 2×4 wall cavity 88.9 mm deep leaves only 10.9 mm beyond the body, excluding connectors, mounting and airflow. An accessible compartment ventilated to the room is needed; it may project into furniture. Flush installation has not been established. The supplied DC adapter accepts AWG14–20: a thicker feeder requires an engineered transition. DC protection ratings are not specified here.
 
-NM-B — только сухие внутренние участки. CCA исключён из постоянных PoE-линий. Экранирование/заземление и защита вводов проверяются по конкретным изделиям. AP63 крепится к конструкции, не лежит на утеплителе; температурный предел не заменяет летний тест. Шестая Mist для RuView требует отдельного приёмного пути и проверки CSI; распознавание падений не обещается из-за одной дополнительной AP.
+NM-B is for dry indoor sections only. CCA is excluded from permanent PoE runs. Shielding/grounding and entry protection must be checked for the actual products. AP63 must be secured to the structure, not rest on insulation; its temperature rating does not replace a summer test. A sixth Mist AP for RuView needs a separate receiving path and CSI validation; one additional AP does not establish fall detection.
 
-![Отказы](review-figures/20-failure-domains.png)
+![Failure domains](review-figures/20-failure-domains.png)
 
-Пять AP не дают пять независимых каналов 2,4 ГГц: начальный радиоплан — 20 МГц и три разнесённые точки на 1/6/11; у двух остальных сначала отключить 2,4 ГГц и проверить покрытие IoT. Samsung, резервная AP и шестая Mist входят в тот же план помех. [Mist: неперекрывающиеся каналы](https://www.mist.com/documentation/vble-impact-2-4-ghz-wifi/).
+Five APs do not provide five independent 2.4 GHz channels: the initial radio plan is 20 MHz and three spatially separated APs on 1/6/11; initially disable 2.4 GHz on the other two and check IoT coverage. Samsung, the reserve AP and the sixth Mist belong in the same interference plan. [Mist: non-overlapping channels](https://www.mist.com/documentation/vble-impact-2-4-ghz-wifi/).
 
-## Файлы и воспроизведение
+## Files and reproduction
 
-- **[Итоговое решение JSON](data/final-decision.json)**; [24 кабеля](exports/final-cable-schedule.csv), [порты](exports/final-port-schedule.csv), [оптика](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [28 XYZ-трасс](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF в метрах; CAD X/Y/Z = модель X/Z/Y.
-- [Геометрия: отчёт](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 CSV `deep-route-*`.
-- [AWG10: решение](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864 режима CSV](exports/feeder-scenarios.csv), сравнение одиночной и двойной меди, обрыв целой параллельной ветви.
-- [Исходное питание AWG12: отчёт](research/deep-power-analysis.md), [JSON](data/deep-power-analysis.json), восемь CSV `deep-power-*`: 452 электрических сценария и 36 вариантов преобразования.
-- [Сеть/монтаж: отчёт](research/deep-network-review.md), [JSON](data/deep-network-review.json), 16 сценариев отказа и первичные источники.
-- [Пять новых рисунков PNG/SVG](review-figures/); [прежние 16 рисунков](figures/), [геометрия дома](source/architecture.json), [размеры комнат](exports/room-dimensions.csv), [исходный план](source/source-plan.png).
-- [Прежний атлас вариантов](route-explorer.html), [базовый документ](BASELINE.md) и [односвитчевое сравнение](single-switch-comparison.html) **не переопределяют итоговый ввод в V3 и новую модель питания**.
-- [Terraform и приватный репозиторий](infrastructure/README.md). State, секреты и платёжные данные исключены.
+- **[Final decision JSON](data/final-decision.json)**; [24 cables](exports/final-cable-schedule.csv), [ports](exports/final-port-schedule.csv), [fiber](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [28 XYZ routes](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF units are meters; CAD X/Y/Z = model X/Z/Y.
+- [Geometry report](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 `deep-route-*` CSV files.
+- [AWG10 decision](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864-scenario CSV](exports/feeder-scenarios.csv), single/doubled-copper comparison and complete parallel-branch failure.
+- [Original AWG12 power report](research/deep-power-analysis.md), [JSON](data/deep-power-analysis.json), eight `deep-power-*` CSV files: 452 electrical scenarios and 36 conversion options.
+- [Network/installation report](research/deep-network-review.md), [JSON](data/deep-network-review.json), 16 failure scenarios and primary sources.
+- [Five new PNG/SVG figures](review-figures/); [previous 16 figures](figures/), [house geometry](source/architecture.json), [room dimensions](exports/room-dimensions.csv), [source plan](source/source-plan.png).
+- The [previous option atlas](route-explorer.html), [baseline document](BASELINE.md) and [single-switch comparison](single-switch-comparison.html) **do not override the final V3 entry or the new power model**.
+- [Terraform and private repository](infrastructure/README.md). State, secrets and payment details are excluded.
 
 ```sh
 .venv-atlas/bin/python scripts/deep_route_analysis.py
@@ -82,4 +82,4 @@ NM-B — только сухие внутренние участки. CCA иск
 .venv-atlas/bin/python scripts/verify_deep_review.py
 ```
 
-Базовые расчёты описаны в `BASELINE.md`. Для монтажной спецификации нужны обмер ниш/трасс, паспорта новых нагрузок, измерения DC/PSE и идентификация оптики. Работающая сеть не изменялась.
+Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.

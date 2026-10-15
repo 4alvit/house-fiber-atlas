@@ -1,61 +1,61 @@
-# Два домашних netPower: независимые DC-фидеры и PoE-группы
+# Two house netPower switches: independent DC feeders and PoE groups
 
-Расчёт 14 октября 2026 года. **Основной вариант — V2 + V3, исходные 11 + 13 линий, без переноса камеры.** Для него выбрана фиксированная раскладка портов с равномерной нагрузкой групп в условном сценарии камер по 10 Вт PSE. Пользователь уточнил рабочий диапазон батареи: **51.8–56.1 В**. Прежнее указание 51.2 В заменено; минимум больше не считается неизвестным. Напряжение при пуске и переходных процессах не измерено.
+Calculation dated October 14, 2026. **The main option is V2 + V3, with the original 11 + 13 lines and no camera reassignment.** It uses a fixed port allocation that balances the groups in the hypothetical 10 W PSE-per-camera scenario. The user clarified the battery operating range as **51.8–56.1 V**. The previous 51.2 V statement is superseded; the minimum is no longer considered unknown. Startup and transient voltages have not been measured.
 
-Всего в проекте **три netPower 16P**: два в доме и один в шеде. Каждый домашний свитч получает отдельный двухпроводный AWG12-фидер от батареи шеда. Сетевая топология линейная: шед → один домашний свитч → второй, по двум отдельным оптическим участкам, без резервного маршрута.
+There are **three netPower 16P switches** in the project: two in the house and one in the shed. Each house switch receives an independent two-conductor AWG12 feeder from the shed battery. The network topology is linear: shed → one house switch → the second, over two separate fiber sections, without a redundant route.
 
-## Исходные данные и границы модели
+## Inputs and model boundaries
 
-`scripts/calculate_dual_power.py` читает назначения 24 линий и длины из `data/dual-results.json`, устройства из `data/design.json`, сопротивление и данные батареи из `data/power-design.json`. Выход: `data/dual-power-results.json` и семь `exports/dual-power-*.csv`. Проверены **28 пар, 56 фидеров, 1344 режима и 672 совместных энергетических сценария**. Источники: 48 / **51.8** / 54 / 56.1 В; проводник: 25 / 60°C. Значение 48 В оставлено только как проверка за пределами подтверждённого рабочего диапазона.
+`scripts/calculate_dual_power.py` reads the 24 line assignments and lengths from `data/dual-results.json`, devices from `data/design.json`, and resistance and battery data from `data/power-design.json`. Outputs are `data/dual-power-results.json` and seven `exports/dual-power-*.csv` files. The check covers **28 pairs, 56 feeders, 1344 operating cases and 672 combined energy scenarios**. Source voltages: 48 / **51.8** / 54 / 56.1 V; conductor temperatures: 25 / 60°C. The 48 V value is retained only as a check outside the confirmed operating range.
 
-Каждый фидер учитывает длину меди туда и обратно, температуру и условные **0.02 Ом на соединения**. AWG12 принят медным: **1.662 Ом/1000 ft при 25°C**, температурный коэффициент **0.00385/K**. Реальные сопротивление, соединения, маркировка и оболочка кабеля ещё не проверены. NM-B не принимается для влажного наружного участка; наличие трубы не снимает ограничение. [Southwire: NM-B](https://www.southwire.com/wire-cable/building-wire/romex-sup-sup-brand-simpull-sup-sup-copper-type-nm-b-cable/p/SPEC10028), [Southwire: выбор исполнения](https://www.southwire.com/building-wire-selector/technical-document).
+Each feeder includes both supply and return copper lengths, temperature and an assumed **0.02 ohm for connections**. AWG12 is assumed to be copper: **1.662 ohm/1000 ft at 25°C**, with a temperature coefficient of **0.00385/K**. Actual resistance, connections, cable markings and jacket are not yet verified. NM-B is not accepted for a wet outdoor section; conduit does not remove that restriction. [Southwire: NM-B](https://www.southwire.com/wire-cable/building-wire/romex-sup-sup-brand-simpull-sup-sup-copper-type-nm-b-cable/p/SPEC10028), [Southwire: cable selection](https://www.southwire.com/building-wire-selector/technical-document).
 
-Статическая нагрузка каждого свитча — **21 Вт собственных + сумма резервов/сценариев PSE**. Решается верхняя по напряжению ветвь `P = I × (Vs − I × Rloop)`. Напряжение общей батареи принято жёстким; пуск, импульсы, общая проводка до ответвлений и работа защиты не моделируются. Два отдельных обратных проводника не объединяются. Мощность источника равна нагрузке плюс потерям фидера.
+Each switch's static load is **21 W own power + the sum of PSE allowances/scenarios**. The higher-voltage solution of `P = I × (Vs − I × Rloop)` is used. The shared battery voltage is assumed stiff; startup, transients, shared wiring upstream of the branches and protection operation are not modeled. The two separate return conductors are not combined. Source power equals load plus feeder losses.
 
-## Что входит в мощность
+## What the power total includes
 
-- **Пять AP63:** по 30 Вт PSE как проектный резерв, не измерение.
-- **Девять камер:** по 5 / 10 / 15.4 Вт PSE в условных сценариях. Модели камер и фактическое потребление не заданы. Это мощность выхода свитча; дополнительную условную поправку PD→PSE поверх этих чисел не добавлять.
-- **Десять остальных линий:** три TV, розетка, три коридорных прибора и три гаражных IoT. Их мощность исключена из суммы и записана как `null`, а не известные 0 Вт. Это не утверждение, что всем нужен PoE; способы питания ещё не установлены.
+- **Five AP63 units:** 30 W PSE each as a design allowance, not a measurement.
+- **Nine cameras:** 5 / 10 / 15.4 W PSE each in hypothetical scenarios. Camera models and actual consumption are unspecified. These are switch-output powers; do not add another assumed PD→PSE adjustment on top of them.
+- **Ten other lines:** three TVs, an Ethernet outlet, three hallway devices and three garage IoT devices. Their power is excluded from the sum and recorded as `null`, not as a known 0 W. This does not assert that all require PoE; their power arrangements are not yet established.
 
-Точный перебор раскладок минимизирует большую групповую мощность **при камерах по 10 Вт** и ограничении восемь портов на группу. Раскладка фиксирована при переключении остальных сценариев. Плановые группы — порты 1–8 / 9–16; соответствие реальным группам питания требуется подтвердить при монтаже.
+An exhaustive allocation search minimizes the larger group power **at 10 W per camera**, with a limit of eight ports per group. The allocation remains fixed when switching to other scenarios. Planned groups are ports 1–8 / 9–16; correspondence to the actual power groups must be confirmed during installation.
 
-Проверяются вход **48–57 В**, **0.6 А на порт**, **1.4 А на группу**, **2.8 А суммарно**. PoE-ток вычисляется по напряжению, полученному у свитча. Собственные 21 Вт входят в ток фидера, но не выходной PoE-ток. [MikroTik: параметры](https://mikrotik.com/product/netpower_16p), [официальный datasheet](https://cdn.mikrotik.com/web-assets/product_files/netPower16P_201113.pdf).
+The checks cover **48–57 V input**, **0.6 A per port**, **1.4 A per group**, and **2.8 A total**. PoE current is calculated using the voltage arriving at the switch. The 21 W own-power allowance is included in feeder current, but not in output PoE current. [MikroTik: specifications](https://mikrotik.com/product/netpower_16p), [official datasheet](https://cdn.mikrotik.com/web-assets/product_files/netPower16P_201113.pdf).
 
-**Внутреннее падение напряжения PSE не моделируется:** выходное напряжение принято равным входному. `known_scope_valid=true` означает прохождение только этих статических ограничений для перечисленной части нагрузки. Полный бюджет всегда **`incomplete`**.
+**Internal PSE voltage drop is not modeled:** output voltage is assumed equal to input voltage. `known_scope_valid=true` means only that these static constraints pass for the listed subset of loads. The full budget is always **`incomplete`**.
 
-## Основной вариант V2 + V3
+## Main option V2 + V3
 
-**11 + 13 RJ45**, восемь свободных портов суммарно, отдельные фидеры **30 и 35 м в одну сторону**. При нижнем напряжении батареи **51.8 В**, проводнике **60°C** и камерах по **10 Вт PSE**:
+**11 + 13 RJ45 ports**, eight spare ports in total, with independent feeders of **30 and 35 m one way**. At the minimum battery voltage of **51.8 V**, conductor temperature **60°C** and **10 W PSE per camera**:
 
-- **V2:** три AP и три камеры, 120 Вт PSE, 141 Вт у входа свитча; **50.712 В**, **2.780 А**, потери фидера **3.025 Вт**.
-- **V3:** два AP и шесть камер, 120 Вт PSE, 141 Вт у входа; **50.536 В**, **2.790 А**, потери **3.527 Вт**.
-- На каждом свитче — **60 + 60 Вт по группам**. У V2 одна группа содержит два AP, вторая — один AP и три камеры. У V3 каждая группа содержит один AP и три камеры. Прочие линии включены в портовую ведомость без приписанной мощности.
+- **V2:** three APs and three cameras, 120 W PSE, 141 W at the switch input; **50.712 V**, **2.780 A**, feeder loss **3.025 W**.
+- **V3:** two APs and six cameras, 120 W PSE, 141 W at the input; **50.536 V**, **2.790 A**, loss **3.527 W**.
+- Each switch has **60 + 60 W across its groups**. V2 has two APs in one group and one AP plus three cameras in the other. Each V3 group has one AP and three cameras. Other lines appear in the port schedule without assigned power.
 
-В этом сценарии резерв AP по 30 Вт требует не менее 50 В на выходе PSE из-за предела 0.6 А. Модель оставляет примерно **0.712 и 0.536 В** до этой границы. Это не замер выходного напряжения или гарантия работы: внутреннее падение PSE, пуски и реальные кабели требуется проверить. Минимум источника по статическим ограничениям — **51.103 и 51.278 В**, соответственно.
+In this scenario, the 30 W AP allowance requires at least 50 V at the PSE output because of the 0.6 A limit. The model leaves approximately **0.712 and 0.536 V** to that boundary. This is not a measured output voltage or an operating guarantee: internal PSE drop, startup and actual cables require verification. The minimum source voltages under the static constraints are **51.103 and 51.278 V**, respectively.
 
-При фиксированной опубликованной раскладке и тех же 51.8 В / 60°C теоретический равномерный потолок мощности всех камер: V2 — **13.626 Вт PSE/камеру**, V3 — **13.493 Вт**, значит общий предел — **13.493 Вт**. На самой границе запаса нет. Это математический предел учтённой части, а не рекомендованная мощность камеры или разрешение добавить нагрузку.
+With the published fixed allocation at the same 51.8 V / 60°C, the theoretical uniform power ceilings for all cameras are **13.626 W PSE per camera** at V2 and **13.493 W** at V3, making **13.493 W** the overall limit. There is no margin at the boundary itself. This is a mathematical limit for the included subset, not a recommended camera power or permission to add load.
 
-При камерах по 10 Вт добавление неизвестной мощности **только в одну группу**, сохраняя прочие нагрузки прежними, ограничено примерно **10.877 Вт у V2** либо **10.613 Вт у V3**. Эти границы **не складываются** между группами: общий рост нагрузки снижает напряжение. Реальные мощности и портовые ограничения добавляемых приборов не заданы. Результаты сохранены как `unbudgeted_headroom_bounds`, отдельно от `uniform_camera_limits`.
+With 10 W cameras, adding unknown power to **only one group**, while keeping other loads unchanged, is limited to approximately **10.877 W at V2** or **10.613 W at V3**. These bounds **cannot be added** across groups: increasing total load reduces voltage. Actual powers and port constraints of additional devices are unspecified. Results are stored as `unbudgeted_headroom_bounds`, separately from `uniform_camera_limits`.
 
-При 56.1 В и камерах по 15.4 Вт сценарий проходит учтённые ограничения, но у V3 группы по 76.2 Вт дают примерно **1.394 А**, всего около **0.006 А** до предела. Для него требуется минимум источника примерно **55.872 В**. Поэтому этот максимальный сценарий **не проходит во всём рабочем диапазоне 51.8–56.1 В**. Менять заряд или отсечку батареи ради этого расчёта не предлагается.
+At 56.1 V and 15.4 W per camera, the scenario passes the modeled constraints, but V3's 76.2 W groups draw approximately **1.394 A**, leaving only about **0.006 A** to the limit. It requires a minimum source voltage of approximately **55.872 V**. This maximum scenario therefore **does not pass throughout the 51.8–56.1 V operating range**. No change to battery charging or cutoff settings is proposed for this calculation.
 
-## Энергия и альтернативные назначения
+## Energy and alternative assignments
 
-Основной сценарий 51.8 В / 60°C / камеры по 10 Вт требует от батареи **288.552 Вт**, включая **6.552 Вт потерь** двух домашних фидеров. При постоянной нагрузке — **6.925 кВт·ч/сутки**. При 56.1 В для камер 5 / 10 / 15.4 Вт — примерно 240.871 / 287.547 / 338.358 Вт, или 5.781 / 6.901 / 8.121 кВт·ч/сутки.
+The main 51.8 V / 60°C / 10 W-camera scenario requires **288.552 W** from the battery, including **6.552 W of losses** in the two house feeders. With a constant load, that is **6.925 kWh/day**. At 56.1 V, the 5 / 10 / 15.4 W-camera scenarios require approximately 240.871 / 287.547 / 338.358 W, or 5.781 / 6.901 / 8.121 kWh/day.
 
-Это только две домашние ветви. **Шедовый свитч, Pi/Orion, NAS, gateway, маршрутизатор, десять неучтённых домашних линий и остальные нагрузки батареи не включены.** Подтверждённые 36 кВт·ч батареи и до 16 кВт·ч солнечной выработки в день не превращают эти числа в прогноз автономности всей системы.
+This covers only the two house branches. **The shed switch, Pi/Orion, NAS, gateway, router, ten unbudgeted house lines and other battery loads are excluded.** The confirmed 36 kWh battery and up to 16 kWh of daily solar production do not turn these figures into a runtime forecast for the whole system.
 
-`scripts/calculate_dual_balanced_power.py` отдельно проверяет три одиночных переноса из `data/dual-balanced-alternatives.json`; выход — `data/dual-balanced-power-results.json` и семь CSV. Это ещё **144 режима / 72 энергетических сценария**, исходные 28 назначений не изменяются.
+`scripts/calculate_dual_balanced_power.py` separately checks three single-device moves from `data/dual-balanced-alternatives.json`; outputs are `data/dual-balanced-power-results.json` and seven CSV files. This adds **144 operating cases / 72 energy scenarios**, without changing the original 28 assignments.
 
-- **V2 + V3, C06 → V2:** 12 + 12 портов, те же 282 м нарезки. Сценарий 10 Вт проходит при 51.8 В / 60°C, но равномерный предел камеры падает до **10.849 Вт**. Поэтому перенос не выбран основным.
-- **V1 + V3, A4 → V1:** 11 + 13 портов, 309 м нарезки; 10 Вт проходит. Равномерный предел — **13.493 Вт**. Это проверенный по учтённой части вариант сохранения исходного шкафа.
-- **V3 + V4, C01 → V4:** 15 + 9 портов, 287 м нарезки; 10 Вт проходит, предел — **13.493 Вт**.
+- **V2 + V3, C06 → V2:** 12 + 12 ports, the same 282 m cut length. The 10 W scenario passes at 51.8 V / 60°C, but the uniform camera ceiling drops to **10.849 W**. This move was therefore not selected as the main option.
+- **V1 + V3, A4 → V1:** 11 + 13 ports, 309 m cut length; 10 W passes. The uniform limit is **13.493 W**. This is an option that retains the original wardrobe and has been verified for the modeled subset.
+- **V3 + V4, C01 → V4:** 15 + 9 ports, 287 m cut length; 10 W passes, with a **13.493 W** limit.
 
-Геометрические назначения V1 + V3 и V3 + V4 **без переносов** перегружают группы в максимальном сценарии 15.4 Вт даже при идеальных 57 В у свитча. Не следует смешивать их с отдельными вариантами переноса. Для меньших сценариев всегда использовать опубликованную фиксированную портовую карту и соответствующую строку результата.
+The geometric V1 + V3 and V3 + V4 assignments **without moves** overload groups in the maximum 15.4 W scenario even with an ideal 57 V at the switch. Do not confuse them with the separate reassignment options. For lower-power scenarios, always use the published fixed port map and corresponding result row.
 
-## Защита и проверка
+## Protection and verification
 
-Четыре отдельные защищённые батарейные ветви: два домашних свитча, свитч шеда, Pi через Orion 5 В. Номиналы и отключающую способность защиты, отключатели, клеммы и заземление определяют по реальным кабелю и батарее. BMS/батарея остаются общей точкой отказа. AWG12 нельзя без проверки зажимать в комплектный переходник с заявленным диапазоном AWG14–20. [MikroTik: Accessories](https://help.mikrotik.com/docs/spaces/UM/pages/28606548/netPower%2016P), [Victron: защита DC](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html).
+There are four separate protected battery branches: two house switches, the shed switch, and the Pi through the 5 V Orion. Protection ratings and interrupting capacity, disconnects, terminals and grounding are determined from the actual cable and battery. The BMS/battery remain a shared failure point. AWG12 must not be clamped into the supplied adapter, whose stated range is AWG14–20, without verification. [MikroTik: Accessories](https://help.mikrotik.com/docs/spaces/UM/pages/28606548/netPower%2016P), [Victron: DC protection](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html).
 
-Проверка `scripts/verify_dual_power.py` независимо подтверждает электрические равенства, температуру, вместимость и постоянство портовой карты, точный минимум групп альтернативным перебором, границы входа, мощности и энергии, предельные значения камеры и неаддитивные границы добавочной нагрузки. Оба набора прошли проверку. Для воспроизведения: сначала `calculate_dual_power.py`, затем `calculate_dual_balanced_power.py`, затем `verify_dual_power.py`. Хеши входных файлов сохранены. Живые устройства и исторические single-switch результаты этим расчётом не изменяются.
+`scripts/verify_dual_power.py` independently verifies electrical identities, temperature, capacity and the fixed port map, the exact group minimum through an alternative exhaustive search, input limits, power and energy, camera limits and non-additive extra-load bounds. Both datasets passed. To reproduce: run `calculate_dual_power.py`, then `calculate_dual_balanced_power.py`, then `verify_dual_power.py`. Input-file hashes are saved. This calculation does not change live devices or historical single-switch results.

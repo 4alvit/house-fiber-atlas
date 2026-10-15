@@ -23,9 +23,9 @@ with (r/'exports/port-schedule.csv').open('w',newline='') as f:
   elif e['id']=='G04':note='Deep garage camera aimed at vehicle gates; exact position/PoE model unverified'
   if e.get('floor')=='garage':note+='; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior'
   w.writerow([i,e['id'],e['name'],note,'Hypothetical 24-port target; NOT actual netPower 16P port assignment'])
- for i in range(len(ends)+1,25):w.writerow([i,'SPARE','Резерв только целевого 24-портового варианта','','Hypothetical 24-port target; not the actual netPower 16P; see existing-switch-capacity.csv for live-hardware deficit'])
- w.writerow(['SFP+1','SHED','Оптика до шеда','Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP','Hypothetical target assignment; actual netPower has 2 SFP+ cages'])
- w.writerow(['SFP+2','SPARE','Резерв SFP+','','Hypothetical target assignment; not counted as a copper RJ45 port'])
+ for i in range(len(ends)+1,25):w.writerow([i,'SPARE','Spare in hypothetical 24-port configuration only','','Hypothetical 24-port target; not the actual netPower 16P; see existing-switch-capacity.csv for live-hardware deficit'])
+ w.writerow(['SFP+1','SHED','Fiber to shed','Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP','Hypothetical target assignment; actual netPower has 2 SFP+ cages'])
+ w.writerow(['SFP+2','SPARE','Spare SFP+','','Hypothetical target assignment; not counted as a copper RJ45 port'])
 with (r/'exports/existing-switch-capacity.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n")
  w.writerow(['scenario','model','rj45_ports','rj45_speed_gbps','required_copper_lines','unassigned_line_count','spare_rj45_count','sfp_plus_cages','status'])
@@ -65,11 +65,11 @@ if (r/'data/dual-results.json').exists() and (r/'data/dual-power-results.json').
      by_port={p['port']:p for p in group['ports']}
      for port in range(1 if group['group_id']==1 else 9,9 if group['group_id']==1 else 17):
       slot=by_port.get(port);eid=slot['endpoint_id'] if slot else 'SPARE'
-      w.writerow([pair['id'],switch['id'],port,group['group_id'],eid,endpoint_names.get(eid,'Резерв RJ45'),slot['power_status'] if slot else 'unused',f"Proposed actual netPower 16P; fixed grouping at AP30W/camera{grouping['design_camera_pse_w']}W PSE reference; NOT configured"])
+      w.writerow([pair['id'],switch['id'],port,group['group_id'],eid,endpoint_names.get(eid,'Spare RJ45'),slot['power_status'] if slot else 'unused',f"Proposed actual netPower 16P; fixed grouping at AP30W/camera{grouping['design_camera_pse_w']}W PSE reference; NOT configured"])
     other=next(s['id'] for s in pair['switches'] if s['id']!=switch['id'])
-    w.writerow([pair['id'],switch['id'],'SFP+1','',other,'Внутренняя оптика до '+other,'not PoE','Separate 10G optical link; modules unverified'])
+    w.writerow([pair['id'],switch['id'],'SFP+1','',other,'Indoor fiber to '+other,'not PoE','Separate 10G optical link; modules unverified'])
     entry=switch['id']==pair['shed_uplink']['entry_switch_id']
-    w.writerow([pair['id'],switch['id'],'SFP+2','','SHED' if entry else 'SPARE','Одна оптическая линия в шед' if entry else 'Резерв SFP+','not PoE','10G goal; modules unverified' if entry else 'Unused in proposed topology'])
+    w.writerow([pair['id'],switch['id'],'SFP+2','','SHED' if entry else 'SPARE','One optical link to shed' if entry else 'Spare SFP+','not PoE','10G goal; modules unverified' if entry else 'Unused in proposed topology'])
  with (r/'exports/dual-switch-capacity.csv').open('w',newline='') as f:
   w=csv.writer(f,lineterminator='\n')
   w.writerow(['plan_id','switch_id','model','rj45_ports','rj45_speed_gbps','required_lines','spare_rj45','sfp_plus_used','spare_sfp_plus','status'])

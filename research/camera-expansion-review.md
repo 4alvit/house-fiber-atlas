@@ -1,33 +1,33 @@
-# v6: девять PoE-камер и 24 домашние линии
+# v6: nine PoE cameras and 24 house lines
 
-Проверено 14 октября 2026 года. Пользователь подтвердил Ethernet/PoE для шести новых камер **C01–C06**. Вместе с **E02, E03 и G04** в проекте **9 камер**, общее количество домашних Ethernet-линий — **24**. Точные модели и мощность камер пока не заданы.
+Checked on October 14, 2026. The user confirmed Ethernet/PoE for the six new cameras **C01–C06**. Together with **E02, E03 and G04**, the project has **9 cameras** and a total of **24 house Ethernet lines**. Exact camera models and power requirements have not yet been specified.
 
-## Порты
+## Ports
 
-Фактический **MikroTik netPower 16P (CRS318-16P-2S+OUT)** имеет **16 RJ45 1GbE и 2 SFP+**. При 24 медных линиях дефицит составляет **8 RJ45**; оптические порты не заменяют недостающие медные. Целевой вариант с 24 RJ45 разместит текущую ведомость **без единого резервного медного порта**, если других локальных подключений не появится и межсвитчевой аплинк остаётся оптическим. Дополнительный свитч в шеде не увеличивает количество портов в домашней точке схождения кабелей. [MikroTik: актуальные характеристики](https://mikrotik.com/product/netpower_16p).
+The actual **MikroTik netPower 16P (CRS318-16P-2S+OUT)** has **16 RJ45 1GbE ports and 2 SFP+ ports**. With 24 copper lines, the shortfall is **8 RJ45 ports**; optical ports do not replace the missing copper ports. A target configuration with 24 RJ45 ports would accommodate the current schedule **without a single spare copper port**, assuming no other local connections are added and the inter-switch uplink remains optical. An additional switch in the shed does not increase the port count at the house cable convergence point. [MikroTik: current specifications](https://mikrotik.com/product/netpower_16p).
 
-## PoE и прямое DC
+## PoE and direct DC
 
-В доме уже заявлены **5 AP63 + 9 камер = 14 PoE-нагрузок**. Потребность коридорных устройств в PoE и их мощность не подтверждены; автоматически добавлять или исключать их из окончательного бюджета нельзя.
+The house already has **5 AP63 units + 9 cameras = 14 specified PoE loads**. The hallway devices' need for PoE and their power requirements are unconfirmed; they cannot automatically be included in or excluded from the final budget.
 
-Базовая схема сохраняется: **прямое DC от батареи, верхний предел заряда 56.1 В**. Это внутри диапазона 48–57 В высоковольтного входа netPower. По-прежнему нужно проверить нижнее напряжение на свитче, падение в питающем кабеле, запуск и защиту линии. Новые камеры увеличивают нагрузку, поэтому прежняя проверка при меньшем составе устройств не заменяет проверку v6.
+The baseline remains **direct DC from the battery, with a 56.1 V charge ceiling**. This is within the netPower high-voltage input range of 48–57 V. The minimum voltage at the switch, feeder voltage drop, startup and line protection still require verification. The new cameras increase the load, so the earlier check with fewer devices does not replace a v6 check.
 
-Пределы netPower остаются **0.6 А на порт, 1.4 А на каждую группу из восьми портов, 2.8 А всего**. При 56.1 В непосредственно на входе свитча расчётные верхние пределы — **78.54 Вт на группу / 157.08 Вт всего**; при меньшем напряжении они ниже. Это не мощность, гарантированно доступная на удалённых устройствах после потерь Ethernet-кабелей. Общую цифру 316 Вт в карточке нельзя принимать за высоковольтный PoE-бюджет. [MikroTik: официальный datasheet](https://cdn.mikrotik.com/web-assets/product_files/netPower16P_201113.pdf).
+The netPower limits remain **0.6 A per port, 1.4 A per group of eight ports, and 2.8 A total**. At 56.1 V directly at the switch input, the calculated upper bounds are **78.54 W per group / 157.08 W total**; they are lower at lower voltage. This is not guaranteed power available at remote devices after Ethernet cable losses. The 316 W total in the product listing must not be treated as the high-voltage PoE budget. [MikroTik: official datasheet](https://cdn.mikrotik.com/web-assets/product_files/netPower16P_201113.pdf).
 
-Группы нужно проверять отдельно. Например, уже три AP при проектном резерве **30 Вт PSE на каждый** требуют 90 Вт в одной группе — больше доступного даже при 57 В. Поэтому количество свободных PoE-портов само по себе не доказывает, что нагрузка допустима.
+Each group must be checked separately. For example, just three APs with a design allowance of **30 W PSE each** require 90 W in one group—more than is available even at 57 V. The number of free PoE ports alone therefore does not establish that the load is acceptable.
 
-## Сценарии добавления шести камер
+## Scenarios for adding six cameras
 
-Это только чувствительность расчёта к неизвестной мощности, **не паспортные данные камер**:
+These are only sensitivity cases for unknown power demand, **not camera specifications**:
 
-- По **5 Вт на камеру**: добавляется **30 Вт на стороне PD**.
-- По **10 Вт на камеру**: добавляется **60 Вт на стороне PD**.
-- По **15 Вт на камеру**: добавляется **90 Вт на стороне PD**.
+- **5 W per camera** adds **30 W at the PD side**.
+- **10 W per camera** adds **60 W at the PD side**.
+- **15 W per camera** adds **90 W at the PD side**.
 
-Ни одно из этих чисел не означает, что такая нагрузка разрешена существующим свитчом. На стороне PSE добавить потери кабелей, на батарейной стороне — также собственное потребление оборудования и потери питающей линии. Отдельно учитывать заявленные максимумы камер с ИК-подсветкой, обогревом или приводом, если такие функции есть, их стандарт PoE и пусковые режимы. **Окончательный бюджет неизвестен до получения моделей и распределения по портам/группам.** Значение 10 Вт нельзя переносить в ведомость как фактическую мощность.
+None of these figures means that the existing switch permits that load. Add cable losses at the PSE side, and equipment own power and feeder losses at the battery side. Separately account for specified camera maxima with IR illumination, heaters or motors, if present, their PoE standard and startup behavior. **The final budget is unknown until the models and port/group assignments are available.** Do not enter 10 W in the schedule as actual consumption.
 
-## Камеры у окон и вытяжки
+## Cameras beside windows and the exhaust outlet
 
-Перед фиксацией места проверить обзор, отражения стекла/ИК-подсветки, открывание окна и доступ для обслуживания. Возле вытяжки не перекрывать поток и не размещать объектив в струе пара, жира или горячего воздуха. Крепление выбирать по основанию; наружные разъёмы и вводы защищать по инструкции конкретной камеры. Размеры отступов без модели вытяжки, камеры и осмотра не назначаются.
+Before fixing a location, check the view, glass/IR reflections, window opening and maintenance access. Near an exhaust outlet, do not obstruct airflow or place the lens in a stream of steam, grease or hot air. Select fasteners for the mounting substrate; protect outdoor connectors and entries according to the specific camera's instructions. No clearance dimensions are assigned without the exhaust and camera models and a site inspection.
 
-Этот этап фиксирует требования и дефициты. Новые модели устройств не выбирались; конфигурация и питание действующей сети не изменялись.
+This stage records requirements and shortfalls. No new device models were selected, and the operating network's configuration and power were not changed.

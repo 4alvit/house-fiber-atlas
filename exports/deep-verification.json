@@ -33,8 +33,8 @@
     "local HTML links exist"
   ],
   "sha256": {
-    "data/final-decision.json": "d19c56039aebd430dfa6c9e17b409a2e36cda38845b838e3485757467d428e33",
-    "atlas.html": "8a43d03e8a3f07ac3e3371be9c383cc63c5ccbbcf43877f19301e60f1c764672",
-    "house-fiber-atlas.canvas.tsx": "42d46c8e257f5c7c4c5f4d259e791a1aa4d1eb988846bbacfd1109078739490a"
+    "data/final-decision.json": "c7a3713395fe1260c7af4684d2774b7a8c92176b298c51044d3ebbde31712065",
+    "atlas.html": "54b2bef2b0495fbeff1dab1691449058a3759795c216dd6aac5f2c0f5fc5b689",
+    "house-fiber-atlas.canvas.tsx": "6ba5ceefbf52110f5c725b3a8cb8cec1f6ade16fb5018b9a7dfb4147a791a84f"
   }
 }

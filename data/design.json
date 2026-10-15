@@ -53,7 +53,7 @@
   "candidates": [
     {
       "id": "V1",
-      "name": "Шкаф студии · сухая задняя стенка",
+      "name": "Studio wardrobe · dry rear partition",
       "x": 0.81,
       "y": 1.4,
       "z": 9.0443,
@@ -62,7 +62,7 @@
     },
     {
       "id": "V2",
-      "name": "Вторая спальня · перегородка у TV",
+      "name": "Middle bedroom · partition near TV",
       "x": 3.37597,
       "y": 1.4,
       "z": 6.9,
@@ -71,7 +71,7 @@
     },
     {
       "id": "V3",
-      "name": "Студия · перегородка у входа",
+      "name": "Studio · entrance partition",
       "x": 3.37597,
       "y": 1.4,
       "z": 11.45,
@@ -82,7 +82,7 @@
   "endpoints": [
     {
       "id": "E01",
-      "name": "Розетка между окнами",
+      "name": "Socket between windows",
       "room": "B1",
       "x": 4.55,
       "y": 0.35,
@@ -97,7 +97,7 @@
     },
     {
       "id": "E02",
-      "name": "Камера переднего порча",
+      "name": "Front porch camera",
       "room": "P",
       "x": 1.411,
       "y": 2.45,
@@ -112,7 +112,7 @@
     },
     {
       "id": "E03",
-      "name": "Камера окон зала",
+      "name": "Living-room window camera",
       "room": "L",
       "x": 4.0065,
       "y": 2.3,
@@ -127,7 +127,7 @@
     },
     {
       "id": "E04",
-      "name": "Телевизор в зале",
+      "name": "Living-room TV",
       "room": "L",
       "x": 5.69,
       "y": 1.5,
@@ -142,7 +142,7 @@
     },
     {
       "id": "E05",
-      "name": "Телевизор во второй спальне",
+      "name": "Middle-bedroom TV",
       "room": "B2",
       "x": 3.254,
       "y": 1.5,
@@ -157,7 +157,7 @@
     },
     {
       "id": "E06",
-      "name": "Телевизор в студии",
+      "name": "Studio TV",
       "room": "B3",
       "x": 0.235,
       "y": 1.7,
@@ -172,7 +172,7 @@
     },
     {
       "id": "E07",
-      "name": "Zigbee в коридоре",
+      "name": "Corridor Zigbee",
       "room": "H",
       "x": 3.83,
       "y": 2.65,
@@ -187,7 +187,7 @@
     },
     {
       "id": "E08",
-      "name": "Samsung в коридоре",
+      "name": "Corridor Samsung",
       "room": "H",
       "x": 4.05,
       "y": 2.65,
@@ -202,7 +202,7 @@
     },
     {
       "id": "E09",
-      "name": "Резервная точка в коридоре",
+      "name": "Corridor reserve AP",
       "room": "H",
       "x": 3.64,
       "y": 2.65,
@@ -217,7 +217,7 @@
     },
     {
       "id": "A1",
-      "name": "Mist AP63 — Дальняя спальня",
+      "name": "Mist AP63 — Rear bedroom",
       "room": "B1",
       "x": 3.0607,
       "y": 3.0,
@@ -232,7 +232,7 @@
     },
     {
       "id": "A2",
-      "name": "Mist AP63 — Вторая спальня",
+      "name": "Mist AP63 — Middle bedroom",
       "room": "B2",
       "x": 1.6699,
       "y": 3.0,
@@ -247,7 +247,7 @@
     },
     {
       "id": "A3",
-      "name": "Mist AP63 — Студия",
+      "name": "Mist AP63 — Studio",
       "room": "B3",
       "x": 1.6271,
       "y": 3.0,
@@ -262,7 +262,7 @@
     },
     {
       "id": "A4",
-      "name": "Mist AP63 — Кухня",
+      "name": "Mist AP63 — Kitchen",
       "room": "K",
       "x": 5.9846,
       "y": 3.0,
@@ -277,7 +277,7 @@
     },
     {
       "id": "A5",
-      "name": "Mist AP63 — Зал",
+      "name": "Mist AP63 — Living room",
       "room": "L",
       "x": 3.9119,
       "y": 3.0,
@@ -292,7 +292,7 @@
     },
     {
       "id": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "room": "G",
       "x": 1.8,
       "y": -1.36,
@@ -314,7 +314,7 @@
     },
     {
       "id": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "room": "G",
       "x": 1.8,
       "y": -1.36,
@@ -358,7 +358,7 @@
     },
     {
       "id": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "room": "G",
       "x": 6.0,
       "y": -0.46,
@@ -387,7 +387,7 @@
     },
     {
       "id": "C01",
-      "name": "Камера студии · у шкафа",
+      "name": "Studio camera · near wardrobe",
       "room": "B3",
       "x": 0.81,
       "y": 2.3,
@@ -401,7 +401,7 @@
       "floor": "upper",
       "power": "PoE",
       "placement_status": "provisional",
-      "user_description": "студия, стена противоположная окну, около шкафа",
+      "user_description": "studio, wall opposite window, near wardrobe",
       "ambiguities": [
         "The room has an indented niche. The user may mean the west wall beside the wardrobe rather than the north partition opposite W04.",
         "The old small dark device at (0.25,2.39,9.99) is not positively identified as this camera.",
@@ -410,7 +410,7 @@
     },
     {
       "id": "C02",
-      "name": "Камера дальней спальни · окно во двор",
+      "name": "Rear-bedroom camera · yard window",
       "room": "B1",
       "x": 3.0607,
       "y": 2.3,
@@ -424,7 +424,7 @@
       "floor": "upper",
       "power": "PoE",
       "placement_status": "provisional",
-      "user_description": "дальняя спальня, середина окна во двор / к шеду",
+      "user_description": "rear bedroom, center of window facing yard / shed",
       "ambiguities": [
         "Existing photo-modeled camera is at x3.205,y1.988,z0.185, while the requested window midpoint is x3.0607.",
         "Height2.30m is proposed above the modeled2.10m header; original camera height and header are estimates and do not establish real clearance.",
@@ -433,7 +433,7 @@
     },
     {
       "id": "C03",
-      "name": "Камера второй спальни · угол у окна",
+      "name": "Middle-bedroom camera · window corner",
       "room": "B2",
       "x": 3.23,
       "y": 2.3,
@@ -447,7 +447,7 @@
       "floor": "upper",
       "power": "PoE",
       "placement_status": "provisional",
-      "user_description": "вторая спальня, угол у окна",
+      "user_description": "middle bedroom, window corner",
       "ambiguities": [
         "The phrase corner by the window could instead mean the northwest corner, which is physically closer to W03. The northeast choice follows the prior owner-confirmed camera context.",
         "This is not an assertion that the existing camera was already installed at height2.30m."
@@ -455,7 +455,7 @@
     },
     {
       "id": "C04",
-      "name": "Камера студии · у окна",
+      "name": "Studio camera · near window",
       "room": "B3",
       "x": 1.28,
       "y": 2.3,
@@ -469,7 +469,7 @@
       "floor": "upper",
       "power": "PoE",
       "placement_status": "provisional",
-      "user_description": "студия, у окна",
+      "user_description": "studio, near window",
       "ambiguities": [
         "Which side of the window and viewing direction were not specified.",
         "The existing owner-confirmed camera above the television at (0.27,2.40,12.93) is context only; this new cable endpoint is not silently merged with it.",
@@ -478,7 +478,7 @@
     },
     {
       "id": "C05",
-      "name": "Камера столовой · у окна",
+      "name": "Dining-room camera · near window",
       "room": "D",
       "x": 6.4,
       "y": 2.3,
@@ -492,7 +492,7 @@
       "floor": "upper",
       "power": "PoE",
       "placement_status": "provisional",
-      "user_description": "столовая, у окна",
+      "user_description": "dining room, near window",
       "ambiguities": [
         "User did not specify left/right edge or exact mounting height.",
         "Earlier model cameras above the passage and on the sideboard do not establish this new window-adjacent endpoint.",
@@ -501,7 +501,7 @@
     },
     {
       "id": "C06",
-      "name": "Камера кухни · у вытяжки",
+      "name": "Kitchen camera · near range hood",
       "room": "K",
       "x": 6.7,
       "y": 2.3,
@@ -515,7 +515,7 @@
       "floor": "upper",
       "power": "PoE",
       "placement_status": "provisional",
-      "user_description": "кухня, у вытяжки",
+      "user_description": "kitchen, near range hood",
       "ambiguities": [
         "Exact hood location, hood width, duct path and fixing surface are absent from the source.",
         "The existing kitchen camera is modeled on the microwave at (5.30,1.24,9.10); it is not this inferred hood-adjacent mount.",
@@ -1380,9 +1380,9 @@
     "cameras": [
       {
         "id": "C01",
-        "name": "Камера студии · у шкафа",
+        "name": "Studio camera · near wardrobe",
         "room": "B3",
-        "user_description": "студия, стена противоположная окну, около шкафа",
+        "user_description": "studio, wall opposite window, near wardrobe",
         "proposed_xyz_m": [
           0.81,
           2.3,
@@ -1454,9 +1454,9 @@
       },
       {
         "id": "C02",
-        "name": "Камера дальней спальни · окно во двор",
+        "name": "Rear-bedroom camera · yard window",
         "room": "B1",
-        "user_description": "дальняя спальня, середина окна во двор / к шеду",
+        "user_description": "rear bedroom, center of window facing yard / shed",
         "proposed_xyz_m": [
           3.0607,
           2.3,
@@ -1522,9 +1522,9 @@
       },
       {
         "id": "C03",
-        "name": "Камера второй спальни · угол у окна",
+        "name": "Middle-bedroom camera · window corner",
         "room": "B2",
-        "user_description": "вторая спальня, угол у окна",
+        "user_description": "middle bedroom, window corner",
         "proposed_xyz_m": [
           3.23,
           2.3,
@@ -1595,9 +1595,9 @@
       },
       {
         "id": "C04",
-        "name": "Камера студии · у окна",
+        "name": "Studio camera · near window",
         "room": "B3",
-        "user_description": "студия, у окна",
+        "user_description": "studio, near window",
         "proposed_xyz_m": [
           1.28,
           2.3,
@@ -1678,9 +1678,9 @@
       },
       {
         "id": "C05",
-        "name": "Камера столовой · у окна",
+        "name": "Dining-room camera · near window",
         "room": "D",
-        "user_description": "столовая, у окна",
+        "user_description": "dining room, near window",
         "proposed_xyz_m": [
           6.4,
           2.3,
@@ -1761,9 +1761,9 @@
       },
       {
         "id": "C06",
-        "name": "Камера кухни · у вытяжки",
+        "name": "Kitchen camera · near range hood",
         "room": "K",
-        "user_description": "кухня, у вытяжки",
+        "user_description": "kitchen, near range hood",
         "proposed_xyz_m": [
           6.7,
           2.3,

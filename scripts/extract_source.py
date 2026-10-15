@@ -11,7 +11,7 @@ def interp(v, aa):
   if v<=b[0]:break
  return a[1]+(v-a[0])*(b[1]-a[1])/(b[0]-a[0])
 def xy(p):return [interp(p[0],cal['x_anchors']),interp(p[1],cal['z_anchors'])]
-names={'B1':'Дальняя спальня','B2':'Вторая спальня','B3':'Студия','K':'Кухня','BA1':'Малая ванная','BA2':'Ванная','H':'Коридор','D':'Столовая','E':'Вход','L':'Зал','DK':'Задний порч','P':'Передний порч'}
+names={'B1':'Rear bedroom','B2':'Middle bedroom','B3':'Studio','K':'Kitchen','BA1':'Small bathroom','BA2':'Bathroom','H':'Corridor','D':'Dining room','E':'Entrance','L':'Living room','DK':'Rear porch','P':'Front porch'}
 rooms=[{'id':r['id'],'name':names[r['id']],'polygon':[xy(p) for p in r['polygon']],'label':xy(r['label'])} for r in d['rooms']]
 outline_px=[(247,160),(538,160),(538,604),(795,604),(795,1534),(694,1534),(694,1955),(646,1955),(646,1999),(307,1999),(307,1955),(258,1955),(258,1406),(123,1406),(123,499),(247,499)]
 openings=[{**o,'rect_m':xy(o['rect'][:2])+xy(o['rect'][2:])} for o in d['openings']]

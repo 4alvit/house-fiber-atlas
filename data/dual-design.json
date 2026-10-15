@@ -3,7 +3,7 @@
   "source_design_version": 6,
   "source_design": "data/design.json",
   "source_results": "data/results.json",
-  "source_design_sha256": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
+  "source_design_sha256": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
   "intent": "Two netPower16P switches inside the house plus the existing shed switch, separate10G fiber between home switches, and one independent battery DC feeder to each home switch.",
   "user_confirmed": {
     "home_switch_count": 2,
@@ -17,7 +17,7 @@
   "candidates": [
     {
       "id": "V1",
-      "name": "Шкаф студии · сухая задняя стенка",
+      "name": "Studio wardrobe · dry rear partition",
       "x": 0.81,
       "y": 1.4,
       "z": 9.0443,
@@ -31,7 +31,7 @@
     },
     {
       "id": "V2",
-      "name": "Вторая спальня · перегородка у TV",
+      "name": "Middle bedroom · partition near TV",
       "x": 3.37597,
       "y": 1.4,
       "z": 6.9,
@@ -45,7 +45,7 @@
     },
     {
       "id": "V3",
-      "name": "Студия · перегородка у входа",
+      "name": "Studio · entrance partition",
       "x": 3.37597,
       "y": 1.4,
       "z": 11.45,
@@ -59,7 +59,7 @@
     },
     {
       "id": "V4",
-      "name": "Дальняя спальня · сухая перегородка B1/B2",
+      "name": "Rear bedroom · dry B1/B2 partition",
       "x": 2.4,
       "y": 1.4,
       "z": 3.872532380952381,
@@ -79,7 +79,7 @@
     },
     {
       "id": "V5",
-      "name": "Дальняя спальня · западная наружная стена",
+      "name": "Rear bedroom · west exterior wall",
       "x": 1.489958762886598,
       "y": 1.4,
       "z": 2.8,
@@ -99,7 +99,7 @@
     },
     {
       "id": "V6",
-      "name": "Вторая спальня · западная стенка кладовой ниши",
+      "name": "Middle bedroom · west wall of storage niche",
       "x": 0.0796544,
       "y": 1.4,
       "z": 8.6,
@@ -120,7 +120,7 @@
     },
     {
       "id": "V7",
-      "name": "Столовая · сухой простенок за буфетом",
+      "name": "Dining room · dry wall section behind sideboard",
       "x": 5.85,
       "y": 1.4,
       "z": 15.42666046511628,
@@ -141,7 +141,7 @@
     },
     {
       "id": "V8",
-      "name": "Зал · западная стена у дивана",
+      "name": "Living room · west wall near sofa",
       "x": 1.613816494845361,
       "y": 1.4,
       "z": 18.1,
@@ -209,6 +209,6 @@
     "home_to_home_optical_links": 1,
     "description": "One optical cable from shed switch to the selected entry home switch; a second separate optical cable between the two home switches. No second shed-to-home optical link."
   },
-  "source_results_sha256": "78efb8c9a9a51d353f50de7f046a9853b8f65149750e3ef1c0e3378cbb02bd5b",
-  "source_architecture_sha256": "24893301aef4a1f743b7a449df5b698d0569637550b5caad85882c7aff97da98"
+  "source_results_sha256": "7351a6393d157e3dffbf706dc6b66c39affc49b3f14a90a646bd6d2482bc47fe",
+  "source_architecture_sha256": "59757c0b150fd62b3fb19f35a90baae2e6e5d139cc1e9314112c410f5ee2051c"
 }

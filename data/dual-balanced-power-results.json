@@ -47669,8 +47669,8 @@
     }
   ],
   "input_sha256": {
-    "design.json": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
-    "dual-balanced-alternatives.json": "2262c87480b458344538cf96d7888288613357b93439eb0208e1fa56272873f3",
+    "design.json": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
+    "dual-balanced-alternatives.json": "60034a246e9e14a2b87e9d0c0da0d87af6121f440e0de2421f81d3beba0033a9",
     "power-design.json": "a497298d066d7b3ebb705a1c7b63196feeabb96c755b5e3ec45253d072f677a3"
   },
   "assignment_scope": "Separate one-endpoint-move alternatives; original28 assignments unchanged. Fixed groups optimized for the hypothetical10W camera PSE case."

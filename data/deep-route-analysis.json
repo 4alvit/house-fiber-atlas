@@ -1,10 +1,10 @@
 {
   "schema": "house-fiber-atlas.deep-route-analysis.v1",
   "source_sha256": {
-    "source/architecture.json": "24893301aef4a1f743b7a449df5b698d0569637550b5caad85882c7aff97da98",
-    "data/design.json": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
-    "data/dual-design.json": "6f2cc42afecdaf4069f7306bf3866af0d7c103af64c7f40f17dfdda34182453e",
-    "data/dual-results.json": "9d795702ab3b28533c1ca4a94fe281bc267b55ee8623a4486bb6439e3b4f720f"
+    "source/architecture.json": "59757c0b150fd62b3fb19f35a90baae2e6e5d139cc1e9314112c410f5ee2051c",
+    "data/design.json": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
+    "data/dual-design.json": "7c355a5964ab478befee518155f9e3d83a1fc94b2db3384dcc1edc4f42fa554c",
+    "data/dual-results.json": "a6269ae1cc50ad24b8b3fd870da4155437537e70c2627f5d18dcc39298235593"
   },
   "endpoint_count": 24,
   "method": {
@@ -311,7 +311,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -325,7 +325,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -411,7 +411,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -425,7 +425,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -515,7 +515,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -529,7 +529,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -615,7 +615,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -629,7 +629,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -719,7 +719,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -733,7 +733,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -819,7 +819,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -833,7 +833,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -923,7 +923,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -937,7 +937,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1023,7 +1023,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1037,7 +1037,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1127,7 +1127,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1141,7 +1141,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1227,7 +1227,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1241,7 +1241,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1331,7 +1331,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1345,7 +1345,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1431,7 +1431,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1445,7 +1445,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1535,7 +1535,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1549,7 +1549,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1635,7 +1635,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1649,7 +1649,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1739,7 +1739,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1753,7 +1753,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1839,7 +1839,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1853,7 +1853,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -1943,7 +1943,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -1957,7 +1957,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -2043,7 +2043,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -2057,7 +2057,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -2147,7 +2147,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -2161,7 +2161,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,
@@ -2247,7 +2247,7 @@
         "sites": [
           {
             "id": "V2",
-            "name": "Вторая спальня · перегородка у TV",
+            "name": "Middle bedroom · partition near TV",
             "x": 3.37597,
             "y": 1.4,
             "z": 6.9,
@@ -2261,7 +2261,7 @@
           },
           {
             "id": "V3",
-            "name": "Студия · перегородка у входа",
+            "name": "Studio · entrance partition",
             "x": 3.37597,
             "y": 1.4,
             "z": 11.45,

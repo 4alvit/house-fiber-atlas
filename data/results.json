@@ -725,7 +725,7 @@
   "summary": [
     {
       "id": "V1",
-      "name": "Шкаф студии · сухая задняя стенка",
+      "name": "Studio wardrobe · dry rear partition",
       "x": 0.81,
       "y": 1.4,
       "z": 9.0443,
@@ -869,7 +869,7 @@
     },
     {
       "id": "V2",
-      "name": "Вторая спальня · перегородка у TV",
+      "name": "Middle bedroom · partition near TV",
       "x": 3.37597,
       "y": 1.4,
       "z": 6.9,
@@ -1013,7 +1013,7 @@
     },
     {
       "id": "V3",
-      "name": "Студия · перегородка у входа",
+      "name": "Studio · entrance partition",
       "x": 3.37597,
       "y": 1.4,
       "z": 11.45,
@@ -1160,7 +1160,7 @@
     {
       "candidate": "V1",
       "endpoint": "E01",
-      "name": "Розетка между окнами",
+      "name": "Socket between windows",
       "kind": "socket",
       "floor": "upper",
       "riser_id": null,
@@ -1223,7 +1223,7 @@
     {
       "candidate": "V1",
       "endpoint": "E02",
-      "name": "Камера переднего порча",
+      "name": "Front porch camera",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -1291,7 +1291,7 @@
     {
       "candidate": "V1",
       "endpoint": "E03",
-      "name": "Камера окон зала",
+      "name": "Living-room window camera",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -1354,7 +1354,7 @@
     {
       "candidate": "V1",
       "endpoint": "E04",
-      "name": "Телевизор в зале",
+      "name": "Living-room TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -1417,7 +1417,7 @@
     {
       "candidate": "V1",
       "endpoint": "E05",
-      "name": "Телевизор во второй спальне",
+      "name": "Middle-bedroom TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -1480,7 +1480,7 @@
     {
       "candidate": "V1",
       "endpoint": "E06",
-      "name": "Телевизор в студии",
+      "name": "Studio TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -1543,7 +1543,7 @@
     {
       "candidate": "V1",
       "endpoint": "E07",
-      "name": "Zigbee в коридоре",
+      "name": "Corridor Zigbee",
       "kind": "iot",
       "floor": "upper",
       "riser_id": null,
@@ -1606,7 +1606,7 @@
     {
       "candidate": "V1",
       "endpoint": "E08",
-      "name": "Samsung в коридоре",
+      "name": "Corridor Samsung",
       "kind": "iot",
       "floor": "upper",
       "riser_id": null,
@@ -1669,7 +1669,7 @@
     {
       "candidate": "V1",
       "endpoint": "E09",
-      "name": "Резервная точка в коридоре",
+      "name": "Corridor reserve AP",
       "kind": "reserve",
       "floor": "upper",
       "riser_id": null,
@@ -1732,7 +1732,7 @@
     {
       "candidate": "V1",
       "endpoint": "A1",
-      "name": "Mist AP63 — Дальняя спальня",
+      "name": "Mist AP63 — Rear bedroom",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -1795,7 +1795,7 @@
     {
       "candidate": "V1",
       "endpoint": "A2",
-      "name": "Mist AP63 — Вторая спальня",
+      "name": "Mist AP63 — Middle bedroom",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -1858,7 +1858,7 @@
     {
       "candidate": "V1",
       "endpoint": "A3",
-      "name": "Mist AP63 — Студия",
+      "name": "Mist AP63 — Studio",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -1921,7 +1921,7 @@
     {
       "candidate": "V1",
       "endpoint": "A4",
-      "name": "Mist AP63 — Кухня",
+      "name": "Mist AP63 — Kitchen",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -1984,7 +1984,7 @@
     {
       "candidate": "V1",
       "endpoint": "A5",
-      "name": "Mist AP63 — Зал",
+      "name": "Mist AP63 — Living room",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -2047,7 +2047,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": null,
@@ -2178,7 +2178,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": null,
@@ -2440,7 +2440,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": null,
@@ -2580,7 +2580,7 @@
     {
       "candidate": "V1",
       "endpoint": "C01",
-      "name": "Камера студии · у шкафа",
+      "name": "Studio camera · near wardrobe",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -2643,7 +2643,7 @@
     {
       "candidate": "V1",
       "endpoint": "C02",
-      "name": "Камера дальней спальни · окно во двор",
+      "name": "Rear-bedroom camera · yard window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -2706,7 +2706,7 @@
     {
       "candidate": "V1",
       "endpoint": "C03",
-      "name": "Камера второй спальни · угол у окна",
+      "name": "Middle-bedroom camera · window corner",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -2769,7 +2769,7 @@
     {
       "candidate": "V1",
       "endpoint": "C04",
-      "name": "Камера студии · у окна",
+      "name": "Studio camera · near window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -2832,7 +2832,7 @@
     {
       "candidate": "V1",
       "endpoint": "C05",
-      "name": "Камера столовой · у окна",
+      "name": "Dining-room camera · near window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -2895,7 +2895,7 @@
     {
       "candidate": "V1",
       "endpoint": "C06",
-      "name": "Камера кухни · у вытяжки",
+      "name": "Kitchen camera · near range hood",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -2958,7 +2958,7 @@
     {
       "candidate": "V2",
       "endpoint": "E01",
-      "name": "Розетка между окнами",
+      "name": "Socket between windows",
       "kind": "socket",
       "floor": "upper",
       "riser_id": null,
@@ -3021,7 +3021,7 @@
     {
       "candidate": "V2",
       "endpoint": "E02",
-      "name": "Камера переднего порча",
+      "name": "Front porch camera",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -3089,7 +3089,7 @@
     {
       "candidate": "V2",
       "endpoint": "E03",
-      "name": "Камера окон зала",
+      "name": "Living-room window camera",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -3152,7 +3152,7 @@
     {
       "candidate": "V2",
       "endpoint": "E04",
-      "name": "Телевизор в зале",
+      "name": "Living-room TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -3215,7 +3215,7 @@
     {
       "candidate": "V2",
       "endpoint": "E05",
-      "name": "Телевизор во второй спальне",
+      "name": "Middle-bedroom TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -3278,7 +3278,7 @@
     {
       "candidate": "V2",
       "endpoint": "E06",
-      "name": "Телевизор в студии",
+      "name": "Studio TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -3341,7 +3341,7 @@
     {
       "candidate": "V2",
       "endpoint": "E07",
-      "name": "Zigbee в коридоре",
+      "name": "Corridor Zigbee",
       "kind": "iot",
       "floor": "upper",
       "riser_id": null,
@@ -3404,7 +3404,7 @@
     {
       "candidate": "V2",
       "endpoint": "E08",
-      "name": "Samsung в коридоре",
+      "name": "Corridor Samsung",
       "kind": "iot",
       "floor": "upper",
       "riser_id": null,
@@ -3467,7 +3467,7 @@
     {
       "candidate": "V2",
       "endpoint": "E09",
-      "name": "Резервная точка в коридоре",
+      "name": "Corridor reserve AP",
       "kind": "reserve",
       "floor": "upper",
       "riser_id": null,
@@ -3530,7 +3530,7 @@
     {
       "candidate": "V2",
       "endpoint": "A1",
-      "name": "Mist AP63 — Дальняя спальня",
+      "name": "Mist AP63 — Rear bedroom",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -3593,7 +3593,7 @@
     {
       "candidate": "V2",
       "endpoint": "A2",
-      "name": "Mist AP63 — Вторая спальня",
+      "name": "Mist AP63 — Middle bedroom",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -3656,7 +3656,7 @@
     {
       "candidate": "V2",
       "endpoint": "A3",
-      "name": "Mist AP63 — Студия",
+      "name": "Mist AP63 — Studio",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -3719,7 +3719,7 @@
     {
       "candidate": "V2",
       "endpoint": "A4",
-      "name": "Mist AP63 — Кухня",
+      "name": "Mist AP63 — Kitchen",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -3782,7 +3782,7 @@
     {
       "candidate": "V2",
       "endpoint": "A5",
-      "name": "Mist AP63 — Зал",
+      "name": "Mist AP63 — Living room",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -3845,7 +3845,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": null,
@@ -3976,7 +3976,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": null,
@@ -4238,7 +4238,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": null,
@@ -4378,7 +4378,7 @@
     {
       "candidate": "V2",
       "endpoint": "C01",
-      "name": "Камера студии · у шкафа",
+      "name": "Studio camera · near wardrobe",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4441,7 +4441,7 @@
     {
       "candidate": "V2",
       "endpoint": "C02",
-      "name": "Камера дальней спальни · окно во двор",
+      "name": "Rear-bedroom camera · yard window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4504,7 +4504,7 @@
     {
       "candidate": "V2",
       "endpoint": "C03",
-      "name": "Камера второй спальни · угол у окна",
+      "name": "Middle-bedroom camera · window corner",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4567,7 +4567,7 @@
     {
       "candidate": "V2",
       "endpoint": "C04",
-      "name": "Камера студии · у окна",
+      "name": "Studio camera · near window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4630,7 +4630,7 @@
     {
       "candidate": "V2",
       "endpoint": "C05",
-      "name": "Камера столовой · у окна",
+      "name": "Dining-room camera · near window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4693,7 +4693,7 @@
     {
       "candidate": "V2",
       "endpoint": "C06",
-      "name": "Камера кухни · у вытяжки",
+      "name": "Kitchen camera · near range hood",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4756,7 +4756,7 @@
     {
       "candidate": "V3",
       "endpoint": "E01",
-      "name": "Розетка между окнами",
+      "name": "Socket between windows",
       "kind": "socket",
       "floor": "upper",
       "riser_id": null,
@@ -4819,7 +4819,7 @@
     {
       "candidate": "V3",
       "endpoint": "E02",
-      "name": "Камера переднего порча",
+      "name": "Front porch camera",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4887,7 +4887,7 @@
     {
       "candidate": "V3",
       "endpoint": "E03",
-      "name": "Камера окон зала",
+      "name": "Living-room window camera",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -4950,7 +4950,7 @@
     {
       "candidate": "V3",
       "endpoint": "E04",
-      "name": "Телевизор в зале",
+      "name": "Living-room TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -5013,7 +5013,7 @@
     {
       "candidate": "V3",
       "endpoint": "E05",
-      "name": "Телевизор во второй спальне",
+      "name": "Middle-bedroom TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -5076,7 +5076,7 @@
     {
       "candidate": "V3",
       "endpoint": "E06",
-      "name": "Телевизор в студии",
+      "name": "Studio TV",
       "kind": "tv",
       "floor": "upper",
       "riser_id": null,
@@ -5139,7 +5139,7 @@
     {
       "candidate": "V3",
       "endpoint": "E07",
-      "name": "Zigbee в коридоре",
+      "name": "Corridor Zigbee",
       "kind": "iot",
       "floor": "upper",
       "riser_id": null,
@@ -5202,7 +5202,7 @@
     {
       "candidate": "V3",
       "endpoint": "E08",
-      "name": "Samsung в коридоре",
+      "name": "Corridor Samsung",
       "kind": "iot",
       "floor": "upper",
       "riser_id": null,
@@ -5265,7 +5265,7 @@
     {
       "candidate": "V3",
       "endpoint": "E09",
-      "name": "Резервная точка в коридоре",
+      "name": "Corridor reserve AP",
       "kind": "reserve",
       "floor": "upper",
       "riser_id": null,
@@ -5328,7 +5328,7 @@
     {
       "candidate": "V3",
       "endpoint": "A1",
-      "name": "Mist AP63 — Дальняя спальня",
+      "name": "Mist AP63 — Rear bedroom",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -5391,7 +5391,7 @@
     {
       "candidate": "V3",
       "endpoint": "A2",
-      "name": "Mist AP63 — Вторая спальня",
+      "name": "Mist AP63 — Middle bedroom",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -5454,7 +5454,7 @@
     {
       "candidate": "V3",
       "endpoint": "A3",
-      "name": "Mist AP63 — Студия",
+      "name": "Mist AP63 — Studio",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -5517,7 +5517,7 @@
     {
       "candidate": "V3",
       "endpoint": "A4",
-      "name": "Mist AP63 — Кухня",
+      "name": "Mist AP63 — Kitchen",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -5580,7 +5580,7 @@
     {
       "candidate": "V3",
       "endpoint": "A5",
-      "name": "Mist AP63 — Зал",
+      "name": "Mist AP63 — Living room",
       "kind": "ap",
       "floor": "upper",
       "riser_id": null,
@@ -5643,7 +5643,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": null,
@@ -5774,7 +5774,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": null,
@@ -6036,7 +6036,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": null,
@@ -6176,7 +6176,7 @@
     {
       "candidate": "V3",
       "endpoint": "C01",
-      "name": "Камера студии · у шкафа",
+      "name": "Studio camera · near wardrobe",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -6239,7 +6239,7 @@
     {
       "candidate": "V3",
       "endpoint": "C02",
-      "name": "Камера дальней спальни · окно во двор",
+      "name": "Rear-bedroom camera · yard window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -6302,7 +6302,7 @@
     {
       "candidate": "V3",
       "endpoint": "C03",
-      "name": "Камера второй спальни · угол у окна",
+      "name": "Middle-bedroom camera · window corner",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -6365,7 +6365,7 @@
     {
       "candidate": "V3",
       "endpoint": "C04",
-      "name": "Камера студии · у окна",
+      "name": "Studio camera · near window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -6428,7 +6428,7 @@
     {
       "candidate": "V3",
       "endpoint": "C05",
-      "name": "Камера столовой · у окна",
+      "name": "Dining-room camera · near window",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -6491,7 +6491,7 @@
     {
       "candidate": "V3",
       "endpoint": "C06",
-      "name": "Камера кухни · у вытяжки",
+      "name": "Kitchen camera · near range hood",
       "kind": "camera",
       "floor": "upper",
       "riser_id": null,
@@ -6556,7 +6556,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -6652,7 +6652,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -6793,7 +6793,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -6898,7 +6898,7 @@
     {
       "candidate": "V1",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -7021,7 +7021,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -7117,7 +7117,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -7258,7 +7258,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -7363,7 +7363,7 @@
     {
       "candidate": "V1",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -7951,7 +7951,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GW",
@@ -8056,7 +8056,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE",
@@ -8170,7 +8170,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -8266,7 +8266,7 @@
     {
       "candidate": "V1",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -8380,7 +8380,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -8467,7 +8467,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -8608,7 +8608,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -8713,7 +8713,7 @@
     {
       "candidate": "V2",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -8836,7 +8836,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -8923,7 +8923,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -9064,7 +9064,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -9169,7 +9169,7 @@
     {
       "candidate": "V2",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -9748,7 +9748,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GW",
@@ -9844,7 +9844,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE",
@@ -9958,7 +9958,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -10054,7 +10054,7 @@
     {
       "candidate": "V2",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -10168,7 +10168,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -10255,7 +10255,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -10396,7 +10396,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -10501,7 +10501,7 @@
     {
       "candidate": "V3",
       "endpoint": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -10624,7 +10624,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GW",
@@ -10711,7 +10711,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE",
@@ -10852,7 +10852,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GNE",
@@ -10957,7 +10957,7 @@
     {
       "candidate": "V3",
       "endpoint": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "kind": "iot",
       "floor": "garage",
       "riser_id": "GE-N",
@@ -11536,7 +11536,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GW",
@@ -11632,7 +11632,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE",
@@ -11746,7 +11746,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GNE",
@@ -11842,7 +11842,7 @@
     {
       "candidate": "V3",
       "endpoint": "G04",
-      "name": "Камера гаража → ворота",
+      "name": "Garage camera → gates",
       "kind": "camera",
       "floor": "garage",
       "riser_id": "GE-N",

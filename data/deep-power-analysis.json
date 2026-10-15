@@ -2,11 +2,11 @@
   "schema": "house-fiber-atlas.deep-power-analysis.v1",
   "date": "2026-10-14",
   "source_sha256": {
-    "design.json": "9616f7e980c8f2239dc73101fe64206abb8f903ba4d1b1ae95f0d052129c53cf",
-    "dual-results.json": "9d795702ab3b28533c1ca4a94fe281bc267b55ee8623a4486bb6439e3b4f720f",
-    "dual-power-results.json": "8e2c58830ebd579035c511aed342ecf0290bbd223b27d64218c569557c90353e",
+    "design.json": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
+    "dual-results.json": "a6269ae1cc50ad24b8b3fd870da4155437537e70c2627f5d18dcc39298235593",
+    "dual-power-results.json": "2e9bc2ca962a2935d6663b9f39f0233cb6c4f63828eaf5ca73373d1190f29f55",
     "power-design.json": "a497298d066d7b3ebb705a1c7b63196feeabb96c755b5e3ec45253d072f677a3",
-    "deep-route-analysis.json": "14816083764746a11fd7e14ff927c93cb995d478091ce42540c009277583f3cb"
+    "deep-route-analysis.json": "1e2b201aab8d23cd3b6301f55cd03ac722df8a9f3c64534f343e05c01ec2544d"
   },
   "sources": [
     {
@@ -120,7 +120,7 @@
     {
       "id": "V2",
       "candidate_id": "V2",
-      "name": "Вторая спальня · перегородка у TV",
+      "name": "Middle bedroom · partition near TV",
       "x": 3.37597,
       "y": 1.4,
       "z": 6.9,
@@ -285,7 +285,7 @@
     {
       "id": "V3",
       "candidate_id": "V3",
-      "name": "Студия · перегородка у входа",
+      "name": "Studio · entrance partition",
       "x": 3.37597,
       "y": 1.4,
       "z": 11.45,
@@ -469,7 +469,7 @@
   "unbudgeted_endpoints": [
     {
       "endpoint_id": "E01",
-      "name": "Розетка между окнами",
+      "name": "Socket between windows",
       "switch_id": "V2",
       "group_id": 1,
       "actual_power_w": null,
@@ -477,7 +477,7 @@
     },
     {
       "endpoint_id": "E05",
-      "name": "Телевизор во второй спальне",
+      "name": "Middle-bedroom TV",
       "switch_id": "V2",
       "group_id": 1,
       "actual_power_w": null,
@@ -485,7 +485,7 @@
     },
     {
       "endpoint_id": "E07",
-      "name": "Zigbee в коридоре",
+      "name": "Corridor Zigbee",
       "switch_id": "V2",
       "group_id": 1,
       "actual_power_w": null,
@@ -493,7 +493,7 @@
     },
     {
       "endpoint_id": "E08",
-      "name": "Samsung в коридоре",
+      "name": "Corridor Samsung",
       "switch_id": "V2",
       "group_id": 2,
       "actual_power_w": null,
@@ -501,7 +501,7 @@
     },
     {
       "endpoint_id": "E09",
-      "name": "Резервная точка в коридоре",
+      "name": "Corridor reserve AP",
       "switch_id": "V2",
       "group_id": 2,
       "actual_power_w": null,
@@ -509,7 +509,7 @@
     },
     {
       "endpoint_id": "E04",
-      "name": "Телевизор в зале",
+      "name": "Living-room TV",
       "switch_id": "V3",
       "group_id": 1,
       "actual_power_w": null,
@@ -517,7 +517,7 @@
     },
     {
       "endpoint_id": "E06",
-      "name": "Телевизор в студии",
+      "name": "Studio TV",
       "switch_id": "V3",
       "group_id": 1,
       "actual_power_w": null,
@@ -525,7 +525,7 @@
     },
     {
       "endpoint_id": "G01",
-      "name": "Датчик уровня воды · Ethernet",
+      "name": "Water-level sensor · Ethernet",
       "switch_id": "V3",
       "group_id": 2,
       "actual_power_w": null,
@@ -533,7 +533,7 @@
     },
     {
       "endpoint_id": "G02",
-      "name": "Счётчик Victron · Ethernet",
+      "name": "Victron meter · Ethernet",
       "switch_id": "V3",
       "group_id": 2,
       "actual_power_w": null,

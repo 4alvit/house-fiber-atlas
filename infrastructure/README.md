@@ -1,17 +1,17 @@
-# Репозиторий и Terraform
+# Repository and Terraform
 
-Проект хранится в приватном репозитории [4alvit/house-fiber-atlas](https://github.com/4alvit/house-fiber-atlas).
+The project is stored in the private [4alvit/house-fiber-atlas](https://github.com/4alvit/house-fiber-atlas) repository.
 
-Репозиторий создан Terraform 1.15.7 через существующий проект `terraform-github-4alvit`, по принятому в нём шаблону независимых стеков. Единственный владелец состояния — HCP Terraform `victron-venus/github-house-fiber-atlas-repository`. Локальное исполнение, автоматическое применение выключено.
+The repository was created with Terraform 1.15.7 through the existing `terraform-github-4alvit` project, following its independent-stack pattern. The sole state owner is HCP Terraform `victron-venus/github-house-fiber-atlas-repository`. Execution is local; automatic apply is disabled.
 
-Рабочий корень конфигурации: `/Users/vmedvedev/victron/terraform-github-4alvit/stacks/house-fiber-atlas-repository`.
+The working configuration root is `/Users/vmedvedev/victron/terraform-github-4alvit/stacks/house-fiber-atlas-repository`.
 
-Полный сохранённый план содержал ровно три создания: приватный репозиторий, оповещения об уязвимостях и автоматические security updates Dependabot. Применение: 3 добавлено, 0 изменено, 0 удалено. Полный план после применения: без изменений, `-detailed-exitcode=0`. GitHub API отдельно подтвердил `private=true` и включённые настройки безопасности.
+The full saved plan contained exactly three creations: the private repository, vulnerability alerts and automatic Dependabot security updates. Apply: 3 added, 0 changed, 0 destroyed. The full post-apply plan showed no changes, with `-detailed-exitcode=0`. The GitHub API independently confirmed `private=true` and enabled security settings.
 
-`main.tf.reference` и `provider-lock.hcl.reference` — снимки конфигурации для аудита. Они намеренно не имеют рабочих расширений Terraform: не следует создавать второе состояние или запускать их как новый стек. Вся последующая работа производится в указанном исходном корне с тем же HCP workspace. Каноническое состояние личного аккаунта не изменялось.
+`main.tf.reference` and `provider-lock.hcl.reference` are configuration snapshots for audit. They deliberately do not use active Terraform extensions: do not create a second state or run them as a new stack. All subsequent work belongs in the original root above, with the same HCP workspace. The personal account's canonical state was not changed.
 
-Машиночитаемая квитанция: `provisioning-receipt.json`. Она не содержит токенов, сохранённых планов или состояния. Такие файлы не входят в этот репозиторий.
+Machine-readable receipt: `provisioning-receipt.json`. It contains no tokens, saved plans or state. Such files are excluded from this repository.
 
-Ожидаемое предупреждение: GitHub provider 6.x помечает параметр `organization` как устаревающий. Он оставлен вместе с `owner`, как и в существующих независимых стеках, чтобы переменные окружения не перенаправили операции на другого владельца.
+Expected warning: GitHub provider 6.x marks the `organization` parameter as deprecated. It is retained alongside `owner`, as in the existing independent stacks, so that environment variables cannot redirect operations to another owner.
 
-Конфигурация сохранена коммитом `e3369fd15fef5ed71955bcff03e26dc1f745bc0d` в ветке `codex/house-fiber-atlas-repository`; [draft PR #72](https://github.com/4alvit/terraform-github-4alvit/pull/72). Прямой push в `main` был отклонён правилами обязательных проверок, поэтому публикация сделана через отдельную ветку без обхода правил. Полный локальный `bash scripts/ci.sh` прошёл.
+The configuration was saved in commit `e3369fd15fef5ed71955bcff03e26dc1f745bc0d` on branch `codex/house-fiber-atlas-repository`; [draft PR #72](https://github.com/4alvit/terraform-github-4alvit/pull/72). Direct push to `main` was rejected by required-check rules, so publication used a separate branch without bypassing those rules. The full local `bash scripts/ci.sh` passed.

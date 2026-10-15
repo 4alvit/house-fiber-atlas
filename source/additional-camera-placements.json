@@ -13,9 +13,9 @@
   "cameras": [
     {
       "id": "C01",
-      "name": "Камера студии · у шкафа",
+      "name": "Studio camera · near wardrobe",
       "room": "B3",
-      "user_description": "студия, стена противоположная окну, около шкафа",
+      "user_description": "studio, wall opposite window, near wardrobe",
       "proposed_xyz_m": [
         0.81,
         2.3,
@@ -87,9 +87,9 @@
     },
     {
       "id": "C02",
-      "name": "Камера дальней спальни · окно во двор",
+      "name": "Rear-bedroom camera · yard window",
       "room": "B1",
-      "user_description": "дальняя спальня, середина окна во двор / к шеду",
+      "user_description": "rear bedroom, center of window facing yard / shed",
       "proposed_xyz_m": [
         3.0607,
         2.3,
@@ -155,9 +155,9 @@
     },
     {
       "id": "C03",
-      "name": "Камера второй спальни · угол у окна",
+      "name": "Middle-bedroom camera · window corner",
       "room": "B2",
-      "user_description": "вторая спальня, угол у окна",
+      "user_description": "middle bedroom, window corner",
       "proposed_xyz_m": [
         3.23,
         2.3,
@@ -228,9 +228,9 @@
     },
     {
       "id": "C04",
-      "name": "Камера студии · у окна",
+      "name": "Studio camera · near window",
       "room": "B3",
-      "user_description": "студия, у окна",
+      "user_description": "studio, near window",
       "proposed_xyz_m": [
         1.28,
         2.3,
@@ -311,9 +311,9 @@
     },
     {
       "id": "C05",
-      "name": "Камера столовой · у окна",
+      "name": "Dining-room camera · near window",
       "room": "D",
-      "user_description": "столовая, у окна",
+      "user_description": "dining room, near window",
       "proposed_xyz_m": [
         6.4,
         2.3,
@@ -394,9 +394,9 @@
     },
     {
       "id": "C06",
-      "name": "Камера кухни · у вытяжки",
+      "name": "Kitchen camera · near range hood",
       "room": "K",
-      "user_description": "кухня, у вытяжки",
+      "user_description": "kitchen, near range hood",
       "proposed_xyz_m": [
         6.7,
         2.3,

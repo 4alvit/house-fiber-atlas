@@ -1,67 +1,67 @@
-# Независимая проверка размещения двух домашних свитчей
+# Independent review of the two house-switch locations
 
-Текущие V2/V3 остаются разумным монтажным выбором, но утверждать, что **282 м — минимум по всем стенам**, нельзя. Среди исходных восьми точек они лучшие и по полной геометрии, и по сумме нарезки. Более плотный поиск на сухих внутренних стенах нашёл **275 м**; преимущество составляет только **2,15–2,43 м фактического пути**, а оставшаяся разница возникает из округления каждого кабеля. Новые точки осложняют доступ, удлиняют питание и требуют новой проверки PoE.
+The current V2/V3 locations remain a reasonable installation choice, but **282 m cannot be claimed as the minimum across all walls**. Among the original eight positions, they are best for both full geometry and total cut length. A denser search on dry internal walls found **275 m**; the benefit is only **2.15–2.43 m of actual route length**, with the remaining difference arising from rounding each cable. The new positions complicate access, lengthen the power feeders and require a new PoE check.
 
-Все координаты, кровельные отметки и мебель в этой работе — модель из HA 3d и фотооценки. Проверка не превращает их в натурные размеры. Исходные design/results, скрипты расчёта и работающая сеть не изменены.
+All coordinates, roof elevations and furniture in this analysis come from the HA 3d model and photo-based estimates. This review does not turn them into site measurements. The original design/results, calculation scripts and operating network were not changed.
 
-## Что вычислено независимо
+## What was calculated independently
 
-Скрипт `scripts/deep_route_analysis.py` строит отдельный граф видимости углов чердака и решает его алгоритмом Флойда—Уоршелла. Нижний гаражный периметр и фиксированные хвосты пересчитаны отдельно. Все 192 исходные кандидатные трассы совпали с сохранённой моделью с погрешностью менее 10⁻⁷ м.
+`scripts/deep_route_analysis.py` builds a separate visibility graph of attic corners and solves it using Floyd–Warshall. The lower garage perimeter and fixed tails were recalculated separately. All 192 original candidate routes matched the saved model within less than 10⁻⁷ m.
 
-Назначение 24 линий двум свитчам решается точно: сортировка разностей стоимости для каждого допустимого числа портов. Результаты исходных 28 пар и выбранных новых решений дополнительно проверены динамическим программированием. Для нарезки минимизируется `Σ ceil(1,15 × геометрия + 2)`, для геометрии — сумма самих полных путей. Эти цели различаются.
+Assigning 24 runs to two switches is solved exactly by sorting cost differences for each permitted port count. Results for the original 28 pairs and selected new solutions were additionally checked with dynamic programming. The cut-length objective minimizes `Σ ceil(1.15 × geometry + 2)`; the geometric objective minimizes the sum of the full paths themselves. These objectives differ.
 
-В шести второстепенных парах прямой минимум нарезки экономит 1–2 м по сравнению с геометрическим назначением: V1/V4, V1/V6, V2/V7, V4/V5, V4/V6, V6/V8. Победитель исходного списка **V2/V3,282 м** не меняется. Поэтому прежний расчёт корректен как геометрическая оптимизация с последующим рейтингом по отрезкам, но не как непосредственная оптимизация нарезки каждой пары.
+In six secondary pairs, directly minimizing cut length saves 1–2 m compared with the geometric assignment: V1/V4, V1/V6, V2/V7, V4/V5, V4/V6 and V6/V8. The winner of the original list, **V2/V3, 282 m**, does not change. Thus, the previous calculation is valid as geometric optimization followed by ranking on cut lengths, but not as direct cut-length optimization for every pair.
 
-## Плотный поиск стен
+## Dense wall search
 
-Исследованы семь участков, подтверждённых `floor_upper.py: WALLS` и геометрией комнат: `wall_B1_S_left` между B1/B2, `wall_B2_E` перед D02, сухая задняя стенка ниши `wall_B2_B3`, `wall_B3_E` со стороны столовой после D03, внутренняя часть `wall_B3_S_right` со стороны входа, `wall_living_N_mid`, внутренняя часть `wall_living_N_right`.
+Seven sections were examined, supported by `floor_upper.py: WALLS` and room geometry: `wall_B1_S_left` between B1/B2, `wall_B2_E` before D02, the dry niche back wall `wall_B2_B3`, `wall_B3_E` on the dining-room side after D03, the internal part of `wall_B3_S_right` on the entrance side, `wall_living_N_mid`, and the internal part of `wall_living_N_right`.
 
-Исключены наружные стены, мокрые перегородки и кухонная сторона. По концам каждого простенка оставлено 0,20 м; это фильтр геометрии, а не подтверждённый габарит монтажного отсека. В существующий шкаф попадает только W3; никаких новых «существующих шкафов» не предполагается.
+Exterior walls, wet partitions and the kitchen side were excluded. A 0.20 m margin was left at each end of every wall section; this is a geometry filter, not a verified installation-compartment dimension. Only W3 lies in the existing cupboard; no new “existing cupboards” are assumed.
 
-Первый шаг≤0,10 м дал 112 точек и 6,216 пар. Уточнение всех семи простенков шагом≤0,01 м дало 1018 точек и 517,653 пар. При Y=1,40 м найдены:
+The first pass, with spacing ≤0.10 m, produced 112 points and 6,216 pairs. Refining all seven wall sections to spacing ≤0.01 m produced 1018 points and 517,653 pairs. At Y=1.40 m, the following were found:
 
-- **Свободное назначение,275 м:** B2 X=3,375974;Z=6,438377; B3 X=3,375974;Z=13,232528. По 12 портов; C06 переходит в B2. Геометрия 190,819 м. Оптика при входе через B2:34+18 м. DC:30+37 м. Относительно исходного:−7 м Ethernet,+3 м внутренней оптики,+2 м DC.
-- **Сохранить нынешнее назначение,275 м:** B2 X=3,375974;Z=6,438377; B3 X=3,375974;Z=12,402871. Остаются 11+13 и C06→B3. Геометрия 191,102 м. Оптика через B2:34+17 м. DC:30+36 м. Относительно исходного:−7 м Ethernet,+2 м внутренней оптики,+1 м DC.
-- **Минимум фактической геометрии на сетке:**190,678 м около B2 Z=6,129275/B3 Z=12,992627, но нарезка 281 м. Это наглядно показывает, почему нельзя смешивать две цели.
+- **Free assignment, 275 m:** B2 X=3.375974; Z=6.438377; B3 X=3.375974; Z=13.232528. 12 ports each; C06 moves to B2. Geometry: 190.819 m. Fiber with entry through B2: 34+18 m. DC: 30+37 m. Relative to the original: −7 m Ethernet, +3 m internal fiber, +2 m DC.
+- **Retain the current assignment, 275 m:** B2 X=3.375974; Z=6.438377; B3 X=3.375974; Z=12.402871. The 11+13 allocation and C06→B3 remain. Geometry: 191.102 m. Fiber through B2: 34+17 m. DC: 30+36 m. Relative to the original: −7 m Ethernet, +2 m internal fiber, +1 m DC.
+- **Minimum actual geometry on the grid:** 190.678 m near B2 Z=6.129275/B3 Z=12.992627, but cut length is 281 m. This clearly demonstrates why the two objectives must not be conflated.
 
-Для непрерывного положения на этой ограниченной совокупности стен построена нижняя граница: каждый отрезок покрыт ближайшими точками сетки с радиусом≤0.004998 м, из стоимости каждого назначения вычтен этот радиус, затем точно решена задача распределения. Нижняя граница нарезки **275 м** совпала с найденными 275 м. В рамках именно этих семи отрезков, высоты 1,40 м и текущей модели путей меньшая нарезка не получается. Это не доказательство глобального строительного оптимума дома.
+A lower bound was constructed for continuous positions on this restricted collection of walls: every section is covered by nearby grid points with radius ≤0.004998 m; that radius is subtracted from each assignment cost, and the assignment problem is then solved exactly. The **275 m** cut-length lower bound matched the 275 m solution. Within these specific seven sections, at a height of 1.40 m and under the current route model, a shorter cut total is impossible. This is not proof of the house's global buildable optimum.
 
-Более свободная евклидова модель допускает установку в любой точке прямоугольника над этажом и игнорирует углы чердака. Покрытие 533 ячейками дало только нижнюю границу **266 м** /182,081 м геометрии. Это математический ориентир, не достижимое проектное предложение и не точный минимум свободной модели.
+A less constrained Euclidean model allows installation anywhere in a rectangle above the floor and ignores attic corners. Coverage by 533 cells yielded only a lower bound of **266 m** / 182.081 m of geometry. This is a mathematical reference, not an achievable design proposal or the exact minimum of the unrestricted model.
 
-## Почему 275 м не заменяют монтажное решение автоматически
+## Why 275 m does not automatically replace the installation choice
 
-В инвентаре `office_bed` имеет центр(2,40;12,73), ширину 1,64 м и глубину 2,12 м. Его восточный край околоX3,22 при внутренней стенеX3,314: модель оставляет около 9 см. Обе новые южные точки идут вдоль кровати. Доступ к дверце, выступающий корпус и вентиляция хуже, чем у исходного V3 возле входа; требуется реальная перестановка или проверка доступа. Это оценка по исходной мебели, не замер прохода.
+In the inventory, `office_bed` is centered at (2.40;12.73), with a width of 1.64 m and depth of 2.12 m. Its east edge is approximately X3.22, against an internal wall at X3.314: the model leaves about 9 cm. Both new southern positions lie alongside the bed. Door access, a projecting enclosure and ventilation are worse than at the original V3 near the entrance; actual rearrangement or an access check is needed. This is an assessment from the original furniture model, not a measured clearance.
 
-Новая точка B2 Z6,438 почти совпадает по продольной координате с низкой решёткой `bedroom_wall_vent` Z6,42. Направление скрытого воздуховода неизвестно. Нельзя считать этот отсек пустым по рисунку стены.
+The new B2 position at Z6.438 almost coincides longitudinally with the low `bedroom_wall_vent` grille at Z6.42. The concealed duct direction is unknown. This compartment cannot be assumed empty from a wall drawing.
 
-Только девять проверенных смещений обоих свободных 275-м мест на±10 см уже дают **275–278 м** нарезки при малом изменении геометрии. Номинальные 275 м не следует превращать в сантиметровую монтажную разметку до обмера.
+Just nine tested ±10 cm perturbations of the two freely assigned 275 m positions already produce **275–278 m** of cut length with little change in geometry. The nominal 275 m result should not become centimeter-precise installation marks before site measurements.
 
-## Запас портов и высота
+## Port reserve and height
 
-Требование не менее 0,1,2 или 3 свободных RJ45 на каждом сохраняет исходные 11+13 и 282 м. Не менее 4 свободных требует 12+12: перенос C06 даёт те же 282 м, но изменяет PoE-нагрузку. Не менее 5 невозможно: два 16-портовых устройства оставят только 22 рабочих порта при 24 линиях.
+Requiring at least 0, 1, 2 or 3 spare RJ45 ports per switch preserves the original 11+13 allocation and 282 m. Requiring at least 4 spare ports forces 12+12: moving C06 gives the same 282 m, but changes the PoE load. At least 5 spares is impossible: two 16-port devices would leave only 22 usable ports for 24 runs.
 
-По исходным X/Z проверены общие высоты 1,0–1,8 м с шагом 0,1 и 81 сочетание раздельных высот. При обеих высотах 1,0 м:291 м нарезки;1,4 м:282 м;1,8 м:268 м. V2/V3 остаются победителями восьми исходных точек во всех девяти общих высотах. Подъём обоих подключений на 0,40 м сокращает реальный путь ровно 24×0,40=9,60 м; скачок нарезки 14 м обусловлен индивидуальным округлением. Входная оптика через V2 остаётся 34 м, внутренняя сокращается 15→14 м; округлённые DC остаются 30+35 м.
+At the original X/Z coordinates, common heights of 1.0–1.8 m in 0.1 m steps and 81 combinations of separate heights were tested. With both at 1.0 m: 291 m of cut length; 1.4 m: 282 m; 1.8 m: 268 m. V2/V3 remain the winners among the eight original positions at all nine common heights. Raising both connections by 0.40 m reduces actual route length by exactly 24×0.40=9.60 m; the 14 m cut-length jump is caused by individual rounding. Entry fiber through V2 remains 34 m, internal fiber drops from 15→14 m, and rounded DC lengths remain 30+35 m.
 
-На плотной сетке при высоте 1,8 м найдено 264 м (B2 Z≈5,970;B3 Z≈12,583), но сохраняются вопросы мебели, доступа и распределения мощности. Кабельная цель всегда предпочитает максимальную высоту, потому что все линии сначала поднимаются на чердак. Она не оптимизирует удобство обслуживания, тепло или интерьер.
+On the dense grid at 1.8 m, a 264 m solution was found (B2 Z≈5.970; B3 Z≈12.583), but furniture, access and power-allocation concerns remain. The cable objective always prefers the maximum height because all runs first rise into the attic. It does not optimize serviceability, heat or the interior.
 
-## Неопределённость крыши и гаража
+## Roof and garage uncertainty
 
-Все четыре гаражные линии по-прежнему идут отдельными кабелями через наружный маршрут и R1; действующая венттруба не используется как кабельный канал. Общая добавкаδ к наружному пути добавляет **4δ м геометрии** и **4,6δ м до округления**. Это одинаковая постоянная для каждого назначения, поэтому геометрический выбор свитча и места от неё не зависит.
+All four garage runs still use separate cables along the outdoor route and through R1; the active ventilation pipe is not used as a cable duct. A shared addition δ to the outdoor path adds **4δ m of geometry** and **4.6δ m before rounding**. This is the same constant for every assignment, so it does not affect the geometric choice of switch or position.
 
-Из-за округления нарезка меняется скачками: при+1 м наружного пути исходные 282 м становятся 289 м; при+3 м —297 м; при+5 м —305 м. Для проверенныхδ от−3 до+10 м V2/V3 остаются лучшей исходной парой. Отдельные 25 тестов с перемещением R1 в пределах±0,4 м поX/Z с пересчётом кровельного плеча дали 278–289 м и тот же победитель. Эти тесты не восстанавливают неизвестную форму крыши; натурная наружная трасса важнее экономии нескольких округлённых метров внутри.
+Rounding makes cut length change in steps: with +1 m of outdoor path, the original 282 m becomes 289 m; with +3 m, 297 m; with +5 m, 305 m. V2/V3 remain the best original pair for tested δ values from −3 to +10 m. A separate set of 25 tests moving R1 within ±0.4 m along X/Z and recalculating the roof leg yielded 278–289 m and the same winner. These tests do not recover the unknown roof shape; measuring the actual outdoor route matters more than saving a few rounded meters indoors.
 
-## Куда вводить единственную оптику из шеда
+## Where the single fiber from the shed should enter
 
-Для исходных мест вход через V2 минимизирует шедовый оптический отрезок:34 м. Вход через V3 требует 39 м, то есть **ещё 5 м оптики**, внутренняя линия остаётся 15 м, отдельные DC30+35 м не меняются. Сам по себе минимум оптики не оптимизирует критичность устройств.
+For the original positions, entry through V2 minimizes the shed fiber cut: 34 m. Entry through V3 requires 39 m, or **5 m more fiber**; the internal link stays at 15 m and the independent DC feeders remain 30+35 m. Minimizing fiber alone does not optimize endpoint criticality.
 
-Если корневойV3 остаётся запитан, отказV2 оставляет уV3 доступ к шеду для 13 локальных линий: в том числе всех четырёх гаражных, двух южных AP и шести камер. При корневомV2 его отказ отключает от шеда все 24 линии, включая работающийV3. Симметрично, отказ корневогоV3 при вводе через него отключает от шеда все 24; это не резервирование. Второй оптический кабель остаётся только между домашними свитчами. Приоритет гаража может оправдать дополнительные 5 м оптики, но частоты отказов и критические сервисы не заданы, поэтому вероятностное преимущество не вычисляется.
+If root V3 remains powered, a V2 failure leaves V3 with shed access for its 13 local runs, including all four garage runs, the two southern APs and six cameras. With root V2, its failure disconnects all 24 runs from the shed, including an operating V3. Symmetrically, failure of root V3 when it is the entry switch disconnects all 24 from the shed; this is not redundancy. The second optical cable remains solely between the house switches. Prioritizing the garage can justify the additional 5 m, but failure rates and critical services have not been specified, so no probabilistic advantage is calculated.
 
-## Практический вывод
+## Practical conclusion
 
-Сохранить исходные районы V2/V3 обоснованно: это лучшие места первоначального списка, более удобный доступ и более короткое питание, чем у 275-м альтернатив. Точный выбор отсека и высоты следует делать после осмотра стоек, воздуховода, кровати и дверец. Внутри подтверждённо свободной зоны можно уточнить трассы, но не передвигать оборудование к кровати ради 7 м округлённой меди. Если гараж важнее минимального расхода оптики, ввод вV3 имеет ясную цену 39 вместо 34 м и ясный характер отказов.
+Retaining the original V2/V3 areas is justified: they are the best locations in the original list, offer easier access and use shorter power feeders than the 275 m alternatives. The exact compartment and height should be selected after inspecting studs, the duct, bed and access doors. Routes can be refined within a confirmed clear area, but equipment should not move alongside the bed merely to save 7 m of rounded copper. If the garage matters more than minimum fiber usage, V3 entry has a clear cost of 39 rather than 34 m and clearly defined failure behavior.
 
-При любом переносе повторно проверить электрическую модель с новыми DC и назначением PoE. Приведённые метры не являются одобрением электромонтажа, PoE или теплового режима.
+Any relocation requires the electrical model to be checked again with the new DC lengths and PoE assignment. These lengths do not approve the electrical installation, PoE operation or thermal conditions.
 
-## Воспроизведение и данные
+## Reproduction and data
 
-Запуск: `.venv-atlas/bin/python scripts/deep_route_analysis.py`. Он сохраняет только `data/deep-route-analysis.json`, эту записку и `exports/deep-route-*.csv`. Хеши четырёх исходных файлов проверяются до и после вычислений. В JSON доступны отдельные результаты целей, запаса портов, высоты, стен, материалов, крыши и ввода; CSV содержат значения для повторного анализа. Полные XYZ свободного 275-м варианта сверены по длине с независимой матрицей; фиксированное 11+13 назначение имеет отдельную ведомость.
+Run: `.venv-atlas/bin/python scripts/deep_route_analysis.py`. It writes only `data/deep-route-analysis.json`, this note and `exports/deep-route-*.csv`. Hashes of the four input files are checked before and after calculation. The JSON contains separate results for objectives, port reserve, height, walls, materials, roof and entry; the CSV files contain values for reanalysis. Full XYZ routes for the freely assigned 275 m option were checked against the independent length matrix; the fixed 11+13 assignment has a separate schedule.
