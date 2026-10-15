@@ -28,4 +28,41 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'REQUIRES_PR
 {'id':'V3','name':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_NAME','x':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_X','y':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_Y','z':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_Z','preferred':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_PREFERRED','basis':'furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_EXIT_XZ','house_drop_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_HOUSE_DROP_XZ','waypoints_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_WAYPOINTS_XZ','shed_switch_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_SHED_SWITCH_XZ','shed_switch_above_yard_m':'REQUIRES_PRIVATE_DESIGN_FIBER_SHED_SWITCH_ABOVE_YARD_M','basis':'utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
+d['version']=2
+d['user_confirmed'].update({
+ 'att_input':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_ATT_INPUT',
+ 'fiber_strands_available':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_FIBER_STRANDS_AVAILABLE',
+ 'purchased_lan_optics':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_PURCHASED_LAN_OPTICS',
+ 'shed_equipment':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_SHED_EQUIPMENT'})
+d['fiber'].update({
+ 'calculation_scope':'REQUIRES_PRIVATE_DESIGN_FIBER_CALCULATION_SCOPE',
+ 'strands':[{'id':'A','service':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_1_SERVICE','termination':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_1_TERMINATION','active_ethernet_optics':False},
+            {'id':'B','service':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_2_SERVICE','termination':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_2_TERMINATION','active_ethernet_optics':True}],
+ 'spare_strands':'REQUIRES_PRIVATE_DESIGN_FIBER_SPARE_STRANDS',
+ 'att_feeder_length_m':None,
+ 'att_feeder_basis':'current demarc location and path to shared outdoor duct unknown; field measure separately',
+ 'connector_status':'verify exact types/polish; do not directly mate APC and UPC',
+ 'redundancy':'two services share cable/duct, not redundant paths'})
+d['shed']={
+ 'router':{'name':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_NAME','model':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_MODEL','software':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_SOFTWARE','physical_port_limit_gbps':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_PHYSICAL_PORT_LIMIT_GBPS'},
+ 'gateway_model':None,'synology_model':None,'synology_nic_gbps':None,
+ 'ap':{'id':'A6','model':'REQUIRES_PRIVATE_DESIGN_SHED_AP_MODEL','x':'REQUIRES_PRIVATE_DESIGN_SHED_AP_X','z':'REQUIRES_PRIVATE_DESIGN_SHED_AP_Z','height_above_yard_m':'REQUIRES_PRIVATE_DESIGN_SHED_AP_HEIGHT_ABOVE_YARD_M',
+       'basis':'outside metal cladding if present; coordinates and height unmeasured',
+       'orientation':'reproducible 90-degree housing rotation is an experiment, not verified pure H polarization',
+       'role':'candidate 2.4GHz transmitter for associated ESP32-S3 CSI receiver; not a CSI receiver itself'},
+ 'local_cables':[{'id':'S01','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_1_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_1_TO','length_m':None},
+                 {'id':'S02','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_2_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_2_TO','length_m':None},
+                 {'id':'S03','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_3_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_3_TO','length_m':None},
+                 {'id':'S04','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_4_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_4_TO','length_m':None}],
+ 'local_length_basis':'rack/device layout and penetrations not surveyed; excluded from house copper total'}
+d['sensing']={
+ 'source':'REQUIRES_PRIVATE_DESIGN_SENSING_SOURCE',
+ 'receiver_type':'ESP32-S3, 2.4GHz associated-only, single receive stream, 64 LLTF I/Q pairs',
+ 'receivers':[{'id':'N1','name':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_1_NAME','x':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_1_X','y':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_1_Y','z':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_1_Z'},
+              {'id':'N2','name':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_2_NAME','x':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_2_X','y':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_2_Y','z':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_2_Z'},
+              {'id':'N3','name':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_3_NAME','x':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_3_X','y':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_3_Y','z':'REQUIRES_PRIVATE_DESIGN_SENSING_RECEIVER_3_Z'}],
+ 'geometry_basis':'phase centres/plan offsets approximate',
+ 'new_receiver':'recommended for simultaneous additional link; location to qualify, not installed by this task',
+ 'polarization':'unverified; compare controlled mounting orientations',
+ 'recognition_status':'experimental; no claimed improvement or qualified fall/posture/position detection'}
 (r/'data/design.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
