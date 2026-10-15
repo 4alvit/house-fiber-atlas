@@ -56,7 +56,11 @@ NM-B is for dry indoor sections only. CCA is excluded from permanent PoE runs. S
 
 ![Failure domains](review-figures/20-failure-domains.png)
 
-The number of APs is not the number of independent 2.4 GHz channels. An initial plan can use 20 MHz and spatially separated APs on 1/6/11; check IoT coverage before deciding which additional radios to disable. All transmitters belong in the same interference plan. The private radio inventory remains in the archive. [Mist: non-overlapping channels](https://www.mist.com/documentation/vble-impact-2-4-ghz-wifi/).
+The [saved Mist pages](research/mist-radio-review.md) contain private capture timestamps, radio inventory and channel assignments, retained in the archive. Confirm the room mapping and coverage before disabling radios; the earlier generic three-radio suggestion does not override observed configuration. Other transmitters still need inclusion.
+
+The private AP capture state remains in the archive. LLDP requested/required/allocated values describe negotiation, not measured consumption; the 30 W PSE allowance per AP remains unchanged. See the [radio schedule](exports/mist-radio-schedule.csv) and [source evidence](source/mist-radio-snapshot.json).
+
+![Observed Mist channels](radio-figures/22-mist-radio-snapshot.png)
 
 ## Files and reproduction
 
@@ -75,6 +79,7 @@ The number of APs is not the number of independent 2.4 GHz channels. An initial 
 .venv-atlas/bin/python scripts/calculate_feeder_options.py
 .venv-atlas/bin/python scripts/calculate_decision.py
 .venv-atlas/bin/python scripts/render_deep_review.py
+.venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
 ```
