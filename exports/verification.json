@@ -1,13 +1,13 @@
 {
   "date_local": "2026-10-14",
-  "design_version": 3,
+  "design_version": 4,
   "routes": 54,
   "garage_routes": 12,
   "garage_riser_alternatives": 48,
   "independent_route_cost_checks": "all 54 selected and 48 alternative routes; all optimization grid points",
   "grid_points_checked": 3007,
   "fiber_routes": 3,
-  "figures": 10,
+  "figures": 12,
   "figure_formats": [
     "SVG",
     "PNG"

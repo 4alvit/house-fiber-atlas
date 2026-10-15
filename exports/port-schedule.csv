@@ -1,27 +1,27 @@
-port,endpoint,name,note
-1,A1,Mist AP63 — Дальняя спальня,2.5GbE PoE; validate negotiated mode
-2,A2,Mist AP63 — Вторая спальня,2.5GbE PoE; validate negotiated mode
-3,A3,Mist AP63 — Студия,2.5GbE PoE; validate negotiated mode
-4,A4,Mist AP63 — Кухня,2.5GbE PoE; validate negotiated mode
-5,A5,Mist AP63 — Зал,2.5GbE PoE; validate negotiated mode
-6,E01,Розетка между окнами,PoE only if endpoint supports it
-7,E02,Камера переднего порча,PoE only if endpoint supports it
-8,E03,Камера окон зала,PoE only if endpoint supports it
-9,E04,Телевизор в зале,PoE only if endpoint supports it
-10,E05,Телевизор во второй спальне,PoE only if endpoint supports it
-11,E06,Телевизор в студии,PoE only if endpoint supports it
-12,E07,Zigbee в коридоре,PoE only if endpoint supports it
-13,E08,Samsung в коридоре,PoE only if endpoint supports it
-14,E09,Резервная точка в коридоре,PoE only if endpoint supports it
-15,G01,Датчик уровня воды · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified
-16,G02,Счётчик Victron · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified
-17,G03,Vue3 ESPHome · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified
-18,G04,Камера гаража → ворота,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified
-19,SPARE,Резерв,
-20,SPARE,Резерв,
-21,SPARE,Резерв,
-22,SPARE,Резерв,
-23,SPARE,Резерв,
-24,SPARE,Резерв,
-SFP+1,SHED,Оптика до шеда,Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP
-SFP+2,SPARE,Резерв,
+port,endpoint,name,note,allocation_basis
+1,A1,Mist AP63 — Дальняя спальня,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+2,A2,Mist AP63 — Вторая спальня,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+3,A3,Mist AP63 — Студия,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+4,A4,Mist AP63 — Кухня,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+5,A5,Mist AP63 — Зал,"PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links",Hypothetical 24-port target; NOT actual netPower 16P port assignment
+6,E01,Розетка между окнами,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+7,E02,Камера переднего порча,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+8,E03,Камера окон зала,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+9,E04,Телевизор в зале,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+10,E05,Телевизор во второй спальне,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+11,E06,Телевизор в студии,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+12,E07,Zigbee в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+13,E08,Samsung в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+14,E09,Резервная точка в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+15,G01,Датчик уровня воды · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+16,G02,Счётчик Victron · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+17,G03,Vue3 ESPHome · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+18,G04,Камера гаража → ворота,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+19,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
+20,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
+21,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
+22,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
+23,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
+24,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
+SFP+1,SHED,Оптика до шеда,Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP,Hypothetical target assignment; actual netPower has 2 SFP+ cages
+SFP+2,SPARE,Резерв SFP+,,Hypothetical target assignment; not counted as a copper RJ45 port

@@ -65,6 +65,15 @@
       "order_date": "2025-11-27",
       "confirmed": "Single-mode UPC-to-UPC mechanical adapter",
       "decision": "Changes connector form only; does not convert UPC to APC or Ethernet to PON."
+    },
+    {
+      "id": "SW-HOUSE-01",
+      "category": "switch",
+      "name": "MikroTik netPower 16P (CRS318-16P-2S+OUT)",
+      "url": "https://mikrotik.com/product/netpower_16p",
+      "confirmed": "Home Assistant device registry identifies MikroTik netPower16P, integration mikrotik_router2.3, titleMikrotik1; config entry is enabled. User reports hardware currently powered off.",
+      "unknown": "Battery minimum and actual switch/input/PoE readings under load; registry identification is not a live operational test.",
+      "decision": "Direct56.1V charge ceiling fits high-voltage48–57V input; check low battery/cable losses.16RJ45 means deficit2 for18runs;1GbE per AP; grouped PoE limits require budget verification."
     }
   ]
 }

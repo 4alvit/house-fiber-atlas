@@ -1,6 +1,6 @@
 {
   "date_local": "2026-10-14",
-  "design_version": 3,
+  "design_version": 4,
   "html_browser": "Codex in-app browser, narrow native viewport",
   "default_v1": "245 m copper / 36.9 m LAN fiber route / 20 m longest; 18 rows rendered",
   "switch_to_v3": "226 m copper / 38.8 m LAN fiber route / 20 m longest rendered",
@@ -8,9 +8,12 @@
   "allowance_16_percent_v3": "226 m rounded copper / 39.1 m LAN fiber route / 20 m longest rendered; restored to 15 percent and V1/all lines",
   "layers": "Upper plan draws attic paths to risers; garage draws lower level independently. Four lower routes and grouped panel labels present.",
   "inventory": "Five direct Amazon product links rendered; 305 m OS2 steel armor/UPC, CCA exclusion and unverified 10G pair visible",
-  "power": "House PoE and shed/server backup dependencies; Vue3/Victron not assumed powered by Ethernet; Vue3 native RJ45/config caveat rendered",
+  "power": "V1 56.1V/160W/60C displays54.85V,3.65W,2.92A; 48V displays46.53V with out-of-range warning; switching toV3 updates feeder35m and46.44V; reloaded to defaultV1/54V/120W/60C",
   "browser_console_errors": [],
   "canvas_typescript": "Strict TypeScript passed against installed cursor/canvas SDK; managed/repo copies match",
-  "static_figures": "Figures 02,03,08,10 visually inspected; corrected overlapping direction label in10 and grouped G01–03 label in07",
-  "physical_tests": "Not performed. No network, RuView or electrical configuration changed."
+  "static_figures": "Figures05,06,08 updated;08,11,12 visually inspected this revision;12SVG/PNG pairs parsed and validated",
+  "physical_tests": "Not performed. No network, RuView or electrical configuration changed.",
+  "power_topology": "Two identical netPower16P on direct DC; independent user-confirmed Orion5V->Pi3 branch; exact converter article/input/current pending",
+  "switch_capacity": "16RJ45,18lines,2deficit; hypothetical24-port schedule explicitly separate",
+  "programmatic_ui_checks": "Agent verified144DC scenario values/status flags,3copper variants,18upper plan routes and4garage paths; strict TypeScript passed"
 }

@@ -1,0 +1,4 @@
+candidate,name,route_geometric_m,one_way_design_m,conductor_total_m,route_reference,route_status,battery_anchor_status
+V1,Шкаф студии · сухая задняя стенка,26.827081408162492,33,66,data/results.json:summary/V1/fiber,length proxy for separate electrical installation; not assigned to fiber conduit,provisionally co-located with shed switch; actual battery coordinate unmeasured
+V2,Вторая спальня · перегородка у TV,24.039167553423763,30,60,data/results.json:summary/V2/fiber,length proxy for separate electrical installation; not assigned to fiber conduit,provisionally co-located with shed switch; actual battery coordinate unmeasured
+V3,Студия · перегородка у входа,28.550032425710185,35,70,data/results.json:summary/V3/fiber,length proxy for separate electrical installation; not assigned to fiber conduit,provisionally co-located with shed switch; actual battery coordinate unmeasured

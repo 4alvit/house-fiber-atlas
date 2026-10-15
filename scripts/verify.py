@@ -14,7 +14,7 @@ ends = {e['id']: e for e in d['endpoints']}
 candidates = {c['id']: c for c in d['candidates']}
 risers = {s['id']: s for s in g['risers']}
 garage_ends = [e for e in ends.values() if e['floor'] == 'garage']
-assert d['version'] == r['design_version'] == 3
+assert d['version'] == r['design_version'] == 4
 assert len(d['endpoints']) == len(ends) == 18
 assert len(candidates) == 3 and len(r['cables']) == 54
 assert len(garage_ends) == 4 and len(risers) == 4
@@ -189,7 +189,7 @@ for filename, count in [('cable-schedule.csv',54),('garage-riser-alternatives.cs
         assert len(list(csv.DictReader(f))) == count
 for suffix in ['svg','png']:
     files = list((R/'figures').glob('*.'+suffix))
-    assert len(files) == 10, (suffix,len(files))
+    assert len(files) == 12, (suffix,len(files))
     for path in files:
         if suffix == 'svg':
             ET.parse(path)
@@ -197,7 +197,7 @@ for suffix in ['svg','png']:
             with Image.open(path) as im:
                 im.verify()
 h = (R/'atlas.html').read_text()
-assert h.count('<details>') == 10
+assert h.count('<details>') == 12
 assert not re.search(r'<(?:script|img)[^>]+src=[\"\']https?',h)
 assert 'fetch(' not in h
 for href in re.findall(r'\]\(([^)]+)\)',(R/'README.md').read_text()):
@@ -206,9 +206,9 @@ for href in re.findall(r'\]\(([^)]+)\)',(R/'README.md').read_text()):
 receipt = json.loads((R/'infrastructure/provisioning-receipt.json').read_text())
 assert receipt['repository']['private'] is True
 verification = {
-    'date_local':'2026-10-14','design_version':3,'routes':54,'garage_routes':12,
+    'date_local':'2026-10-14','design_version':4,'routes':54,'garage_routes':12,
     'garage_riser_alternatives':48,'independent_route_cost_checks':'all 54 selected and 48 alternative routes; all optimization grid points',
-    'grid_points_checked':len(r['grid']),'fiber_routes':3,'figures':10,'figure_formats':['SVG','PNG'],
+    'grid_points_checked':len(r['grid']),'fiber_routes':3,'figures':12,'figure_formats':['SVG','PNG'],
     'accounting':'passed','route_containment':'attic paths and garage ceiling perimeter paths passed within assumed geometry; wall transitions checked separately',
     'garage_routing':'four independent cables; best full route among four aligned-wall risers; both perimeter arcs considered',
     'portable_html':'passed, embedded SVG/data, no external requests',

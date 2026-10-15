@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-14T21:21:22.424563</dc:date>
+    <dc:date>2026-10-14T21:32:12.395719</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ L 329.611638 216.235158
 L 329.611638 102.945794
 L 25.111758 102.945794
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 720.087954 216.235158
@@ -43,7 +43,7 @@ L 1207.287762 216.235158
 L 1207.287762 102.945794
 L 720.087954 102.945794
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 870.546719 362.844923
@@ -51,7 +51,7 @@ L 1207.287762 362.844923
 L 1207.287762 259.551679
 L 870.546719 259.551679
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 25.111758 499.458568
@@ -59,7 +59,7 @@ L 329.611638 499.458568
 L 329.611638 329.524522
 L 25.111758 329.524522
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 720.087954 519.450809
@@ -67,7 +67,7 @@ L 974.434913 519.450809
 L 974.434913 389.501244
 L 720.087954 389.501244
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 1010.258428 492.794488
@@ -75,7 +75,7 @@ L 1207.287762 492.794488
 L 1207.287762 422.821645
 L 1010.258428 422.821645
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 1010.258428 602.751812
@@ -83,34 +83,34 @@ L 1207.287762 602.751812
 L 1207.287762 532.778969
 L 1010.258428 532.778969
 z
-" clip-path="url(#pfd168752a2)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pe9f5aee689)" style="fill: #f2f5f5; stroke: #1e3540; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 329.611638 166.254556
 L 720.087954 166.254556
-" clip-path="url(#pfd168752a2)" style="fill: none; stroke: #b56527; stroke-width: 3; stroke-linecap: square"/>
+" clip-path="url(#pe9f5aee689)" style="fill: none; stroke: #b56527; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 329.611638 439.481846
 L 720.087954 439.481846
-" clip-path="url(#pfd168752a2)" style="fill: none; stroke: #007c83; stroke-width: 3; stroke-linecap: square"/>
+" clip-path="url(#pe9f5aee689)" style="fill: none; stroke: #007c83; stroke-width: 3; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 870.546719 322.860442
 L 845.470258 322.860442
 L 845.470258 389.501244
-" clip-path="url(#pfd168752a2)" style="fill: none; stroke: #637980; stroke-width: 1.7; stroke-linecap: square"/>
+" clip-path="url(#pe9f5aee689)" style="fill: none; stroke: #637980; stroke-width: 1.7; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
     <path d="M 974.434913 459.474087
 L 1010.258428 459.474087
-" clip-path="url(#pfd168752a2)" style="fill: none; stroke: #007c83; stroke-width: 1.7; stroke-linecap: square"/>
+" clip-path="url(#pe9f5aee689)" style="fill: none; stroke: #007c83; stroke-width: 1.7; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
     <path d="M 938.611398 519.450809
 L 938.611398 569.431411
 L 1010.258428 569.431411
-" clip-path="url(#pfd168752a2)" style="fill: none; stroke: #007c83; stroke-width: 1.7; stroke-linecap: square"/>
+" clip-path="url(#pe9f5aee689)" style="fill: none; stroke: #007c83; stroke-width: 1.7; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="25.111758" y="62.961312" transform="rotate(-0 25.111758 62.961312)">ДОМ</text>
@@ -156,21 +156,21 @@ L 1029.752537 251.651332
 " style="fill: none; stroke: #637980; stroke-width: 1.7; stroke-linecap: round"/>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="38.008223" y="353.302686" transform="rotate(-0 38.008223 353.302686)">V1 · свитч дома</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="38.008223" y="353.302686" transform="rotate(-0 38.008223 353.302686)">V1 · netPower 16P</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 383.5512)">24 RJ45 + ≥2 SFP+</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 399.970731)">1–5: пять AP63, PoE</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 415.512137)">6–14: девять точек наверху</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 431.512137)">15–18: гараж; 19–24: резерв</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 384.569168)">16×1GbE PoE + 2×10G SFP+</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 399.599637)">Нужно 18 медных подключений</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 415.5512)">Не хватает 2 RJ45</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(38.008223 431.685575)">Питание: DC от батареи шеда</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="732.98442" y="413.279408" transform="rotate(-0 732.98442 413.279408)">Свитч шеда · LAN</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3540" x="732.98442" y="413.279408" transform="rotate(-0 732.98442 413.279408)">netPower 16P · шед</text>
    </g>
    <g id="text_14">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 443.488859)">10G SFP+ к дому</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 459.926359)">PoE / 2.5GbE для A6</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 475.488859)">Порт NAS — по адаптеру</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 460.152922)">A6: PoE / 1GbE</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(732.98442 475.576359)">Второй SFP+: резерв для NAS</text>
    </g>
    <g id="text_15">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007c83" x="523.05862" y="406.161445" transform="rotate(-0 523.05862 406.161445)">ЖИЛА B · 10G BiDi LAN</text>
@@ -206,7 +206,7 @@ L 1029.752537 251.651332
    </g>
    <g id="text_24">
     <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.694109 658.456695)">Куплено: 305 м OS2, LC/UPC–SC/UPC, стальная броня. APC напрямую с UPC не соединять.</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.694109 676.056695)">10G к NAS в одной VLAN проходит через свитчи; интернет и меж-VLAN через ER-4 ограничены его гигабитными портами.</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #1e3540" transform="translate(28.694109 676.056695)">Оба свитча: прямой DC от батареи 36 кВт·ч. Pi 3 — отдельная ветвь через Orion → 5 V; модель Orion уточняется.</text>
    </g>
    <g id="text_25">
     <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: middle" x="616.19976" y="21.637031" transform="rotate(-0 616.19976 21.637031)">Две жилы до шеда · раздельно AT&amp;T PON и 10G Ethernet</text>
@@ -217,7 +217,7 @@ L 1029.752537 251.651332
   </g>
  </g>
  <defs>
-  <clipPath id="pfd168752a2">
+  <clipPath id="pe9f5aee689">
    <rect x="7.2" y="39.637031" width="1217.99952" height="666.408024"/>
   </clipPath>
  </defs>

@@ -1,5 +1,5 @@
 {
-  "design_version": 3,
+  "design_version": 4,
   "assumptions": {
     "attic_cable_y_m": 3.0,
     "switch_y_m": 1.4,

@@ -1,6 +1,6 @@
 {
   "name": "House Fiber Atlas",
-  "version": 3,
+  "version": 4,
   "user_confirmed": {
     "porch": "front entry",
     "five_ap_rooms": [
@@ -26,7 +26,11 @@
     "garage_switch": false,
     "garage_device_grouping": "water-level converter, Victron meter and Vue3 ESPHome at one panel near entrance",
     "garage_camera": "deep in garage, facing vehicle gates",
-    "garage_coordinates": "provisional; entry interpreted as west pedestrian entry, not surveyed"
+    "garage_coordinates": "provisional; entry interpreted as west pedestrian entry, not surveyed",
+    "house_switch_supply": "direct battery DC over copper AWG12 from shed",
+    "battery_charge_upper_v": 56.1,
+    "battery_capacity_kwh": 36,
+    "sunny_day_solar_yield_up_to_kwh": 16
   },
   "parameters": {
     "attic_cable_y_m": 3.0,
@@ -1105,5 +1109,7 @@
         "basis": "Near north/rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Route through GNE aligned wall, not arbitrary vertical through upper room floor."
       }
     ]
-  }
+  },
+  "power_design_reference": "data/power-design.json",
+  "switch_inventory_reference": "data/power-design.json#/switch"
 }

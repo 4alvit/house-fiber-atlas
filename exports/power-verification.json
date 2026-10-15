@@ -1,0 +1,12 @@
+{
+  "schema": "house-fiber-atlas.power-verification.v1",
+  "scenario_rows": 144,
+  "curve_rows": 564,
+  "energy_rows": 12,
+  "voltage_window_rows": 24,
+  "status": "passed",
+  "algebra": "round-trip resistance, Ohm law, terminal power, battery power and loss identities",
+  "energy": "kWh conversion, daily losses and exclusive-load battery energy accounting",
+  "boundaries": "48/57 V inclusive; 58.4 V no-load invalid; high-voltage root, impossible load and ideal wire checked",
+  "limitations": "Engineering scenario only; cable certification, installation protection, battery energy allocation, converter and PoE feasibility remain separate; battery/PV energy units are user-confirmed"
+}

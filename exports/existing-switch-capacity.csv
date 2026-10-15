@@ -1,0 +1,3 @@
+scenario,model,rj45_ports,rj45_speed_gbps,required_copper_lines,unassigned_line_count,spare_rj45_count,sfp_plus_cages,status
+actual_hardware,MikroTik netPower 16P,16,1,18,2,0,2,Two required copper lines cannot be connected simultaneously; endpoint prioritization/hardware expansion not decided
+hypothetical_target,Unselected 24-port switch,24,not selected,18,0,6,2,port-schedule.csv belongs to this target scenario only; not a purchase or actual port map
