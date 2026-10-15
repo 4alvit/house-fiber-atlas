@@ -1,0 +1,6 @@
+* text=auto
+*.csv text eol=lf
+*.png binary
+figures/*.svg linguist-generated=true
+atlas.html linguist-generated=true
+data/results.json linguist-generated=true
