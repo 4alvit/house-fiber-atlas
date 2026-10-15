@@ -18,17 +18,18 @@ with (r/'exports/port-schedule.csv').open('w',newline='') as f:
  assert len({e['id'] for e in ends})==len(d['endpoints']), 'Duplicate or missing endpoint in port schedule.'
  for i,e in enumerate(ends,1):
   note='PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links' if e['kind']=='ap' else 'PoE only if endpoint supports it'
+  if e['id'].startswith('C'):note='Camera endpoint; model, maximum power and PoE compatibility unverified; coordinates provisional'
   if e['id'] in ('G01','G02','G03'):note='Separate cable per device; Ethernet/PoE capability must be verified; private mounting location omitted'
   elif e['id']=='G04':note='Camera endpoint; private viewing direction omitted; exact position/PoE model unverified'
   if e.get('floor')=='garage':note+='; private route and penetration location omitted; use a separate sealed penetration, not an active vent interior'
   w.writerow([i,e['id'],e['name'],note,'Hypothetical 24-port target; NOT actual netPower 16P port assignment'])
- for i in range(len(ends)+1,25):w.writerow([i,'SPARE','Резерв только целевого 24-портового варианта','','Hypothetical 24-port target; actual hardware capacity shortfall is recorded in private inputs'])
+ for i in range(len(ends)+1,25):w.writerow([i,'SPARE','Резерв только целевого 24-портового варианта','','Hypothetical 24-port target; not the actual netPower 16P; see existing-switch-capacity.csv for live-hardware deficit'])
  w.writerow(['SFP+1','SHED','Оптика до шеда','Target 10G BiDi on strand B; complementary SFP+ pair unverified; do not assume a purchased SFP meets this target','Hypothetical target assignment; actual netPower has 2 SFP+ cages'])
  w.writerow(['SFP+2','SPARE','Резерв SFP+','','Hypothetical target assignment; not counted as a copper RJ45 port'])
 with (r/'exports/existing-switch-capacity.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n")
  w.writerow(['scenario','model','rj45_ports','rj45_speed_gbps','required_copper_lines','unassigned_line_count','spare_rj45_count','sfp_plus_cages','status'])
- w.writerow(['actual_hardware',hardware['manufacturer']+' '+hardware['model'],hardware['rj45_ports'],hardware['rj45_speed_gbps'],len(ends),max(0,len(ends)-hardware['rj45_ports']),max(0,hardware['rj45_ports']-len(ends)),hardware['sfp_plus_ports'],'Capacity shortfall recorded in private inputs; endpoint prioritization/hardware expansion not decided'])
+ w.writerow(['single_switch_comparison_hardware',hardware['manufacturer']+' '+hardware['model'],hardware['rj45_ports'],hardware['rj45_speed_gbps'],len(ends),max(0,len(ends)-hardware['rj45_ports']),max(0,hardware['rj45_ports']-len(ends)),hardware['sfp_plus_ports'],f"Single-switch comparison only: {max(0,len(ends)-hardware['rj45_ports'])} required copper lines cannot be connected simultaneously; endpoint prioritization/hardware expansion not decided"])
  w.writerow(['hypothetical_target','Unselected 24-port switch',24,'not selected',len(ends),max(0,len(ends)-24),max(0,24-len(ends)),2,'port-schedule.csv belongs to this target scenario only; not a purchase or actual port map'])
 with (r/'exports/shed-connections.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['connection','from','to','medium','length_m','note'])
@@ -43,3 +44,36 @@ with (r/'exports/sensing-link-geometry.csv').open('w',newline='') as f:
  for node in d['sensing']['receivers']:
   w.writerow([ap['id'],node['id'],round(math.dist([ap['x'],ap_y,ap['z']],[node['x'],node['y'],node['z']]),2),'potential path only; requires actual associated BSSID; NOT measured RF range or coverage'])
 print('Exported room dimensions and port assignments.')
+
+# The actual three-switch topology supersedes the single-switch comparison above.
+if (r/'data/dual-results.json').exists() and (r/'data/dual-power-results.json').exists():
+ dual=json.loads((r/'data/dual-results.json').read_text())
+ dual_power=json.loads((r/'data/dual-power-results.json').read_text())
+ if (r/'data/dual-balanced-power-results.json').exists():
+  balanced=json.loads((r/'data/dual-balanced-alternatives.json').read_text())
+  balanced_power=json.loads((r/'data/dual-balanced-power-results.json').read_text())
+  dual['pairs']+=balanced['scenarios']
+  dual_power['groupings']+=balanced_power['groupings']
+ endpoint_names={e['id']:e['name'] for e in d['endpoints']}
+ with (r/'exports/dual-switch-port-schedule.csv').open('w',newline='') as f:
+  w=csv.writer(f,lineterminator='\n')
+  w.writerow(['plan_id','switch_id','port','poe_group','endpoint','name','power_status','allocation_basis'])
+  for pair in dual['pairs']:
+   for switch in pair['switches']:
+    grouping=next(g for g in dual_power['groupings'] if g['plan_id']==pair['id'] and g['switch_id']==switch['id']);groups=grouping['groups']
+    for group in groups:
+     by_port={p['port']:p for p in group['ports']}
+     for port in range(1 if group['group_id']==1 else 9,9 if group['group_id']==1 else 17):
+      slot=by_port.get(port);eid=slot['endpoint_id'] if slot else 'SPARE'
+      w.writerow([pair['id'],switch['id'],port,group['group_id'],eid,endpoint_names.get(eid,'Резерв RJ45'),slot['power_status'] if slot else 'unused',f"Proposed actual netPower 16P; fixed grouping at AP30W/camera{grouping['design_camera_pse_w']}W PSE reference; NOT configured"])
+    other=next(s['id'] for s in pair['switches'] if s['id']!=switch['id'])
+    w.writerow([pair['id'],switch['id'],'SFP+1','',other,'Внутренняя оптика до '+other,'not PoE','Separate 10G optical link; modules unverified'])
+    entry=switch['id']==pair['shed_uplink']['entry_switch_id']
+    w.writerow([pair['id'],switch['id'],'SFP+2','','SHED' if entry else 'SPARE','Одна оптическая линия в шед' if entry else 'Резерв SFP+','not PoE','10G goal; modules unverified' if entry else 'Unused in proposed topology'])
+ with (r/'exports/dual-switch-capacity.csv').open('w',newline='') as f:
+  w=csv.writer(f,lineterminator='\n')
+  w.writerow(['plan_id','switch_id','model','rj45_ports','rj45_speed_gbps','required_lines','spare_rj45','sfp_plus_used','spare_sfp_plus','status'])
+  for pair in dual['pairs']:
+   for switch in pair['switches']:
+    w.writerow([pair['id'],switch['id'],'MikroTik netPower 16P',16,1,switch['rj45_used'],switch['spare_rj45'],switch['sfp_plus_used'],switch['spare_sfp_plus'],'Capacity fits; full PoE power budget remains unverified'])
+ print('Exported dual-switch port schedules and capacity; single-switch target CSV remains comparison only.')

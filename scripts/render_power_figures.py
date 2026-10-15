@@ -12,6 +12,7 @@ p=r['parameters']
 ACC='#007c83'; BLUE='#416caa'; INK='#1e3540'; MUT='#637980'; ORANGE='#b56527'
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none','savefig.facecolor':'white'})
 def save(fig,name):
+    fig.text(.5,-.025,'СЦЕНАРИЙ СРАВНЕНИЯ: один свитч в доме. Актуальные четыре ветви питания — рисунок 16.',ha='center',fontsize=10,weight='bold',color=ORANGE)
     fig.savefig(R/'figures'/f'{name}.svg',bbox_inches='tight')
     f=R/'figures'/f'{name}.svg'; f.write_text('\n'.join(s.rstrip() for s in f.read_text().splitlines())+'\n')
     fig.savefig(R/'figures'/f'{name}.png',dpi=170,bbox_inches='tight'); plt.close(fig)
@@ -25,11 +26,11 @@ def arrow(a,b,label=None):
     if label:ax.text((a[0]+b[0])/2,(a[1]+b[1])/2+.14,label,ha='center',va='bottom',fontsize=10,color=INK)
 ax.text(0,10.7,'Два свитча и контроллер: три отдельные ветви DC',fontsize=24,weight='bold',color=INK)
 ax.text(0,10.1,'Проектная схема • общая батарея, раздельная защита и обслуживание • 14 октября 2026',fontsize=12,color=MUT)
-box(.1,4.7,3.05,3.2,'LiFePO₄ · private capacity omitted','Частный верхний предел заряда и данные о солнечной выработке исключены.\nНиз рабочего диапазона ещё не указан')
+box(.1,4.7,3.05,3.2,'LiFePO₄ · private capacity omitted','Частные пределы заряда и данные о солнечной выработке исключены')
 arrow((3.23,6.3),(4.05,6.3));ax.plot([4.05,4.05],[2.7,8.5],c=ACC,lw=2)
 box(4.65,7.85,2.6,1.35,'F1 / DC-разъединение','Защита у батареи')
 arrow((4.05,8.5),(4.57,8.5));arrow((7.33,8.5),(11.35,8.5),'Private feeder specification omitted')
-box(11.45,7.35,6.35,2.5,'ДОМ · MikroTik netPower 16P','Высоковольтный вход 48–57 В\n16×1GbE PoE + 2×10G SFP+\nЧастная потребность в портах исключена\nПредел PoE: 1,4 А на каждую группу 8 портов')
+box(11.45,7.35,6.35,2.5,'ДОМ · MikroTik netPower 16P',f"Высоковольтный вход 48–57 В\n16×1GbE PoE + 2×10G SFP+\nДля {p['switch']['required_copper_lines']} линий не хватает {p['switch']['copper_port_deficit']} RJ45\nПредел PoE: 1,4 А на каждую группу 8 портов")
 box(4.65,5.15,2.6,1.35,'F2 / DC-разъединение','Отдельная ветвь')
 arrow((4.05,5.8),(4.57,5.8));arrow((7.33,5.8),(11.35,5.8),'Местная длина не измерена')
 box(11.45,4.8,6.35,2.1,'ШЕД · такой же netPower 16P','Тот же вход 48–57 В и пределы PoE\nНагрузка и короткий фидер считаются отдельно')
