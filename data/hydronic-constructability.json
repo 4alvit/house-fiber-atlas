@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-15",
+  "status": "Conditional water-loop constructability study; no tank purchase, plumbing change or OEM acceptance authorized",
+  "user_priority": "Water-based attic heat recovery is the main concept; two large air ducts through the second floor are impractical for the user",
+  "reference_script_sha256": "fea584ced1029fb2d1cf4b0c903cfc6810efacabff035bff63e3b2c6ffcd7565",
+  "constant_assumptions": {
+    "collector_active_length_m": 100,
+    "nominal_in": "3/4",
+    "parallel_circuits": 2,
+    "common_risers_total_m": 20,
+    "flow_lpm": 2,
+    "environment_c": 45,
+    "external_effective_h_w_m2k": 6,
+    "charge_h": 6,
+    "hold_h": 2,
+    "initial_cold_room_c": 20,
+    "draw_l": 150,
+    "draw_lpm": 8,
+    "immersed_hx_ua_w_k": 600,
+    "active_loss_ua_w_k": 4,
+    "hold_draw_loss_ua_w_k": 2,
+    "pump_w": 20,
+    "controller_w": 2,
+    "marginal_hpwh_cop": 3,
+    "comparison_warning": "UA and losses are deliberately held equal across sizes; no real 50/100/200/300 L product or coil fitting is established"
+  },
+  "buffer_cases": [
+    {
+      "buffer_l": 50,
+      "same_nonpotable_fluid_total_l": 77.37685785156037,
+      "end_charge_buffer_c": 40.4669907228107,
+      "after_hold_buffer_c": 39.09331445055567,
+      "collected_heat_kwh": 2.162132316191948,
+      "useful_potable_heat_kwh": 0.9476819822344625,
+      "average_preheated_draw_c": 25.486429742227628,
+      "buffer_heat_remaining_kwh": 0.14648244222334836,
+      "loop_heat_stranded_at_stop_kwh": 0.645236811216365,
+      "collector_pump_kwh_at_20w": 0.12,
+      "controller_kwh_at_2w_24h": 0.048,
+      "net_electric_saving_kwh_at_cop3": 0.14789399407815418
+    },
+    {
+      "buffer_l": 100,
+      "same_nonpotable_fluid_total_l": 127.37685785156037,
+      "end_charge_buffer_c": 37.408846094600754,
+      "after_hold_buffer_c": 36.81450226167726,
+      "collected_heat_kwh": 2.813237224399578,
+      "useful_potable_heat_kwh": 1.2196219941380957,
+      "average_preheated_draw_c": 27.06077619745094,
+      "buffer_heat_remaining_kwh": 0.7099829455340511,
+      "loop_heat_stranded_at_stop_kwh": 0.5488265711928791,
+      "collector_pump_kwh_at_20w": 0.12,
+      "controller_kwh_at_2w_24h": 0.048,
+      "net_electric_saving_kwh_at_cop3": 0.23854066471269858
+    },
+    {
+      "buffer_l": 200,
+      "same_nonpotable_fluid_total_l": 227.37685785156037,
+      "end_charge_buffer_c": 32.76595336984675,
+      "after_hold_buffer_c": 32.5461466544468,
+      "collected_heat_kwh": 3.517129645921788,
+      "useful_potable_heat_kwh": 1.1316602402993017,
+      "average_preheated_draw_c": 26.551537875433052,
+      "buffer_heat_remaining_kwh": 1.751651551425022,
+      "loop_heat_stranded_at_stop_kwh": 0.40245599150618777,
+      "collector_pump_kwh_at_20w": 0.12,
+      "controller_kwh_at_2w_24h": 0.048,
+      "net_electric_saving_kwh_at_cop3": 0.20922008009976722
+    },
+    {
+      "buffer_l": 300,
+      "same_nonpotable_fluid_total_l": 327.3768578515604,
+      "end_charge_buffer_c": 29.939935976084467,
+      "after_hold_buffer_c": 29.825507948667784,
+      "collected_heat_kwh": 3.878140104707971,
+      "useful_potable_heat_kwh": 0.9572113202182508,
+      "average_preheated_draw_c": 25.541598083842317,
+      "buffer_heat_remaining_kwh": 2.431918187663827,
+      "loop_heat_stranded_at_stop_kwh": 0.3133637318629125,
+      "collector_pump_kwh_at_20w": 0.12,
+      "controller_kwh_at_2w_24h": 0.048,
+      "net_electric_saving_kwh_at_cop3": 0.15107044007275028
+    }
+  ],
+  "best_sampled_buffer_for_this_one_draw_l": 100,
+  "best_is_not_universal_optimum": true,
+  "no_buffer_case": {
+    "topology": "No dedicated buffer; external counterflow double-wall HX in the circulating collector loop, potable side flows on demand",
+    "status": "Separate steady-flow screening only; not buffer_l=0 in the storage simulation",
+    "primary_flow_lpm": 2,
+    "potable_flow_lpm": 8,
+    "hx_ua_w_k_assumed": 600,
+    "hx_effectiveness": 0.970826495801046,
+    "effective_environment_c": 45,
+    "potable_inlet_c": 20,
+    "steady_heat_w": 820.7928572253217,
+    "steady_potable_outlet_c": 21.484946436577548,
+    "potable_draw_l": 150,
+    "draw_duration_h": 0.3125,
+    "steady_heat_during_150l_draw_kwh": 0.256497767882913,
+    "collector_fluid_l": 22.814048209633647,
+    "total_loop_fluid_l": 27.376857851560377,
+    "hypothetical_collector_startup_energy_upper_bound_kwh": 0.6567860292244067,
+    "startup_bound_definition": "Only if all 100 m of collector fluid starts at 45 C while potable water is 20 C; not a modeled transient or guaranteed useful delivery. Indoor risers excluded from this bound.",
+    "when_no_draw": "No sustained useful transfer into the HPWH through a single cold-inlet connection; controls stop the pump after no-demand/temperature checks",
+    "pump_control": "Potable flow proof AND positive source-to-cold-water temperature difference AND independent limits; solar permission alone is insufficient",
+    "not_counted": [
+      "Warm-pipe startup slug",
+      "Pipe/HX heat loss",
+      "Actual UA versus flow",
+      "Flow-switch threshold",
+      "Transport delay",
+      "Actual Rheem mixing response"
+    ]
+  },
+  "recommendation": {
+    "tank_required_l": null,
+    "working_storage_design_case_l": 100,
+    "reason": "100 L is a more compact comparison case and delivers more useful heat than 200 L in the stated 150 L evening draw; actual tank/coil availability and draw timing decide",
+    "draw_only_option": "Simpler first nonpotable prototype or daytime-demand preheat option; cannot be advertised as six hours of stored heat or independent charging of the existing Rheem",
+    "existing_hpwh_store": "No approved external charging/return circuit has been established. Do not repurpose drain, T&P or HydroBoost plumbing",
+    "temperature_direction": "Net charging requires collector hotter than returning water plus exchanger approach and losses. Water already hotter than the effective attic source loses heat to the attic if circulated"
+  },
+  "oem_gate": {
+    "model": "XE50T10HM00U0",
+    "preheated_inlet_acceptance": null,
+    "hydroboost_maximum_cold_branch_inlet_c": null,
+    "approved_external_charging_circuit": null
+  },
+  "sources": [
+    {
+      "title": "Caleffi idronics 29: double-wall coils, compact double-wall plate HX and counterflow effectiveness",
+      "url": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_29_NA_Heat%20exchangers%20in%20hydronic%20and%20plumbing%20systems.pdf"
+    },
+    {
+      "title": "Rheem AP22654 Rev01: factory HydroBoost and connections",
+      "url": "https://files.myrheem.com/webpartners/ProductDocuments/36BBC57C-1B19-46DE-BB8A-386BB40BE2F4.pdf"
+    }
+  ],
+  "validation": {
+    "base_simulation_energy_balance": "passed for all four sizes",
+    "steady_temperature_and_heat_bounds": "passed"
+  }
+}

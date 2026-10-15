@@ -43,7 +43,7 @@ fig, ax = plt.subplots(figsize=(20.5, 17.2))
 ax.set(xlim=(0, 25.5), ylim=(0, 21))
 ax.axis("off")
 ax.text(.7, 20.40, "Three air systems · three separate duct networks", fontsize=25, weight="bold")
-ax.text(.7, 19.82, "Systems 1 and 2 share attic air, but not ducts. Room ventilation has its own outdoor connections and separate core channels.",
+ax.text(.7, 19.82, "System 2 is an unselected comparison: the owner prefers small water pipes. Attic and room ventilation remain in scope.",
         fontsize=12.1, color=MUTED)
 
 # 1: Outdoor ventilation of the attic itself.
@@ -67,8 +67,8 @@ ax.text(1.3, 15.40, "Passive path first. A powered exhaust fan is conditional on
 
 # 2: The separate, closed-to-rooms HPWH process-air route.
 box(ax, .7, 8.10, 24.05, 6.55, color=LINE, fill="#f3f5fa")
-ax.text(1.08, 14.02, "2  ·  HPWH HEAT RECOVERY FROM ATTIC AIR", fontsize=16, weight="bold")
-ax.text(1.08, 13.48, "No intentional net attic exhaust; this is heat extraction, not outdoor ventilation.", fontsize=11.8, color=PROCESS)
+ax.text(1.08, 14.02, "2  ·  HPWH AIR RECOVERY — COMPARISON ONLY", fontsize=16, weight="bold")
+ax.text(1.08, 13.48, "Not selected: large air ducts through the second floor are impractical for this project.", fontsize=11.8, color=PROCESS)
 box(ax, 2.0, 11.98, 4.25, 1.02, "ATTIC PICKUP", color=PROCESS, size=12, weight="bold")
 box(ax, 11.15, 11.98, 4.75, 1.02, "SEPARATE ATTIC RETURN", color=PROCESS, size=11.6, weight="bold")
 ax.text(8.7, 12.49, "Prevent direct\nrecirculation", fontsize=10.6, ha="center", va="center", color=MUTED)

@@ -71,9 +71,11 @@ All five AP63 pages report **Full Power and 25.5 W requested/required/allocated 
 
 The purchased water heater is **Rheem XE50T10HM00U0**, 50 gallons, 120 V plug-in, shared-circuit HydroBoost. The order and delivery emails identify a public product ID that matches the retailer's model listing. The owner plans to install it in the garage below the living room near the upstairs clock and reports no winter freezing. Customer details and raw mail are excluded; [redacted provenance](source/heat-pump-water-heater.json) records the evidence.
 
-**First use and measure the original heat pump, then evaluate paired attic process-air ducts.** The manufacturer's linked manual permits inlet/outlet ducts and attic terminations, but its temperature and room-louver figures conflict with other sections/current specifications. Actual temperatures, airflow, fittings and the correct applicable limits must be resolved. Attic ventilation, the Rheem process-air path and the room ventilation system use three separate duct networks; the first two share the attic air reservoir.
+**The water loop is the primary attic heat-recovery concept.** The owner rules out routing two large air ducts from the garage through the second floor. Use two small insulated PEX risers while the Rheem retains an approved local air arrangement. The paired attic-air option remains a technical comparison, not a recommended construction step. Attic ventilation and the four-room ventilation system remain separate projects. [Owner constraints](source/thermal-design-constraints.json).
 
-The optional water-loop study uses **two 50 m branches of ¾-inch oxygen-barrier PEX**, 2 L/min total and a hypothetical 200 L nonpotable buffer with an immersed listed double-wall potable coil. In one explicit scenario it collects 3.517 kWh, delivers 1.132 kWh to a 150 L draw and saves only 0.209 kWh of electricity after pump/control use at marginal COP 3. Those are model results, not measured daily yields. Preheated inlet compatibility with HydroBoost is unresolved; **do not directly circulate potable tank water through the attic or modify the factory mixer from this study**.
+The primary water-loop study uses **two 50 m branches of ¾-inch oxygen-barrier PEX**, 2 L/min total and a hypothetical 200 L nonpotable buffer (a calculation benchmark, not a selected tank) with an immersed listed double-wall potable coil. In one explicit scenario it collects 3.517 kWh, delivers 1.132 kWh to a 150 L draw and saves only 0.209 kWh of electricity after pump/control use at marginal COP 3. Those are model results, not measured daily yields. Preheated inlet compatibility with HydroBoost is unresolved; **do not directly circulate potable tank water through the attic or modify the factory mixer from this study**.
+
+A separate 50/100/200/300 L comparison favors **100 L as the compact working candidate** for the same 150 L evening draw: 1.220 kWh useful heat and 0.239 kWh net electricity at COP 3. Actual tank/coil selection remains open; 200 L is not a required purchase. A no-buffer heat exchanger only preheats during water use and does not provide independent tank charging. See the [constructability comparison](research/hydronic-constructability-review.md).
 
 The AliExpress ventilator purchase was matched to **“Household Whole House Purific...”**, variant **“1000, Ordinary type”**, ordered September 16, 2024. The technical model and fan curves remain unknown; “1000” is not treated as verified airflow. The recommended starting layout has supply and extract in each of the four rooms: **8 terminals, 51.02 m of hypothetical branches**. Four supplies plus one central extract reduce this to **31.83 m**, but need verified closed-door transfer paths. Both exclude outdoor ducts, unit connections and actual fitting allowances.
 
@@ -82,7 +84,7 @@ The AliExpress ventilator purchase was matched to **“Household Whole House Pur
 - [Rheem ducts and attic ventilation](research/ventilation-heat-recovery.md)
 - [Room ventilation, pressure, transfer and commissioning](research/room-ventilation-design.md)
 - [Lath-and-plaster ceiling opening and installation sequence](research/lath-plaster-duct-installation.md)
-- [Five new mechanical PNG/SVG figures](thermal-figures/), [water-loop XYZ vertices](exports/thermal-route-vertices.csv), [room-duct routes](exports/room-ventilation-routes.csv)
+- [Six mechanical PNG/SVG figures](thermal-figures/), [water-loop XYZ vertices](exports/thermal-route-vertices.csv), [room-duct routes](exports/room-ventilation-routes.csv)
 
 The drawings are coordinated concepts; unit dimensions/ratings, supports, penetrations, ceiling material conditions and field routes must be verified before cutting or installation.
 
@@ -108,12 +110,14 @@ The drawings are coordinated concepts; unit dimensions/ratings, supports, penetr
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
 .venv-atlas/bin/python scripts/analyze_attic_hydronics.py
+.venv-atlas/bin/python scripts/analyze_hydronic_constructability.py
 .venv-atlas/bin/python scripts/analyze_ventilation.py
 .venv-atlas/bin/python scripts/verify_ventilation.py
 .venv-atlas/bin/python scripts/render_thermal_layout.py
 .venv-atlas/bin/python scripts/render_attic_hydronic_figures.py
 .venv-atlas/bin/python scripts/render_room_ventilation_layout.py
 .venv-atlas/bin/python scripts/render_air_circuits.py
+.venv-atlas/bin/python scripts/render_water_options.py
 .venv-atlas/bin/python scripts/build_thermal_study.py
 .venv-atlas/bin/python scripts/verify_thermal_study.py
 ```

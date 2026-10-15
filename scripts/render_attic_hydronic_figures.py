@@ -54,7 +54,7 @@ def arrow(ax, start, end, color, lw=2.2):
 fig, ax = plt.subplots(figsize=(18.4, 13.8))
 ax.set(xlim=(0, 22.3), ylim=(0, 16))
 ax.axis("off")
-ax.text(.65, 15.55, "Attic heat to domestic water: conditional hydronic concept",
+ax.text(.65, 15.55, "Attic heat to domestic water: storage topology",
         fontsize=22, weight="bold")
 ax.text(.65, 14.97, "One closed collection circuit. Potable water stays separated. Schematic, not to scale or approved for construction.",
         fontsize=12, color=MUTED)
@@ -77,7 +77,7 @@ ax.text(4.9, 8.75, "Balance branches; support for expansion.\nKeep tubing expose
 
 box(ax, 13.35, 8.75, 4.8, 4.9, fc="#edf4f5", ec=BLUE)
 ax.text(15.75, 13.10, "DOWNSTAIRS BUFFER", fontsize=13, weight="bold", ha="center")
-ax.text(15.75, 12.48, "200 L nonpotable\nsame fluid as collector", fontsize=12.2,
+ax.text(15.75, 12.48, "200 L reference, size open\nsame nonpotable fluid", fontsize=12.2,
         ha="center", va="center", linespacing=1.4)
 coil_points = [(14.2, 9.28), (14.2, 10.85), (17.3, 10.85), (17.3, 10.50),
                (14.65, 10.50), (14.65, 10.15), (17.3, 10.15), (17.3, 9.8),

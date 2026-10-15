@@ -144,7 +144,7 @@
       ]
     },
     "winter_context": "Owner reports no winter freezing at the planned water-heater location. This does not establish the attic intake minimum or replace model limits.",
-    "route_status": "Two separate ducts via an accessible service route near the water heater; no field route selected. Do not use the active ventilation pipe or cable penetration R1 as a duct."
+    "route_status": "Owner excludes two large ducts through the second floor; retained duct path is a comparison only, with no field route selected. Do not use the active ventilation pipe or cable penetration R1 as a duct."
   },
   "appliance": {
     "manufacturer": "Rheem",
@@ -236,7 +236,7 @@
     {
       "id": "B",
       "name": "Two sealed ducts between attic and HPWH",
-      "status": "preferred heat-harvesting concept, conditional",
+      "status": "comparison only; owner excludes large inter-floor ducts",
       "air_path": [
         "attic pickup",
         "sealed insulated inlet duct",
@@ -265,7 +265,7 @@
     {
       "id": "D",
       "name": "Closed hydronic attic collector with isolated heat exchanger",
-      "status": "secondary concept; see separate hydronic analysis",
+      "status": "primary heat-recovery concept under owner routing constraint; component selection unresolved",
       "air_path": [],
       "intentional_house_attic_air_transfer": false,
       "notes": "No air crossing. Collector, pump, storage, potable-water separation and HPWH inlet compatibility need independent design."
@@ -870,8 +870,8 @@
     "Survey the attic, vents, ceiling leakage, garage separation and actual HPWH location/air path.",
     "For a vented attic, restore balanced low/high passive paths and seal the ceiling before considering powered exhaust.",
     "Verify the existing HPWH baseline and use OEM scheduling where suitable.",
-    "Assess option B with two mostly rigid insulated 8-inch ducts and manufacturer-reviewed temperature/fail-safe control.",
-    "Compare measured heat recovery and cost with the separate hydronic concept; retain roof ventilation and safe AP mounting in either case."
+    "Develop option D with two small insulated hydronic risers; owner excludes large paired air ducts through the second floor.",
+    "Keep option B as a comparison only. Validate storage, potable connection and measured useful heat for option D; retain roof ventilation and safe AP mounting."
   ],
   "constraints": [
     {

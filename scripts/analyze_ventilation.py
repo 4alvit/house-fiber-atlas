@@ -40,9 +40,9 @@ sources = [
 ]
 options = [
     {"id": "A", "name": "Approved existing HPWH airflow plus passive attic improvements", "status": "baseline", "air_path": ["existing approved source space", "HPWH", "existing approved discharge space"], "intentional_house_attic_air_transfer": False, "notes": "Confirm the existing arrangement first; do not assume its room volume or clearances are adequate."},
-    {"id": "B", "name": "Two sealed ducts between attic and HPWH", "status": "preferred heat-harvesting concept, conditional", "air_path": ["attic pickup", "sealed insulated inlet duct", "HPWH", "sealed insulated outlet duct", "separate attic discharge"], "intentional_house_attic_air_transfer": False, "intentional_net_attic_exhaust": False, "notes": "Not attic ventilation. Requires temperature control, low duct resistance, leakage assessment and condensate disposal. Keep discharge away from pickup."},
+    {"id": "B", "name": "Two sealed ducts between attic and HPWH", "status": "comparison only; owner excludes large inter-floor ducts", "air_path": ["attic pickup", "sealed insulated inlet duct", "HPWH", "sealed insulated outlet duct", "separate attic discharge"], "intentional_house_attic_air_transfer": False, "intentional_net_attic_exhaust": False, "notes": "Not attic ventilation. Requires temperature control, low duct resistance, leakage assessment and condensate disposal. Keep discharge away from pickup."},
     {"id": "C", "name": "Attic intake with HPWH exhaust outdoors", "status": "secondary concept requiring pressure design", "air_path": ["outdoor makeup through attic vents", "attic", "HPWH", "outdoor discharge"], "intentional_house_attic_air_transfer": False, "intentional_net_attic_exhaust": True, "notes": "Runs only on water-heating demand; ceiling leakage may supply part of makeup air. Not a guaranteed attic-cooling system."},
-    {"id": "D", "name": "Closed hydronic attic collector with isolated heat exchanger", "status": "secondary concept; see separate hydronic analysis", "air_path": [], "intentional_house_attic_air_transfer": False, "notes": "No air crossing. Collector, pump, storage, potable-water separation and HPWH inlet compatibility need independent design."},
+    {"id": "D", "name": "Closed hydronic attic collector with isolated heat exchanger", "status": "primary heat-recovery concept under owner routing constraint; component selection unresolved", "air_path": [], "intentional_house_attic_air_transfer": False, "notes": "No air crossing. Collector, pump, storage, potable-water separation and HPWH inlet compatibility need independent design."},
     {"id": "E", "name": "One duct between attic/outdoors and occupied room via HPWH", "status": "not recommended as the default", "intentional_house_attic_air_transfer": True, "notes": "Creates a pressure and air-quality coupling. A manufacturer-supported exhaust-only fitting does not demonstrate whole-house energy benefit."},
 ]
 air_examples = [{"airflow_cfm": flow, "temperature_difference_k": dt,
@@ -117,7 +117,7 @@ data = {
         "anchor_status": "Owner places the water heater in the garage in front of the upstairs clock position. Candidate X5.83/Z16.10 uses an assumed +0.57 m Z offset from the photo-estimated clock; it is not a site measurement and supersedes the generic fixture anchor.",
         "clock_reference": {"source": "../home-floorplan-3d/inventories/unit778.json", "object_id": "living_clock", "position_xyz_m": [5.83, 1.77, 15.53], "status": "Photo estimate; position and dimensions not measured.", "assumed_water_heater_offset_xz_m": [0, 0.57]},
         "winter_context": "Owner reports no winter freezing at the planned water-heater location. This does not establish the attic intake minimum or replace model limits.",
-        "route_status": "Two separate ducts via an accessible service route near the water heater; no field route selected. Do not use the active ventilation pipe or cable penetration R1 as a duct."
+        "route_status": "Owner excludes two large ducts through the second floor; retained duct path is a comparison only, with no field route selected. Do not use the active ventilation pipe or cable penetration R1 as a duct."
     },
     "appliance": {
         "manufacturer": "Rheem", "model": "XE50T10HM00U0", "model_status": "purchase identified by parent from order evidence and product ID 317100789; nameplate confirmation still useful",
@@ -175,8 +175,8 @@ data = {
         "Survey the attic, vents, ceiling leakage, garage separation and actual HPWH location/air path.",
         "For a vented attic, restore balanced low/high passive paths and seal the ceiling before considering powered exhaust.",
         "Verify the existing HPWH baseline and use OEM scheduling where suitable.",
-        "Assess option B with two mostly rigid insulated 8-inch ducts and manufacturer-reviewed temperature/fail-safe control.",
-        "Compare measured heat recovery and cost with the separate hydronic concept; retain roof ventilation and safe AP mounting in either case."
+        "Develop option D with two small insulated hydronic risers; owner excludes large paired air ducts through the second floor.",
+        "Keep option B as a comparison only. Validate storage, potable connection and measured useful heat for option D; retain roof ventilation and safe AP mounting."
     ],
     "constraints": [
         {"id": "passive-first", "source_ids": ["PNNL-FAN", "PNNL-NFA"], "text": "Powered exhaust can draw conditioned air through ceiling leaks and worsen combustion draft. First establish whether the attic is vented or unvented."},

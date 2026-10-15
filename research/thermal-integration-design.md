@@ -5,12 +5,12 @@ Revision 15 October 2026. This extends the network atlas; the V2/V3 locations, f
 ## The decision
 
 1. **Install and measure the purchased Rheem first, using its approved original configuration.** The purchase is XE50T10HM00U0, 50-gallon 120 V plug-in, shared-circuit HydroBoost. Use supported scheduling to favor solar production while preserving hot-water service and the manufacturer's operating requirements. Do not repeatedly interrupt compressor power with a generic smart plug.
-2. **For attic heat recovery, evaluate two sealed process-air ducts to that heater before installing a hydronic collector.** Its exact linked manual allows inlet/outlet ducting and illustrates attic terminations. A paired attic supply/return avoids intentional net exhaust from the attic, but still requires suitable inlet and housing temperatures, low resistance, proper condensate disposal and sealed garage penetrations. This is heat harvesting, not outdoor-air ventilation of the attic.
-3. **Keep the proposed PEX system as a conditional alternative.** It needs a separate nonpotable buffer, a listed potable isolation heat exchanger, protection and independent controls. A long potable loop through the attic is not the selected design. The relatively small modeled electrical saving does not yet justify the extra apparatus.
+2. **Use the hydronic collector as the primary attic heat-recovery concept.** The owner explicitly prefers two small water pipes because routing large air ducts through the occupied second floor is impractical. Retain the Rheem's approved local air arrangement. Two insulated nominal 3/4-inch PEX risers, plus sensor wiring, connect the garage and attic; their penetrations, insulation envelope and support still need field verification.
+3. **Resolve the water-side storage and connection before procurement.** The studied arrangement uses a separate nonpotable buffer, a listed potable isolation heat exchanger, protection and independent controls. The 200 L buffer is a reference calculation, not a selected or purchased product. A long potable loop through the attic is not the selected design. Paired HPWH air ducts are retained only as a comparison and are not a prerequisite for the water project.
 4. **For the four-room ventilator, start with eight terminals: one supply and one extract per room.** This is the more direct solution for closed-bedroom/studio doors and acoustic privacy. The five-terminal alternative saves approximately 19.18 m of modeled branches, but needs real, quiet transfer paths; their ducts/openings are not included in that saving. Unit capability and mounting remain unverified.
 5. **Treat attic ventilation separately.** Air-seal the ceiling boundary, inspect low/high passive vent paths and maintain baffles before selecting any powered attic exhaust. Do not use room ventilation or the water heater as an uncontrolled replacement for an attic pressure/ventilation design.
 
-The [interactive study](../thermal-study.html) contains the scenario selectors and five mechanical figures. The [network atlas](../atlas.html#radio) contains the selected Mist mapping.
+The [interactive study](../thermal-study.html) contains the scenario selectors and six mechanical figures. The [network atlas](../atlas.html#radio) contains the selected Mist mapping.
 
 ## What the purchase evidence establishes
 
@@ -20,6 +20,12 @@ The AliExpress order of September 16, 2024 contains **“Household Whole House P
 
 The water heater is planned in the garage under the living room, in front of the upstairs clock. The clock is photo-estimated at X5.83/Z15.53 m in the original model. For drawing only, the heater anchor is X5.83/Z16.10, with an assumed 0.57 m forward offset and garage floor Y−2.86. The owner reports no winter freezing; the drawings do not infer a measured minimum temperature from that statement.
 
+## A more compact storage candidate
+
+A new 50 / 100 / 200 / 300 L comparison makes **100 L the working compact candidate**, not a selected or purchased tank. With the same 100 m collector, 45°C source, six-hour charge, two-hour hold and 150 L evening draw, it delivers **1.220 kWh** and nets **0.239 kWh** of avoided electricity at COP 3 after pump/controls, compared with 1.132 / 0.209 kWh for 200 L. The larger tank retains more heat for later use. Equal hypothetical coil UA and heat-loss coefficients are held across all sizes; real products and draw patterns can change the ordering. The original 200 L benchmark is retained below, explicitly labeled.
+
+A no-buffer double-wall heat exchanger is smaller, but only preheats during a draw while a useful temperature difference is available. It cannot charge the existing Rheem between draws through its single cold inlet. Sending hot tank water through an attic cooler than that water would reject heat, not collect it. No approved external tank-charging connection has been established. See the [constructability comparison](hydronic-constructability-review.md).
+
 ## Thermal sizing and its practical meaning
 
 The reference collector is **100 m of nominal ¾-inch oxygen-barrier PEX in two parallel 50 m branches**, with **2 L/min total**, about 1 L/min per branch. It has about 6.98 m² of exterior tube area and contains about 22.81 L in the active pipe. Including 20 m of common pipe gives about 27.38 L. With the 200 L buffer, the model shares roughly 227 L of the same nonpotable fluid.
@@ -28,7 +34,7 @@ At assumed effective air/radiation heat transfer of 6 W/(m²·K), 45°C surround
 
 In the defined six-hour charge, two-hour hold and 150 L draw example, **3.517 kWh is collected**, but only **1.132 kWh reaches that draw**. Another **1.752 kWh remains in the buffer**. At marginal heat-pump COP 3, avoided electricity minus a 20 W pump and 2 W controls is only **0.209 kWh**. This is one water-use scenario, not a daily forecast or annual return. The report varies transfer coefficient, tube length, flow, storage and heat-exchanger performance. [Equations, assumptions, limits and primary sources](attic-hydronic-review.md).
 
-The drawing provides two 50 m angular route templates. Sweep radii, obstacle avoidance and actual supports will alter them. Planning material is **57 m per branch**, plus **26 m for the common supply/return pair**, about **140 m of stock**. Active geometry is 100 m plus approximately 19.67 m common pipe. Spare/cut allowances are not counted as active collection; installed extra tails must be added to volume and loss calculations. No field-cut authorization is implied by these numbers.
+The drawing provides two 50 m angular route templates. Sweep radii, obstacle avoidance and actual supports will alter them. Planning material is **57 m per branch**, plus **26 m for the common supply/return pair**, about **140 m of stock**. Active geometry is 100 m plus approximately 19.75 m common pipe. Spare/cut allowances are not counted as active collection; installed extra tails must be added to volume and loss calculations. No field-cut authorization is implied by these numbers.
 
 ## Conditional hydronic connection and control
 
@@ -44,6 +50,15 @@ Use a dedicated local differential controller with a collector temperature senso
 
 The pump's supply must match its selected nameplate. A 12/24 V pump needs a suitable converter from the **51.8–56.1 V** battery range and branch protection; a mains pump uses a rated AC source. **The Rheem is a 120 V AC appliance, not a direct-battery DC load.** The AliExpress unit's voltage and frequency remain unknown. None of these loads is silently added to the existing netPower or Orion 5 V wiring. Account for their measured continuous and startup demand in the shed/inverter energy budget.
 
+## Installing the primary water route
+
+1. Inspect the garage-to-attic path at the living/dining partition near the clock. The modeled route offsets about 0.67 m from the heater service point to the partition, rises an assumed 4.86 m, then runs about 4.34 m to the attic manifold. This totals **9.88 m each way / 19.75 m for both pipes**, with 26 m planning stock. A wall in the model is not proof of a continuous empty bay; locate blocking, wiring and structural members before opening it.
+2. Choose the actual PEX system, insulation and supports. Nominal 3/4-inch CTS tube has approximately 22.23 mm bare outside diameter in the reference product; insulation, sleeves and seals require a larger envelope. Do not turn that diameter into a blind drill size. Use a verified penetration detail for the actual wall/floor and garage separation.
+3. Fit accessible manifold supports and route two continuous 50 m attic circuits with manufacturer-compliant sweeping bends. Keep the active collector exposed to attic air and radiation; insulate the common risers. Allow thermal movement, protect against UV/abrasion and keep water joints away from switches and APs. The angular plan is a routing template, not a demand for sharp elbows.
+4. Install the selected buffer, pump and protective equipment downstairs on verified support. Keep the potable coil isolated until its compatible Rheem connection is established. Include the final design's fill/purge, air management, expansion, relief and service arrangement; neither a closed valve nor a stopped pump may isolate heated fluid from required protection.
+5. Test the installed tubing, fittings and coil according to their actual manufacturers' procedures before concealment. Fill and purge the two branches separately, balance them, check every joint and verify measured flow. No test pressure or compressed-air procedure is invented here. Test sensor failure, leak stop, flow failure and high-limit behavior with the independent controller.
+6. Make the approved potable connection only after its temperature limits and HydroBoost arrangement are settled. Log source/return and buffer temperatures, actual flow, water draws and pump energy; retain access until the circuit has passed its operating and leak checks. Use actual lengths and component pressure drops to replace the model's allowances.
+
 ## Air ducts and ceiling work
 
 The two-room-layout comparison contains about **51.02 m** of modeled branches for eight terminals and **31.83 m** for four supplies plus one central extract. These exclude outdoor ducts, manifolds/unit tails, actual fittings, insulation space and alternative-layout transfer ducts. Their service-zone reference is near the studio/corridor end; it is not evidence that the large unit fits or tolerates attic heat.
@@ -55,8 +70,8 @@ The owner identifies lath-and-plaster ceilings in all these rooms; corridor and 
 ## Procurement worksheet and release conditions
 
 - **Room ventilation:** existing unit; four supply and four extract boots/diffusers; supply/extract distribution fittings, accessible balancing dampers and acoustic treatment; two outdoor terminals; sealed insulated ducts and independent supports; the model's required electrical supply, drain and controls. Quantities/types of fittings and actual diameters follow the surveyed route and fan duty. Cutout sizes follow the chosen boot, not nominal duct diameter.
-- **Rheem process air:** manufacturer-compatible inlet/outlet adapters, two insulated low-resistance ducts and permitted terminal fittings; temperature measurement, verified safe operating logic and accessible condensate service. The illustrative 8-inch/12 m comparison does not release a purchase length or diameter for the room system.
-- **Optional water collector:** approximately 140 m planning stock as above; two-branch manifolds, one rated pump, the hypothetical 200 L pressure-rated buffer/immersed potable coil assembly, expansion/relief/fill/purge/balancing and isolation components; local controller, sensors, flow proof and leak detection. Equipment sizes and product compatibility are unresolved.
+- **Rheem process air:** retain a suitable approved local garage air arrangement and accessible condensate service. Do not procure attic air ducts for the primary design. The illustrative 8-inch/12 m comparison is not a construction instruction or a room-ventilation specification.
+- **Primary water collector concept:** approximately 140 m planning stock as above; two-branch manifolds, one rated pump, the hypothetical 200 L pressure-rated buffer/immersed potable coil assembly, expansion/relief/fill/purge/balancing and isolation components; local controller, sensors, flow proof and leak detection. Equipment sizes and product compatibility are unresolved.
 - **Before ceiling openings:** identify the AliExpress model/manual; establish material/hidden-service conditions; approve support and rated-penetration details; choose boots and measure unobstructed openings; settle the air duty and unit location.
 - **Before potable integration:** obtain the acceptable HydroBoost preheat arrangement; select the listed buffer/coil, verify all temperatures/pressures and floor support, calculate expansion and protection, and update actual route/volume/head.
 

@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-10-15",
+  "source": "Owner statement in this project conversation",
+  "primary_attic_heat_recovery": "closed hydronic PEX collector",
+  "excluded_from_primary_scope": "Large paired air ducts from garage through the second floor to attic",
+  "reason": "Owner considers routing two large ducts through the occupied second floor too difficult and explicitly prefers the water loop.",
+  "rheem_location": "Planned in garage below living room, in front of upstairs clock region",
+  "room_ventilation_still_in_scope": true,
+  "attic_ventilation_still_in_scope": true,
+  "buffer_volume_selected_l": null,
+  "buffer_volume_note": "200 L is the existing screening benchmark, not an owner-approved or procured buffer. Select using draw profile, space, component ratings and sensitivity analysis.",
+  "potable_connection_status": "Manufacturer-compatible preheat arrangement remains unresolved; existing factory HydroBoost and T&P remain intact.",
+  "compact_buffer_working_case_l": 100,
+  "compact_case_status": "Comparison and equipment-search starting point only; no tank or coil selected"
+}

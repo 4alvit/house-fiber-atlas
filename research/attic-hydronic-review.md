@@ -4,11 +4,17 @@ Date: 15 October 2026. This is a conditional engineering concept and reproducibl
 
 ## Decision
 
-The idea is thermodynamically possible, but bare PEX in attic air is a modest collector. It should not be sized as though every square metre of roof were a solar panel. The best first step is to operate the already purchased heat-pump water heater during useful solar-production hours, within its permitted controls and the household's hot-water requirements. Investigate the manufacturer-permitted air-duct option next. Add hydronic collection only if measurements demonstrate enough additional useful heat to justify a second store, plumbing, maintenance and leak exposure.
+The water loop is the primary attic heat-recovery concept because the owner considers large air ducts through the second floor impractical. Bare PEX in attic air remains a modest collector; changing the construction priority does not change the calculated heat yield. Install the Rheem in an approved local air arrangement, use its supported controls, and develop two small insulated hydronic risers. The paired attic-air option is only a comparison. Measure useful heat and auxiliary energy when commissioning the water system; the 200 L buffer below is a benchmark, not an approved purchase.
 
 For a concrete hydronic trial, use **100 m of exposed 3/4-inch oxygen-barrier PEX, divided into two balanced 50 m parallel circuits, at approximately 2 L/min total**. Keep the common supply and return insulated. A preliminary 200 L nonpotable buffer belongs downstairs, with its floor support and access checked. A listed potable heat exchanger must separate that fluid from domestic water. These are calculation inputs, not selected products or final cutting instructions.
 
 The reference calculation gives **827 W initially**, with a 45°C effective attic environment and 20°C collector inlet. It falls to **331 W at a 35°C inlet**. A six-hour constant-temperature scenario collects 3.52 kWh, but a later 150 L draw receives only 1.13 kWh through the assumed heat exchanger. At marginal HPWH COP 3, after a 20 W collection pump and 2 W controller, the corresponding electricity saving is approximately **0.21 kWh for that scenario**, not 3.52 kWh. Remaining stored heat can serve later draws; it cannot be counted as already delivered.
+
+## A more compact storage candidate
+
+A new 50 / 100 / 200 / 300 L comparison makes **100 L the working compact candidate**, not a selected or purchased tank. With the same 100 m collector, 45°C source, six-hour charge, two-hour hold and 150 L evening draw, it delivers **1.220 kWh** and nets **0.239 kWh** of avoided electricity at COP 3 after pump/controls, compared with 1.132 / 0.209 kWh for 200 L. The larger tank retains more heat for later use. Equal hypothetical coil UA and heat-loss coefficients are held across all sizes; real products and draw patterns can change the ordering. The original 200 L benchmark is retained below, explicitly labeled.
+
+A no-buffer double-wall heat exchanger is smaller, but only preheats during a draw while a useful temperature difference is available. It cannot charge the existing Rheem between draws through its single cold inlet. Sending hot tank water through an attic cooler than that water would reject heat, not collect it. No approved external tank-charging connection has been established. See the [constructability comparison](hydronic-constructability-review.md).
 
 ## The actual water heater changes the connection decision
 

@@ -27,8 +27,13 @@
     ],
     [
       5.83,
+      -1.8599999999999999,
+      15.426660465116282
+    ],
+    [
+      5.83,
       3.0,
-      16.1
+      15.426660465116282
     ],
     [
       4.2,
@@ -36,8 +41,44 @@
       11.4
     ]
   ],
-  "common_one_way_geometry_m": 9.834625614053785,
-  "common_pair_geometry_m": 19.66925122810757,
+  "common_route_mode": "garage_offset_to_candidate_living_dining_partition_riser",
+  "common_one_way_components_m": {
+    "garage_offset_m": 0.6733395348837199,
+    "partition_rise_m": 4.859999999999999,
+    "attic_path_m": 4.344064283747476
+  },
+  "partition_riser_candidate": {
+    "base_xyz_m": [
+      5.83,
+      -1.8599999999999999,
+      15.426660465116282
+    ],
+    "attic_xyz_m": [
+      5.83,
+      3.0,
+      15.426660465116282
+    ],
+    "wall_centerline_z_m": 15.426660465116282,
+    "wall_plan_faces_z_m": [
+      15.35932093023256,
+      15.494000000000002
+    ],
+    "clock_reference": {
+      "source": "../home-floorplan-3d/inventories/unit778.json",
+      "id": "living_clock",
+      "position_m": {
+        "x": 5.83,
+        "y": 1.77,
+        "z": 15.53
+      },
+      "notes": "Photo estimate; object identity confidence: high; size/placement not measured. Evidence: P01, P04, P05. North wall, east of the dining passage. Screen geometry only; no live time or connectivity inferred."
+    },
+    "basis": "Midpoint between the modeled dining front face and living rear face, east of passage A02, near the photo-estimated living-room clock.",
+    "status": "Candidate partition route only; cavity width, continuity, obstructions, structural members and permitted penetrations are unverified.",
+    "installation_requirement": "Inspect from above and below; select a permitted cavity or designed enclosure without arbitrary drilling or notching. Relocate and recalculate if unavailable."
+  },
+  "common_one_way_geometry_m": 9.877403818631194,
+  "common_pair_geometry_m": 19.754807637262388,
   "common_pair_planning_cut_m": 26,
   "loops": [
     {
@@ -274,20 +315,22 @@
   ],
   "collector_angular_centerline_total_m": 100.0,
   "collector_planning_cut_total_m": 114,
-  "reference_model_note": "Thermal reference uses exactly 100 m active plus 20 m insulated common pipe. Geometry is approximately 100 m plus 19.67 m. Cut allowances are spare stock; if installed, include their volume/loss in the revised model.",
+  "reference_model_note": "Thermal reference uses exactly 100 m active plus 20 m insulated common pipe. Geometry is approximately 100 m plus 19.75 m via the candidate partition riser. Cut allowances are spare stock; if installed, include their volume/loss in the revised model.",
   "installation_constraints": [
     "Determine ceiling joists, roof members, wiring and HVAC before fixing a route; never drill or notch trusses from this drawing.",
+    "The living/dining partition near the clock is a candidate riser, not a verified open cavity. Its plan thickness is not usable pipe space; inspect the complete garage-to-attic path and maintain required separation.",
     "Each circuit has two distinct connections at M; coincident drawn endpoints are schematic, not a tee short circuit.",
     "Use continuous rated oxygen-barrier tubing, compatible manifolds and swept bends meeting its exact minimum radius; no sharp field corners.",
     "Maintain service access to APs and future ventilation ducts; separate water from energized equipment and place no joints over it.",
     "Attic pipe must exchange heat with air, not be buried in insulation; shade/protect tubing from UV and hot flues.",
     "Manifold requires a reachable supporting frame, leak detection and a containment/drain strategy; no hidden joints in the ceiling.",
-    "A roughly 200 L buffer belongs downstairs on verified support, never on the ceiling joists by default.",
+    "Any selected buffer belongs downstairs on verified support, never on ceiling joists by default; 100 L is the compact candidate, 200 L only the benchmark.",
     "The paired water lines and sensor cable need an approved sealed penetration through any garage fire separation."
   ],
   "source_sha256": {
     "source/architecture.json": "59757c0b150fd62b3fb19f35a90baae2e6e5d139cc1e9314112c410f5ee2051c",
     "data/design.json": "9f13a7c710910f30fcfe61901928607527a827bfdb896471390ed4acf8eae6f2",
-    "data/mist-placement-analysis.json": "34d6f24111dd840808055fc43f83d694d930fa2c822883c847e0b7312f6f0ecd"
+    "data/mist-placement-analysis.json": "34d6f24111dd840808055fc43f83d694d930fa2c822883c847e0b7312f6f0ecd",
+    "../home-floorplan-3d/inventories/unit778.json": "0280718cd2642f7eb330224b6d6c40d6b6f6151958e5e6086f23ea8f6d0fa9b8"
   }
 }

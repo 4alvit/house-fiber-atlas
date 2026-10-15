@@ -5,12 +5,14 @@
   "room_routes": 13,
   "source_sha256": {
     "data/attic-hydronic-analysis.json": "e639ec13d992aa67da376d74aa84705310ed8d4702338d980c966859d3fe0516",
-    "data/thermal-layout.json": "c46f2db3da746f41e50a45c6fd0d64f2347dea3b3673baba29103d6db5c1556c",
+    "data/thermal-layout.json": "2bdf089fb509224d58ac3be10187096c1cfbd1f56fdf1c7fddcf708825fd0052",
     "data/room-ventilation-layout.json": "551c1bc9d7fe0a710cbd7dbd1e97e5000caf201621091fc86c00ce6993ff2dde",
-    "data/ventilation-heat-recovery.json": "6c131e8750aa87144887117e77265dbac7e43777249f1111b41bda2340b15774",
+    "data/ventilation-heat-recovery.json": "133466ae9425b5bcf4813eda9c7d72465e7f8f7ad3df7c8d7f0a519c0f7b848c",
     "source/heat-pump-water-heater.json": "29a6b3065731516f9157dd82f821ada205b5849e8db5d4a501530e69ca518ecf",
     "source/room-ventilator.json": "a509d959487ee353f4748babccd4398da9da8a9550ee6c6a5c5da326530c4651",
-    "thermal-study.html": "fc4c94c679bd272a706a9677436b9afe78d8933cfcef0fc6bae713cf6ed35242",
-    "thermal-study.canvas.tsx": "78d13c1ac621f00c40fafe9f0a7646e49b5205a116885ae56d485878d6108d22"
+    "source/thermal-design-constraints.json": "741a38b2f9508d8ca29ac2c6c10c24cc12bcc27ce193129f8d33c442ea9ae068",
+    "data/hydronic-constructability.json": "b7f4f7df1f34f2a59a94ecc217784eb96dd4335d9e5075491f3b725ac62a7a1c",
+    "thermal-study.html": "9675d2ec26d8b7129dbc15fb5066c6a29bb9ed327364f57d5df8d6c81a5e8b4f",
+    "thermal-study.canvas.tsx": "cd923d266b2117fc9ddd2fb93d9685bea1916bd959e3bc177311320e4a06b85d"
   }
 }
