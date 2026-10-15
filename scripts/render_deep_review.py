@@ -1,4 +1,4 @@
-"""Export four readable, source-driven figures for the independent review."""
+"""Export five readable, source-driven figures for the independent review."""
 import json
 from pathlib import Path
 import matplotlib
@@ -43,7 +43,7 @@ ax.annotate('R1: 4 линии\nиз гаража',(3.9,11.1),xytext=(15,20),text
 ax.legend(loc='lower left',fontsize=9);ax.set_title('Комнатные ниши; кабели через чердак',weight='bold')
 ax=fig.add_subplot(gs[1]);ax.axis('off')
 ax.text(0,1,'Выбрано: V2 + V3, ввод из шеда в V3',weight='bold',fontsize=19,color=INK,va='top')
-ax.text(0,.93,'282 м Ethernet · 24 линии · 11 + 13 портов\n39 м оптика шед → V3 · 15 м отдельная V3 ↔ V2\n30 м DC к V2 · 35 м DC к V3 — две независимые ветки',fontsize=14,linespacing=1.7,va='top',color=INK)
+ax.text(0,.93,'282 м Ethernet · 24 линии · 11 + 13 портов\n39 м оптика шед → V3 · 15 м отдельная V3 ↔ V2\nAWG10: 30 м к V2 · 35 м к V3 — две независимые ветки',fontsize=14,linespacing=1.7,va='top',color=INK)
 for x,label in [(.02,'ШЕД'),(.39,'V3 · СТУДИЯ'),(.76,'V2 · СПАЛЬНЯ')]:
     ax.add_patch(Rectangle((x,.67),.22,.075,facecolor=LIGHT,edgecolor=MUT))
     ax.text(x+.11,.708,label,ha='center',va='center',weight='bold',fontsize=10)
@@ -54,8 +54,8 @@ ax.text(0,.575,'При обрыве внутренней оптики или о�
 ax.text(0,.455,'Места — ориентиры для обследования',weight='bold',fontsize=13,color=INK)
 ax.text(0,.42,'V2: X 3,376 · Z 6,90 · Y 1,40 м — спальня, у TV.\nV3: X 3,376 · Z 11,45 · Y 1,40 м — студия, у входа.\nНужен доступ из комнаты и теплоотвод. Глубина корпуса 78 мм\nне включает разъёмы, кабельные изгибы и монтаж.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
 ax.text(0,.265,'Электрический допуск ещё не закрыт',weight='bold',fontsize=13,color=ORANGE)
-ax.text(0,.23,'AWG12 при 51,8 В чувствителен к внутренним потерям PSE.\nПри условном падении 0,5 В, 60°C и 10 Вт на камеру:\nV3 выдаёт 50,025 В — всего 0,025 В над границей Type 2.\nПоказаны варианты большего сечения без преобразования.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
-ax.text(0,.065,'Источник: финальное решение и независимые расчёты, 14.10.2026.\nВсе метры включают проектные запасы; реальные трассы не обмерены.',fontsize=9,color=MUT,va='top')
+ax.text(0,.23,'Выбран одиночный AWG10 на полярность каждого фидера.\nПри условном падении 0,5 В, 60°C и 10 Вт на камеру:\nV3 выдаёт 50,488 В — запас 0,488 В до границы Type 2.\nДвойная медь рассчитана отдельно; параллель не принята.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
+ax.text(0,.065,'Источник: финальное решение и расчёт AWG10, 15.10.2026.\nВсе метры включают проектные запасы; реальные трассы не обмерены.',fontsize=9,color=MUT,va='top')
 fig.suptitle('House Fiber Atlas · решение после независимой проверки',fontsize=22,weight='bold',color=INK)
 save(fig,'17-final-layout-and-topology')
 
@@ -125,4 +125,29 @@ for ax,root in zip(axs,['V2','V3']):
 fig.suptitle('Корень V3 сохраняет гараж при отказе V2 или внутренней оптики',fontsize=19,weight='bold',color=INK)
 fig.supxlabel('Источник: deep-network-review. Считается физический путь при исправных остальных элементах; DHCP/VLAN/HA/запись требуют отдельной проверки.',fontsize=9)
 save(fig,'20-failure-domains')
-print('Rendered four independent-review figures (PNG/SVG).')
+# Current AWG10 revision: separate the selected conductor from hypothetical parallel.
+F=json.loads((R/'data/feeder-options.json').read_text())
+fig,axs=plt.subplots(2,2,figsize=(15,10),layout='constrained')
+options=['awg12','awg10','awg8','parallel_awg10']; labels=['AWG12','AWG10\nвыбран','AWG8','2×AWG10\nидеальная параллель']
+ax=axs[0,0]
+for drop,color,offset in [(.5,TEAL,-.18),(1,ORANGE,.18)]:
+    vals=[next(x['pse_voltage_v'] for x in F['reference'] if x['switch_id']=='V3' and x['option_id']==o and x['pse_drop_scenario_v']==drop) for o in options]
+    bars=ax.bar([i+offset for i in range(4)],vals,.36,label=f'Падение PSE {drop:g} В',color=color)
+    ax.bar_label(bars,fmt='%.3f',padding=3,fontsize=9)
+ax.axhline(50,color=INK,ls='--',lw=1)
+ax.set(xticks=range(4),xticklabels=labels,ylim=(49.3,51.3),xlabel='Медные жилы на полярность',ylabel='Напряжение PSE V3, В',title='35 м до студии: запас до границы 50 В');ax.legend(fontsize=9)
+ax=axs[0,1]
+for o,color in [('awg10',TEAL),('parallel_awg10',INK)]:
+    rows=sorted([x for x in F['scenarios'] if x['option_id']==o and x['switch_id']=='V3' and x['source_voltage_v']==51.8 and x['conductor_temperature_c']==60 and x['camera_pse_scenario_w']==10],key=lambda x:x['pse_drop_scenario_v'])
+    ax.plot([x['pse_drop_scenario_v'] for x in rows],[x['pse_voltage_v'] for x in rows],marker='o',color=color,label='AWG10' if o=='awg10' else '2×AWG10, идеальная модель')
+ax.axhline(50,color=ORANGE,ls='--');ax.set(xlabel='Предполагаемое падение внутри PSE, В',ylabel='Напряжение PSE V3, В',title='Неизмеренное падение меняет результат');ax.legend(fontsize=9);ax.grid(alpha=.2)
+ax=axs[1,0];vals=[sum(x['feeder_loss_w'] for x in F['reference'] if x['option_id']==o and x['pse_drop_scenario_v']==.5) for o in options]
+bars=ax.bar(labels,vals,color=[MUT,TEAL,MUT,INK]);ax.bar_label(bars,fmt='%.2f Вт',padding=4)
+ax.set(xlabel='Вариант для каждого из двух фидеров',ylabel='Суммарные потери фидеров, Вт',ylim=(0,8),title='Две ветки 30 + 35 м: потери меди и контактов')
+ax=axs[1,1];ax.axis('off')
+ax.text(0,1,'Решение: две отдельные пары AWG10',weight='bold',fontsize=14,va='top',color=INK)
+ax.text(0,.9,'51,8 В батарея; жила 60°C; AP 30 Вт; камера 10 Вт.\n21 Вт на свитч; контакты каждой петли 0,02 Ом.\nСлева внизу: падение PSE 0,5 В. Все числа — модель.\n\nИдеальные 2×AWG10 делят сопротивление меди,\nно НЕ общих контактов. Экономия от батареи: ~2 Вт.\nГрупповой предел 1,4 А PoE остаётся.\n\nВторой комплект: ещё 65 м кабеля, как резерв\nс изолированными концами. Параллель не принята.\nОбрыв целой параллельной ветви вернёт AWG10-режим.\nРеальные нагрузки, защита и окончания ещё проверяются.',fontsize=11.5,va='top',linespacing=1.55,color=INK)
+fig.suptitle('AWG10 и двойная медь · расчёт 15.10.2026',fontsize=21,weight='bold',color=INK)
+fig.supxlabel('Источник: feeder-options.json, Southwire SPEC10028 и модель netPower. Нагрузка неполная; монтаж параллели не подтверждён.',fontsize=10)
+save(fig,'21-awg10-feeders')
+print('Rendered five independent-review figures (PNG/SVG).')

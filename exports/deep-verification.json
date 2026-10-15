@@ -16,7 +16,9 @@
     "corridor_scenarios": 16,
     "conversion_comparison": 36
   },
-  "new_figure_pairs": 4,
+  "new_figure_pairs": 5,
+  "current_feeder_scenario_count": 864,
+  "selected_conductor": "AWG10, one per polarity",
   "checks": [
     "input hashes",
     "nested and flattened topology agree",
@@ -24,12 +26,15 @@
     "port assignment and SFP roles",
     "failure partitions and garage priority",
     "electrical reference and power conservation",
+    "AWG10 selected with separate feeders",
+    "864 unique conductor scenarios",
+    "new gauge results agree with earlier independent comparison",
     "embedded HTML/Canvas data agree",
     "local HTML links exist"
   ],
   "sha256": {
-    "data/final-decision.json": "f1436484656edb73ecd7c168908be7afafd452255a9ae5c135b28d0e26eb45c0",
-    "atlas.html": "7265069bfb25ba627476b6854da59ca570b82515a7b329f2d5378f9736ca1e22",
-    "house-fiber-atlas.canvas.tsx": "0c601e0b6c75198a3f19f2c57a367df3d0a91c590dbf5a1e082a69457c958c7b"
+    "data/final-decision.json": "d19c56039aebd430dfa6c9e17b409a2e36cda38845b838e3485757467d428e33",
+    "atlas.html": "8a43d03e8a3f07ac3e3371be9c383cc63c5ccbbcf43877f19301e60f1c764672",
+    "house-fiber-atlas.canvas.tsx": "42d46c8e257f5c7c4c5f4d259e791a1aa4d1eb988846bbacfd1109078739490a"
   }
 }

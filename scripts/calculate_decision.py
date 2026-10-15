@@ -49,10 +49,10 @@ def main():
     set_root(closet, selected['shed_uplink'])
     decision = {
         'schema': 'house-fiber-atlas.final-decision.v1',
-        'date': '2026-10-14',
+        'date': '2026-10-15',
         'source_sha256': {name: hashlib.sha256((R / name).read_bytes()).hexdigest() for name in [
             'data/dual-results.json', 'data/dual-balanced-alternatives.json', 'data/deep-route-analysis.json', 'data/deep-power-analysis.json',
-            'data/deep-network-review.json', 'source/camera-registry-evidence.json']},
+            'data/deep-network-review.json', 'source/camera-registry-evidence.json', 'data/feeder-options.json']},
         'selected': selected,
         'refined_comparison': refined,
         'closet_comparison': closet,
@@ -61,9 +61,12 @@ def main():
                      'lan_link_target_gbps': 10, 'actual_10g_module_verified': False},
         'camera_strategy': 'New native Ethernet/PoE cameras, as confirmed by owner. Actual models and peak power unknown.',
         'battery': {'min_v': 51.8, 'max_v': 56.1, 'nominal_energy_kwh': 36, 'sunny_day_yield_up_to_kwh': 16},
-        'power_decision': {'direct_dc_retained': True, 'awg12_installation_approved': False,
-                           'reason': 'At the confirmed battery minimum, feeder and internal PSE losses can exhaust the 802.3at voltage margin. Full endpoint budget is incomplete.',
-                           'next_choice': 'Measure maximum endpoint demand and internal PSE drop. Compare larger copper cross-section before adding a regulator; 48 V regulation is not suitable for the assumed Type 2 supply.'},
+        'power_decision': {'direct_dc_retained': True, 'selected_conductor_awg': 10,
+                           'conductors_per_polarity': 1, 'owner_confirmed': True,
+                           'full_installation_approved': False, 'live_parallel_awg10_approved': False,
+                           'reason': 'Owner selected available copper AWG10. Separate feeder to each house switch. Full endpoint budget and internal PSE drop are unmeasured.',
+                           'optional_duplicate': 'An isolated spare cable per switch; not a connected parallel feeder or automatic redundancy.',
+                           'next_choice': 'Measure peak load, loop resistance and internal PSE drop; specify cable jacket, DC protection and rated AWG10-to-device transitions.'},
         'construction': {'height_m': 1.4, 'height_is_assumed': True, 'wall_cavities_verified': False,
                          'switch_size_mm': [303, 212, 78],
                          'mounting': 'Accessible ventilated room-side compartment; do not bury in gypsum or attic insulation.'},
@@ -73,6 +76,9 @@ def main():
                                'cut_bound_m': routes['dense_wall_search']['continuous_model_bounds']['cut_lower_bound_m']},
         'energy_scope': 'All quoted power totals cover only the two house switches, the selected model loads and their feeders. Shed switch, Pi, routers, NAS and unknown loads are excluded.'
     }
+    for feeder in selected['dc_feeders']:
+        feeder.update(conductor_awg=10, conductors_per_polarity=1, material='copper',
+                      cable_jacket_verified=False, duplicate_cable_role='optional isolated spare')
     (R / 'data/final-decision.json').write_text(json.dumps(decision, ensure_ascii=False, indent=2) + '\n')
     ends = {e['id']: e for e in dual['endpoints']}
     export('final-cable-schedule.csv', [dict(endpoint=c['endpoint'], name=ends[c['endpoint']]['name'],
@@ -81,7 +87,8 @@ def main():
         geometric_m=selected['shed_uplink']['geometric_m'], scope='LAN strand route; separate AT&T service strand not metrically complete'),
         dict(link='V3_V2', cut_m=selected['inter_switch_fiber']['cut_m'], geometric_m=selected['inter_switch_fiber']['geometric_m'], scope='Independent indoor cable')])
     export('final-dc-schedule.csv', [dict(switch=c['switch_id'], one_way_m=c['one_way_design_m'],
-        conductor_sum_m=c['conductor_total_m'], reference_awg=12, electrically_approved=False) for c in selected['dc_feeders']])
+        conductor_sum_m=c['conductor_total_m'], selected_awg=10, conductors_per_polarity=1,
+        electrically_approved=False) for c in selected['dc_feeders']])
     portrows = []
     for sw in power['switches']:
         slots = {x['port']: (g['group_id'], x['endpoint_id']) for g in sw['groups'] for x in g['ports']}

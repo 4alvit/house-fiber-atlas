@@ -1,13 +1,14 @@
 {
   "schema": "house-fiber-atlas.final-decision.v1",
-  "date": "2026-10-14",
+  "date": "2026-10-15",
   "source_sha256": {
     "data/dual-results.json": "9d795702ab3b28533c1ca4a94fe281bc267b55ee8623a4486bb6439e3b4f720f",
     "data/dual-balanced-alternatives.json": "2262c87480b458344538cf96d7888288613357b93439eb0208e1fa56272873f3",
     "data/deep-route-analysis.json": "14816083764746a11fd7e14ff927c93cb995d478091ce42540c009277583f3cb",
     "data/deep-power-analysis.json": "89ea490eb00de34dd203b2fc85931acd9717795b75e0a4758f215af7c8a00fa6",
     "data/deep-network-review.json": "49f1f909ba2b4298806e1c32ed8b1b92884f79b0c7465ff32d4c513a2803de23",
-    "source/camera-registry-evidence.json": "704b4abf1d535fffd829269b9b3184d44ef5e965ae02de08899fa57fdd17186e"
+    "source/camera-registry-evidence.json": "704b4abf1d535fffd829269b9b3184d44ef5e965ae02de08899fa57fdd17186e",
+    "data/feeder-options.json": "0af1959a02b6ce776373baf3765092c2400d749af770bc2dad937ed35416bcfd"
   },
   "selected": {
     "id": "D1_V2_V3_ROOT_V3",
@@ -2180,7 +2181,12 @@
           ]
         ],
         "independent": true,
-        "route_status": "Separate power-installation length proxy; battery provisionally at shed switch; not assigned to fiber conduit"
+        "route_status": "Separate power-installation length proxy; battery provisionally at shed switch; not assigned to fiber conduit",
+        "conductor_awg": 10,
+        "conductors_per_polarity": 1,
+        "material": "copper",
+        "cable_jacket_verified": false,
+        "duplicate_cable_role": "optional isolated spare"
       },
       {
         "switch_id": "V3",
@@ -2240,7 +2246,12 @@
           ]
         ],
         "independent": true,
-        "route_status": "Separate power-installation length proxy; battery provisionally at shed switch; not assigned to fiber conduit"
+        "route_status": "Separate power-installation length proxy; battery provisionally at shed switch; not assigned to fiber conduit",
+        "conductor_awg": 10,
+        "conductors_per_polarity": 1,
+        "material": "copper",
+        "cable_jacket_verified": false,
+        "duplicate_cable_role": "optional isolated spare"
       }
     ],
     "entry_switch_id": "V3",
@@ -5780,9 +5791,14 @@
   },
   "power_decision": {
     "direct_dc_retained": true,
-    "awg12_installation_approved": false,
-    "reason": "At the confirmed battery minimum, feeder and internal PSE losses can exhaust the 802.3at voltage margin. Full endpoint budget is incomplete.",
-    "next_choice": "Measure maximum endpoint demand and internal PSE drop. Compare larger copper cross-section before adding a regulator; 48 V regulation is not suitable for the assumed Type 2 supply."
+    "selected_conductor_awg": 10,
+    "conductors_per_polarity": 1,
+    "owner_confirmed": true,
+    "full_installation_approved": false,
+    "live_parallel_awg10_approved": false,
+    "reason": "Owner selected available copper AWG10. Separate feeder to each house switch. Full endpoint budget and internal PSE drop are unmeasured.",
+    "optional_duplicate": "An isolated spare cable per switch; not a connected parallel feeder or automatic redundancy.",
+    "next_choice": "Measure peak load, loop resistance and internal PSE drop; specify cable jacket, DC protection and rated AWG10-to-device transitions."
   },
   "construction": {
     "height_m": 1.4,
