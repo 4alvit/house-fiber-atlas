@@ -83,6 +83,32 @@ radio_check=read('exports/mist-radio-verification.json')
 assert radio_check['source_sha256']==hashlib.sha256((R/'source/mist-radio-snapshot.json').read_bytes()).hexdigest()
 assert len(list(csv.DictReader((R/'exports/mist-radio-schedule.csv').open())))==10
 assert all((R/f'radio-figures/22-mist-radio-snapshot.{ext}').exists() for ext in ['svg','png'])
+placement=read('data/mist-placement-analysis.json')
+for key,value in embedded['radio_placement'].items():assert value==placement[key],key
+for name,digest in placement['source_sha256'].items():
+    assert hashlib.sha256((R/name).read_bytes()).hexdigest()==digest,name
+assert embedded['radio_placement']['selected']['assignment']=='REQUIRES_PRIVATE_DEEP_PROPOSED_RADIO_MAPPING'
+assert placement['search']['assignments']==120 and len(placement['candidates'])==120
+assert len({tuple(sorted(x['assignment'].items())) for x in placement['candidates']})==120
+assert all(placement['checks'].values())
+assert len(list(csv.DictReader((R/'exports/mist-placement-candidates.csv').open())))==120
+assert radio_check['proposed_mapping']==placement['selected']['assignment']
+assert radio_check['placement_analysis_sha256']==hashlib.sha256((R/'data/mist-placement-analysis.json').read_bytes()).hexdigest()
+assert all(ap['design_endpoint_id'] is None for ap in radio['access_points']), 'Observed source must not become a proposed mapping'
+endpoints={x['id']:x for x in read('data/design.json')['endpoints']}
+radios={x['ap_name']:x for x in radio['access_points']}
+for row in placement['selected_room_schedule']:
+    ap=radios[row['ap']];end=endpoints[row['endpoint']]
+    assert row['xyz_m']==[end[k] for k in ['x','y','z']]
+    assert row['channel_24']==ap['radio24']['primary_channel']
+    assert row['primary_5']==ap['radio5']['primary_channel'] and row['bonded_5_channels']==ap['radio5']['bonded_20mhz_channels']
+    assert q['endpoint_assignment'][row['endpoint']] in 'REQUIRES_PRIVATE_DEEP_ALLOWED_SWITCH_IDS'
+assert all((R/f'radio-figures/23-mist-placement-analysis.{ext}').exists() for ext in ['svg','png'])
+proposal_rows=re.search(r'<tbody id="mistPlacementRows">(.*?)</tbody>',html,re.S).group(1)
+assert proposal_rows.count('<tr>')==5
+assert 'Proposed room assignment' in html and 'not an observed mapping' in html
+assert '__PLACEMENT_' not in html
+
 assert embedded['schedule'][0]['cut']==q['cables'][0]['cut_m']
 assert 'fetch(' not in html and '<script src=' not in html
 canvas=(R/'house-fiber-atlas.canvas.tsx').read_text()
@@ -104,9 +130,9 @@ dc=sum(v for k,v in counts.items() if k!='conversion_comparison')
 assert dc==452 and counts['conversion_comparison']==36
 report={'schema':'house-fiber-atlas.deep-verification.v1','status':'passed','engineering_design_not_commissioned':True,
     'routes':28,'ethernet_lines':24,'port_rows':36,'dc_scenario_count':dc,'conversion_scenario_count':36,
-    'failure_scenario_count':16,'power_counts':counts,'new_figure_pairs':5,'current_feeder_scenario_count':864,'selected_conductor':'REQUIRES_PRIVATE_DEEP_CONDUCTOR_DESCRIPTION',
+    'failure_scenario_count':16,'power_counts':counts,'new_figure_pairs':5,'current_feeder_scenario_count':864,'mist_placement_assignments':120,'mist_proposed_room_count':5,'selected_conductor':'REQUIRES_PRIVATE_DEEP_CONDUCTOR_DESCRIPTION',
     'checks':['input hashes','nested and flattened topology agree','cable XYZ lengths and cut formulas','port assignment and SFP roles',
-              'failure partitions and garage priority','electrical reference and power conservation','REQUIRES_PRIVATE_DEEP_CHECK_CONDUCTOR_NARRATIVE','864 unique conductor scenarios','new gauge results agree with earlier independent comparison','embedded HTML/Canvas data agree','local HTML links exist'],
+              'failure partitions and garage priority','electrical reference and power conservation','REQUIRES_PRIVATE_DEEP_CHECK_CONDUCTOR_NARRATIVE','864 unique conductor scenarios','new gauge results agree with earlier independent comparison','embedded HTML/Canvas data agree','REQUIRES_PRIVATE_DEEP_CHECK_MAPPING_NARRATIVE','REQUIRES_PRIVATE_DEEP_CHECK_PLACEMENT_NARRATIVE','local HTML links exist'],
     'sha256':{name:hashlib.sha256((R/name).read_bytes()).hexdigest() for name in ['data/final-decision.json','atlas.html','house-fiber-atlas.canvas.tsx']}}
 (R/'exports/deep-verification.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

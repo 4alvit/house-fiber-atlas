@@ -15,6 +15,9 @@ R = Path(__file__).resolve().parents[1]
 source = R / 'source/mist-radio-snapshot.json'
 evidence = json.loads(source.read_text())
 aps = evidence['access_points']
+placement = json.loads((R / 'data/mist-placement-analysis.json').read_text())
+for name, digest in placement['source_sha256'].items():
+    assert hashlib.sha256((R / name).read_bytes()).hexdigest() == digest, f'Stale AP placement: {name}'
 OUT = R / 'radio-figures'
 OUT.mkdir(exist_ok=True)
 
@@ -103,6 +106,10 @@ table = '\n'.join(
     f"{'Yes' if a['radio5']['dfs_label_present'] else 'No'} | "
     f"{a['radio5']['configured_power_dbm_per_chain']:g} / {a['radio5']['statistics_power_dbm_per_chain']:g} |"
     for a in aps)
+proposed_table = '\n'.join(
+    f"| {x['room_name']} / {x['endpoint']} | {x['ap']} | {x['channel_24']} / {x['power_24_snapshot_dbm_per_chain']:g} | "
+    f"{x['primary_5']} / {'+'.join(map(str,x['bonded_5_channels']))} | {'Yes' if x['dfs_5'] else 'No'} |"
+    for x in placement['selected_room_schedule'])
 report = f'''# Mist radio evidence: AP63 model
 
 Private observed radio allocations and enablement are omitted. Reuse is not automatically a fault; its effect depends on AP placement, mutual signal levels, clients and airtime.
@@ -111,7 +118,7 @@ Private observed radio allocations and enablement are omitted. Reuse is not auto
 
 Source: private archive names omitted, saved on **2026-05-06, 15:24:54–15:26:40 PDT**; reviewed 2026-10-15. These are sequential historical snapshots, not simultaneous measurements or a current live query. Archive hashes and extracted fields are in [source JSON](../source/mist-radio-snapshot.json); radio rows are in the [CSV schedule](../exports/mist-radio-schedule.csv).
 
-Private capture identities, firmware and endpoint inventory are omitted. Room mapping remains unconfirmed. Neither file order nor existing Ethernet port numbers establishes room placement.
+Private capture identities, firmware and endpoint inventory are omitted. Observed room mapping remains unconfirmed. The proposed mapping below is a new placement decision, not a claim about the captured installation. Neither file order nor existing Ethernet port numbers establishes room placement.
 
 Raw MHTML archives remain outside the repository. The historical importer recorded allowlisted radio, hardware and power fields and excluded source session URLs, addresses, serial numbers and WLAN names. That historical allowlist is not publication clearance for the remaining installation data.
 
@@ -129,13 +136,33 @@ Intervals are nominal channel allocations: primary centers use 2407 + 5 × chann
 
 ## What changes in the project
 
-- The private observed allocation is omitted. The earlier generic recommendation to start with only three active 2.4 GHz radios is **not a command to disable two of these APs**. Determine their room mapping and coverage first.
+- The private observed allocation is omitted. The earlier generic recommendation to start with only three active 2.4 GHz radios is **not a command to disable two of these APs**. Use the proposed placement below as the starting layout, then validate coverage and client behavior.
 - Private block-separation results are omitted. AP count alone does not establish a need to shrink channel widths; assess neighboring networks and client support before a final width decision.
 - Private per-radio DFS assignments are omitted. Radar detection can cause a channel change and interrupt clients, so the saved separation is not a permanent guarantee. Review radar/channel-change events and the channels reached afterward. [Juniper RRM and DFS behavior](https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/concept/mist-radio-resource-management.html).
-- Private reuse-pair identities are omitted: maximize useful physical separation, then verify actual mutual RSSI and airtime. A room map alone cannot quantify attenuation through the attic and walls.
+- The private pair-to-room assignments are omitted. Verify actual mutual RSSI and airtime afterward: a room map alone cannot quantify attenuation through attic and walls.
 - Other transmitters are not represented. Include their channels before claiming the complete site has no overlapping blocks. RuView receiver/association and CSI requirements remain unchanged.
 
 Private observed client counts are omitted. These small sequential samples do not prove that 5 GHz is unused in normal operation, that a radio is broken, or that removing a 2.4 GHz radio would preserve coverage.
+
+## Proposed placement, not an observed room mapping
+
+Private existing endpoint inventory and placement are omitted. Do not change cable topology or infer room locations from AP numbering.
+
+| Room / endpoint | Proposed AP | 2.4 GHz channel / archived dBm per chain | 5 GHz primary / 80 MHz block | DFS |
+| --- | --- | --- | --- | --- |
+{proposed_table}
+
+All **120 assignments** were enumerated, with an independent check of 15 geometric pair partitions. Private channel-to-room assignments, distances, tied results and selected hardware are omitted. It is a practical tie-break, not proof of coverage.
+
+The power-weighted inverse-square score is only **{placement['search']['weighted_next_tier_excess_pct']:.2f}%** better than the alternative order across the same private room pairs. Equal powers make the orders tie. In each exponent test (2, 3 and 4), all 81 combinations of −3/0/+3 dB were evaluated; private pair and channel-order results are omitted. These are sensitivity counts, not probabilities. All 500 artificial ±0.25 m coordinate perturbations were evaluated; private outcome omitted.
+
+The private alternative assignment and maximum distance to a non-DFS AP center are omitted. This is not a client coverage radius. The private mean-distance result is omitted; actual clients and attenuation should decide whether that matters.
+
+![Proposed AP placement](../radio-figures/23-mist-placement-analysis.png)
+
+The model does not include ceiling/roof attenuation, antenna patterns, client positions, airtime demand, neighboring WLANs, other radios or Zigbee. It does not prove that all five 2.4 GHz radios should stay active. Channel blocks remain unchanged by placement, but DFS/RRM changes can invalidate separation. Test actual client compatibility, particularly the 132–144 block, and recalibrate any affected RuView transmitter paths. No live settings were changed.
+
+See the [complete placement analysis](mist-placement-analysis.md), [120-assignment CSV](../exports/mist-placement-candidates.csv) and [calculation JSON](../data/mist-placement-analysis.json).
 
 ## Useful power evidence without changing the DC model
 
@@ -147,6 +174,7 @@ Private captured negotiation results are omitted. Negotiation does not measure a
 
 ```sh
 .venv-atlas/bin/python scripts/import_mist_radios.py --input-dir /path/to/local/archives
+.venv-atlas/bin/python scripts/analyze_mist_placement.py
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_deep_review.py
 ```
@@ -161,6 +189,9 @@ verification = {
     'nominal_overlapping_pairs':pairs,
     'all_configuration_and_statistics_widths_match':True,
     'unconfirmed_room_mapping':True,
+    'observed_room_mapping_unconfirmed':True,
+    'proposed_mapping':placement['selected']['assignment'],
+    'placement_analysis_sha256':hashlib.sha256((R / 'data/mist-placement-analysis.json').read_bytes()).hexdigest(),
     'electrical_model_changed':False,
     'live_network_changed':False,
 }

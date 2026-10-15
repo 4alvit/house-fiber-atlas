@@ -4,6 +4,8 @@
 
 Open the **[final interactive atlas](atlas.html)** for the selected layout, cable routes, power scenarios, conductor-size comparisons and failure matrix. It is self-contained and makes no network requests. The [Canvas](house-fiber-atlas.canvas.tsx) presents the same analysis inside Codex. The private repository was created through Terraform under `4alvit`.
 
+The **[heat and ventilation study](thermal-study.html)** adds the identified Rheem water heater, a conditional attic PEX collector, separate attic ventilation, two room-duct layouts and the lath-and-plaster installation sequence. Its [Canvas](thermal-study.canvas.tsx) compares useful heat, electricity savings and duct-pressure scenarios. All text and figures in this repository are in English.
+
 ![Final layout](review-figures/17-final-layout-and-topology.png)
 
 ## The specific decision
@@ -56,11 +58,30 @@ NM-B is for dry indoor sections only. CCA is excluded from permanent PoE runs. S
 
 ![Failure domains](review-figures/20-failure-domains.png)
 
-The [saved Mist pages](research/mist-radio-review.md) contain private capture timestamps, radio inventory and channel assignments, retained in the archive. Confirm the room mapping and coverage before disabling radios; the earlier generic three-radio suggestion does not override observed configuration. Other transmitters still need inclusion.
+The [saved Mist pages](research/mist-radio-review.md) contain a private radio inventory, capture timestamps, channel assignments and proposed room placement; those details remain in the archive. Assignments were compared geometrically, including reused-channel separation and DFS placement. The assignment is a starting point, not verified RF coverage or a live configuration. Other transmitters still need inclusion. See the [placement analysis and alternatives](research/mist-placement-analysis.md).
 
 The private AP capture state remains in the archive. LLDP requested/required/allocated values describe negotiation, not measured consumption; the 30 W PSE allowance per AP remains unchanged. See the [radio schedule](exports/mist-radio-schedule.csv) and [source evidence](source/mist-radio-snapshot.json).
 
 ![Observed Mist channels](radio-figures/22-mist-radio-snapshot.png)
+
+## Heat recovery and room ventilation
+
+The study references **Rheem XE50T10HM00U0**, 50 gallons, 120 V plug-in, shared-circuit HydroBoost. Private order/delivery evidence, intended installation location and the owner’s climate observations remain in the archive. Customer details and raw mail are excluded; [provenance](source/heat-pump-water-heater.json) records the evidence.
+
+**First use and measure the original heat pump, then evaluate paired attic process-air ducts.** The manufacturer's linked manual permits inlet/outlet ducts and attic terminations, but its temperature and room-louver figures conflict with other sections/current specifications. Actual temperatures, airflow, fittings and the correct applicable limits must be resolved. Attic ventilation, the Rheem process-air path and the room ventilation system use three separate duct networks; the first two share the attic air reservoir.
+
+The optional water-loop study uses **two 50 m branches of ¾-inch oxygen-barrier PEX**, 2 L/min total and a hypothetical 200 L nonpotable buffer with an immersed listed double-wall potable coil. In one explicit scenario it collects 3.517 kWh, delivers 1.132 kWh to a 150 L draw and saves only 0.209 kWh of electricity after pump/control use at marginal COP 3. Those are model results, not measured daily yields. Preheated inlet compatibility with HydroBoost is unresolved; **do not directly circulate potable tank water through the attic or modify the factory mixer from this study**.
+
+Private ventilator purchase details and installation geometry remain in the archive. The technical model and fan curves remain unknown; a listing variant number is not treated as verified airflow. Supply and extract in each room were compared with room supplies plus a central extract. The latter needs verified closed-door transfer paths. Both exclude outdoor ducts, unit connections and actual fitting allowances.
+
+- [Combined decision and procurement worksheet](research/thermal-integration-design.md)
+- [Thermal/hydraulic calculations and control sequence](research/attic-hydronic-review.md)
+- [Rheem ducts and attic ventilation](research/ventilation-heat-recovery.md)
+- [Room ventilation, pressure, transfer and commissioning](research/room-ventilation-design.md)
+- [Lath-and-plaster ceiling opening and installation sequence](research/lath-plaster-duct-installation.md)
+- [Five new mechanical PNG/SVG figures](thermal-figures/), [water-loop XYZ vertices](exports/thermal-route-vertices.csv), [room-duct routes](exports/room-ventilation-routes.csv)
+
+The drawings are coordinated concepts; unit dimensions/ratings, supports, penetrations, ceiling material conditions and field routes must be verified before cutting or installation.
 
 ## Files and reproduction
 
@@ -79,9 +100,19 @@ The private AP capture state remains in the archive. LLDP requested/required/all
 .venv-atlas/bin/python scripts/calculate_feeder_options.py
 .venv-atlas/bin/python scripts/calculate_decision.py
 .venv-atlas/bin/python scripts/render_deep_review.py
+.venv-atlas/bin/python scripts/analyze_mist_placement.py
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
+.venv-atlas/bin/python scripts/analyze_attic_hydronics.py
+.venv-atlas/bin/python scripts/analyze_ventilation.py
+.venv-atlas/bin/python scripts/verify_ventilation.py
+.venv-atlas/bin/python scripts/render_thermal_layout.py
+.venv-atlas/bin/python scripts/render_attic_hydronic_figures.py
+.venv-atlas/bin/python scripts/render_room_ventilation_layout.py
+.venv-atlas/bin/python scripts/render_air_circuits.py
+.venv-atlas/bin/python scripts/build_thermal_study.py
+.venv-atlas/bin/python scripts/verify_thermal_study.py
 ```
 
 Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.
