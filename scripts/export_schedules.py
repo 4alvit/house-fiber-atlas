@@ -10,17 +10,25 @@ with (r/'exports/room-dimensions.csv').open('w',newline='') as f:
   w.writerow([room['id'],room['name'],round(x1-x0,3),round(z1-z0,3),round(p.area,3),'traced interior polygon; bounding box is not every wall length; not field survey'])
 with (r/'exports/port-schedule.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['port','endpoint','name','note'])
- ends=[e for e in d['endpoints'] if e['kind']=='ap']+[e for e in d['endpoints'] if e['kind']!='ap']
- for i,e in enumerate(ends,1):w.writerow([i,e['id'],e['name'],'2.5GbE PoE; validate negotiated mode' if e['kind']=='ap' else 'PoE only if endpoint supports it'])
+ ends=(sorted((e for e in d['endpoints'] if e['kind']=='ap'),key=lambda e:e['id'])
+       +sorted((e for e in d['endpoints'] if e['kind']!='ap' and e.get('floor')!='garage'),key=lambda e:e['id'])
+       +sorted((e for e in d['endpoints'] if e.get('floor')=='garage'),key=lambda e:e['id']))
+ assert len(ends)<=24, 'Endpoint count exceeds proposed 24-port switch.'
+ assert len({e['id'] for e in ends})==len(d['endpoints']), 'Duplicate or missing endpoint in port schedule.'
+ for i,e in enumerate(ends,1):
+  note='2.5GbE PoE; validate negotiated mode' if e['kind']=='ap' else 'PoE only if endpoint supports it'
+  if e['id'] in ('G01','G02','G03'):note='Separate cable per device; Ethernet/PoE capability must be verified; private mounting location omitted'
+  elif e['id']=='G04':note='Camera endpoint; private viewing direction omitted; exact position/PoE model unverified'
+  w.writerow([i,e['id'],e['name'],note])
  for i in range(len(ends)+1,25):w.writerow([i,'SPARE','Резерв',''])
- w.writerow(['SFP+1','SHED','Оптика до шеда','10G BiDi on strand B; complementary pair; exact modules unverified'])
+ w.writerow(['SFP+1','SHED','Оптика до шеда','Target 10G BiDi on strand B; complementary SFP+ pair unverified; do not assume a purchased SFP meets this target'])
  w.writerow(['SFP+2','SPARE','Резерв',''])
 with (r/'exports/shed-connections.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['connection','from','to','medium','length_m','note'])
  for link in d['shed']['local_cables']:
   w.writerow([link['id'],link['from'],link['to'],'copper',link['length_m'],'local layout unmeasured; excluded from house cable total'])
  w.writerow(['F-A','existing carrier fiber entry','original carrier optical termination at the remote endpoint','single-mode strand A','','passive PON extension; exact whole route unknown; no Ethernet switch'])
- w.writerow(['F-B','house switch SFP+','shed switch SFP+','single-mode strand B','','10G BiDi; route estimate in cable/fiber calculations'])
+ w.writerow(['F-B','house switch SFP+','shed switch SFP+','single-mode strand B','','Target 10G BiDi; 10G SFP+ pair unverified; route estimate and purchased assembly length are distinct quantities'])
 with (r/'exports/sensing-link-geometry.csv').open('w',newline='') as f:
  import math
  ap=d['shed']['ap'];ap_y=ap['height_above_yard_m']-d['parameters']['yard_below_upper_floor_m']

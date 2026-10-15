@@ -9,6 +9,7 @@ from matplotlib.patches import Polygon, Rectangle, FancyArrowPatch
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 R=Path(__file__).resolve().parents[1]
 a=json.loads((R/'source/architecture.json').read_text());d=json.loads((R/'data/design.json').read_text());r=json.loads((R/'data/results.json').read_text())
+g=json.loads((R/'source/garage-context.json').read_text())
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'savefig.facecolor':'white','svg.fonttype':'none'})
 ACC='#007c83';BLUE='#416caa';INK='#1e3540';MUT='#637980';ORANGE='#b56527';GRAY='#dae3e5'
 col={'ap':ACC,'camera':ORANGE,'tv':BLUE,'socket':BLUE,'iot':INK,'reserve':MUT}
@@ -29,6 +30,7 @@ def base(ax,labels=True):
  ax.set_aspect('equal');ax.set_xlim(-.5,'REQUIRES_PRIVATE_FLOOR_X_EXTENT');ax.set_ylim('REQUIRES_PRIVATE_FLOOR_Z_EXTENT',-.7);ax.set_xlabel('X, м → вправо по чертежу');ax.set_ylabel('Z, м → к переднему фасаду');ax.set_xticks(range(0,'REQUIRES_PRIVATE_FLOOR_TICK_EXTENT',2));ax.set_yticks(range(0,'REQUIRES_PRIVATE_FLOOR_TICK_EXTENT',2));ax.grid(alpha=.14)
 def endpoints(ax):
  for e in d['endpoints']:
+  if e['id'].startswith('G'):continue
   ax.scatter(e['x'],e['z'],s=35 if e['kind']=='ap' else 23,marker='s' if e['kind']=='ap' else 'o',c=col[e['kind']],zorder=5)
   dx=.13 if e['x']<4 else -.13
   dz=.16
@@ -41,6 +43,9 @@ def route(ax,s,labels=True):
   if row['candidate']!=s['id']:continue
   path=row['path_xz']; ax.plot([x[0] for x in path],[x[1] for x in path],color=col[row['kind']],lw=1.05,alpha=.7)
   e=next(e for e in d['endpoints'] if e['id']==row['endpoint'])
+  if row.get('riser_id'):
+   ax.scatter(path[-1][0],path[-1][1],marker='v',s=30,c=col[row['kind']],zorder=6)
+   continue
   if row['external_tail_m']>0:ax.plot([e['anchor'][0],e['x']],[e['anchor'][1],e['z']],c=col[e['kind']],ls=':')
  ax.scatter(s['x'],s['z'],marker='D',s=85,c=INK,zorder=7)
  ax.annotate(s['id'],(s['x'],s['z']),(s['x']-.15,s['z']-.5),fontsize=10,weight='bold',color=INK)
@@ -49,17 +54,17 @@ def route(ax,s,labels=True):
 fig,axs=plt.subplots(1,3,figsize=(14,12),layout='constrained')
 for ax,s in zip(axs,r['summary']):
  base(ax);route(ax,s);ax.set_title(s['id']+' · '+['Закрытое размещение','Закрытое помещение','Закрытое размещение'][int(s['id'][1])-1]+'\n'+f"{s['copper_cut_m']} м меди к нарезке; оптика ≈ {s['fiber']['design_m']:.1f} м",fontsize=12,weight='bold',color=INK)
-fig.suptitle('Сценарий трёх мест свитча: одинаковые 14 линий',fontsize=18,color=INK)
-fig.supxlabel('Бирюзовый: AP; синий: TV/розетка; охра: камеры; серый: коридор. Ромб: свитч.\nЛинии — проекция по чердаку; спуски включены. '+caption,fontsize=9)
+fig.suptitle('Сценарий трёх мест свитча: одинаковые 18 линий',fontsize=18,color=INK)
+fig.supxlabel('Бирюзовый: AP; синий: TV/розетка; охра: камеры; серый: коридор. Ромб: свитч.\nЛинии — чердак; треугольники — спуски в гараж. Нижние трассы: рисунок 10. '+caption,fontsize=9)
 save(fig,'01-three-options')
 # Detailed selected plan with schedule panel.
 fig=plt.figure(figsize=(14,12),layout='constrained');gs=fig.add_gridspec(1,2,width_ratios=[1,1.15]);ax=fig.add_subplot(gs[0]);base(ax);route(ax,r['summary'][0]);ax.set_title('V1 · закрытые сведения о размещении отсека удалены',weight='bold')
-bx=fig.add_subplot(gs[1]);bx.axis('off');bx.text(0,1,'Закрытые результаты и инвентаризация линий удалены',fontsize=19,weight='bold',va='top',color=INK)
+bx=fig.add_subplot(gs[1]);bx.axis('off');bx.text(0,1,f"Сценарий: 18 линий · {r['summary'][0]['copper_cut_m']} м к нарезке",fontsize=19,weight='bold',va='top',color=INK)
 bx.text(0,.95,'Включены спуски, 15% на обходы и 2 м запаса на линию.\nЭто проектная ведомость; перед резкой — обмер.',fontsize=10,va='top',color=MUT)
 y=.875
 for e in d['endpoints']:
  row=next(x for x in r['cables'] if x['candidate']=='V1' and x['endpoint']==e['id'])
- bx.text(0,y,e['id'],weight='bold',color=col[e['kind']]);bx.text(.09,y,e['name'],fontsize=11);bx.text(.99,y,f"{row['cut_m']} м",ha='right',weight='bold');y-=.045
+ bx.text(0,y,e['id'],weight='bold',color=col[e['kind']]);bx.text(.09,y,{'G01':'Закрытая точка','G02':'Закрытая точка','G03':'Закрытая точка','G04':'Закрытая точка'}.get(e['id'],e['name']),fontsize=10);bx.text(.99,y,f"{row['cut_m']} м",ha='right',weight='bold');y-=.035
 bx.text(0,.18,'Решение',fontsize=14,weight='bold',color=INK)
 bx.text(0,.145,'Закрытое размещение отсека и результаты сценариев удалены.\nДоступ и воздух требуют проверки.',fontsize=11,va='top',linespacing=1.65)
 fig.supxlabel(caption,fontsize=9);save(fig,'02-preferred-routes')
@@ -69,12 +74,12 @@ q=r['grid'];sc=ax.scatter([v[0] for v in q],[v[1] for v in q],c=[v[2] for v in q
 for s in r['summary']:
  ax.scatter(s['x'],s['z'],s=80,c='white',edgecolor=INK,zorder=5);ax.text(s['x']+.15,s['z']-.2,s['id'],weight='bold',color=INK)
 b=r['grid_min'];ax.scatter(b['x'],b['z'],marker='*',s=150,c=ORANGE,zorder=6);ax.text(b['x']+.15,b['z']+.5,'min',weight='bold')
-ax.set_title('Сценарий: сумма геометрических длин 14 линий',weight='bold');fig.colorbar(sc,ax=ax,shrink=.6,label='Сумма, м (со спусками, без запаса)')
+ax.set_title('Сценарий: сумма геометрических длин 18 линий',weight='bold');fig.colorbar(sc,ax=ax,shrink=.6,label='Сумма, м (со спусками, без запаса)')
 ax=fig.add_subplot(gs[0,1]);names=[s['id'] for s in r['summary']];yy=range(3)
-ax.barh(yy,[s['copper_cut_m'] for s in r['summary']],height=.55,color=[ACC,GRAY,GRAY]);ax.set_yticks(yy,names);ax.invert_yaxis();ax.set_xlim(0,190);ax.set_xlabel('Сумма нарезаемых отрезков Cat6A, м');ax.set_title('Сравнение сценариев размещения',loc='left',weight='bold')
+ax.barh(yy,[s['copper_cut_m'] for s in r['summary']],height=.55,color=[ACC,GRAY,GRAY]);ax.set_yticks(yy,names);ax.invert_yaxis();ax.set_xlim(0,max(s['copper_cut_m'] for s in r['summary'])+28);ax.set_xlabel('Сумма нарезаемых отрезков Cat6A, м');ax.set_title('Сценарий: все 18 линий с монтажным запасом',loc='left',weight='bold')
 for i,s in enumerate(r['summary']):ax.text(s['copper_cut_m']+2,i,str(s['copper_cut_m'])+' м',va='center')
 ax=fig.add_subplot(gs[1,1]);ax.axis('off');ax.text(0,1,'Сценарий V1',fontsize=17,weight='bold',va='top',color=INK)
-ax.text(0,.88,'Закрытые размещение и результаты сценариев удалены.\nНеобходимость панели, питания и обслуживания сохраняется.\nПолость стены не доказана.\n\nСетка 0,20 м; карта не учитывает стропила,\nвоздуховоды и локальные препятствия.',fontsize=12,va='top',linespacing=1.5,color=INK)
+ax.text(0,.88,f"Сценарий V3: {r['summary'][2]['copper_cut_m']} м нарезки.\nЗакрытое обоснование размещения удалено.\n\nРазница сценария V1:\n{r['summary'][0]['copper_cut_m']-r['summary'][2]['copper_cut_m']} м дополнительного кабеля.\nЗакрытый порядок предпочтений удалён.\n\nМинимум на сетке: X≈{b['x']:.1f}; Z≈{b['z']:.1f} м.\nЭто точка пространства, а не проверенное\nместо монтажа.\n\nСетка 0,20 м; стропила, воздуховоды\nи реальные полости стен не обследованы.",fontsize=12,va='top',linespacing=1.5,color=INK)
 fig.supxlabel(caption,fontsize=9);save(fig,'03-optimization')
 # Outdoor diagram and vertical route.
 fig,axs=plt.subplots(1,2,figsize=(14,10),layout='constrained');ax=axs[0];base(ax,False);ax.set_ylim('REQUIRES_PRIVATE_OUTDOOR_PLOT_EXTENT','REQUIRES_PRIVATE_OUTDOOR_PLOT_EXTENT')
@@ -87,7 +92,7 @@ for u,v in zip(path,path[1:]):xx.append(xx[-1]+math.hypot(u[0]-v[0],u[2]-v[2]))
 ax.plot(xx,[v[1] for v in path],'-o',lw=2,c=ACC,markersize=4)
 for y,label in [(0,'Пол второго этажа'),('REQUIRES_PRIVATE_CEILING_OR_YARD_LEVEL','Закрытая отметка потолка'),('REQUIRES_PRIVATE_CEILING_OR_YARD_LEVEL','Закрытая условная отметка двора')]:ax.axhline(y,c=MUT,lw=.7,ls=':');ax.text(.3,y+.12,label,fontsize=9,color=MUT)
 ax.set_xlabel('Накопленная горизонтальная длина трассы, м');ax.set_ylabel('Y, м относительно пола второго этажа');ax.set_ylim('REQUIRES_PRIVATE_OUTDOOR_PLOT_EXTENT','REQUIRES_PRIVATE_OUTDOOR_PLOT_EXTENT');ax.set_title('Развёртка LAN V1 → шед',weight='bold');ax.grid(alpha=.15)
-ax.text(.02,.96,f"Геометрия: {f['geometric_m']:.1f} м\n+15% и петли 3 + 3 м: {f['design_m']:.1f} м\nЗакрытый предварительный типоразмер удалён,\nзаказывать после замера трассы.",transform=ax.transAxes,va='top',fontsize=11,bbox={'facecolor':'white','edgecolor':'none','alpha':.9})
+ax.text(.02,.96,f"Геометрия: {f['geometric_m']:.1f} м\n+15% и петли 3 + 3 м: {f['design_m']:.1f} м\nЗакрытые сведения о покупке сборки удалены.\nОтрезок требует нового оконцевания.",transform=ax.transAxes,va='top',fontsize=11,bbox={'facecolor':'white','edgecolor':'none','alpha':.9})
 fig.supxlabel('Расчёт только LAN. Длина полного пути AT&T пока неизвестна. Закрытые размеры двора и межэтажная отметка — допущения. Глубина трубы лишь для модели, не монтажное требование.\n'+caption,fontsize=9);save(fig,'04-fiber-site-section')
 # RF channels.
 fig=plt.figure(figsize=(13,11),layout='constrained');gs=fig.add_gridspec(1,2,width_ratios=[1,1.1]);ax=fig.add_subplot(gs[0]);base(ax)
@@ -119,9 +124,12 @@ for room in a['rooms']:
 for row in r['cables']:
  if row['candidate']=='V1':
   pth=row['route_xyz'];ax.plot([v[0] for v in pth],[v[2] for v in pth],[v[1] for v in pth],c=col[row['kind']],lw=1.4)
+ax.add_collection3d(Poly3DCollection([[(x,z,g['elevations']['garage_floor_y_upper_m']) for x,z in g['garage_polygon_xz_m']]],facecolor='#edf2f3',edgecolor=MUT,alpha=.5,lw=.7))
 s=r['summary'][0];ax.scatter(s['x'],s['z'],s['y'],marker='D',s=80,c=INK);ax.text(s['x'],s['z'],s['y']+.2,'V1')
-for e in d['endpoints']:ax.scatter(e['x'],e['z'],e['y'],c=col[e['kind']],s=15);ax.text(e['x'],e['z'],e['y']+.1,e['id'],fontsize=7)
-ax.set_xlabel('X, м');ax.set_ylabel('Z, м');ax.set_zlabel('Y, м (высота)');ax.set_xlim(0,'REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT');ax.set_ylim('REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT',0);ax.set_zlim(0,'REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT');ax.set_box_aspect(('REQUIRES_PRIVATE_PHYSICAL_SCENE_ASPECT_EXTENT','REQUIRES_PRIVATE_PHYSICAL_SCENE_ASPECT_EXTENT','REQUIRES_PRIVATE_PHYSICAL_SCENE_ASPECT_EXTENT'));ax.view_init(elev=42,azim=-63);ax.set_title('V1 · 3D-трассы со спусками\nЗакрытые условные отметки удалены',fontsize=15,pad=15)
+for e in d['endpoints']:
+ if e['id'] in ['G02','G03']:continue
+ ax.scatter(e['x'],e['z'],e['y'],c=col[e['kind']],s=15);ax.text(e['x'],e['z'],e['y']+.1,'G01–03' if e['id']=='G01' else e['id'],fontsize=7)
+ax.set_xlabel('X, м');ax.set_ylabel('Z, м');ax.set_zlabel('Y, м (высота)');ax.set_xlim(0,'REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT');ax.set_ylim('REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT',0);ax.set_zlim('REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT','REQUIRES_PRIVATE_PHYSICAL_SCENE_EXTENT');ax.set_box_aspect(('REQUIRES_PRIVATE_PHYSICAL_SCENE_ASPECT_EXTENT','REQUIRES_PRIVATE_PHYSICAL_SCENE_ASPECT_EXTENT','REQUIRES_PRIVATE_PHYSICAL_SCENE_ASPECT_EXTENT'));ax.view_init(elev=42,azim=-63);ax.set_title('V1 · 3D-трассы со спусками\nЗакрытые проектные отметки удалены',fontsize=15,pad=15)
 fig.text(.5,.035,'Бирюзовый: AP; синий: TV/розетка; охра: камеры; серый: коридор.\n'+caption,ha='center',fontsize=9);save(fig,'07-routes-3d')
 # DXF 3D polylines + room footprints, no external CAD dependency.
 out=['0','SECTION','2','ENTITIES']
@@ -130,6 +138,7 @@ def line3(layer,pts):
  for x,y,z in pts:out.extend(['0','VERTEX','8',layer,'10',str(x),'20',str(z),'30',str(y),'70','32'])
  out.extend(['0','SEQEND','8',layer])
 for room in a['rooms']:line3('FLOOR_'+room['id'],[[x,0,z] for x,z in room['polygon']+[room['polygon'][0]]])
+line3('FLOOR_GARAGE',[[x,g['elevations']['garage_floor_y_upper_m'],z] for x,z in g['garage_polygon_xz_m']+[g['garage_polygon_xz_m'][0]]])
 for row in r['cables']:line3(row['candidate']+'_'+row['endpoint'],row['route_xyz'])
 for s in r['summary']:line3(s['id']+'_FIBER',s['fiber']['route_xyz'])
 out+=['0','ENDSEC','0','EOF'];(R/'exports/routes-3d.dxf').write_text('\n'.join(out)+'\n')
@@ -150,14 +159,14 @@ block(.25,3.1,4.25,2.55,'V1 · сценарий свитча','24 RJ45 + ≥2 SF
 block(9.95,2.8,3.55,1.95,'Свитч шеда · LAN','10G SFP+\nЗакрытое распределение портов удалено\nПорт NAS — по адаптеру')
 ax.plot([4.5,9.95],[4,4],lw=3,c=ACC)
 ax.text(7.2,4.5,'ЖИЛА B · 10G BiDi LAN',ha='center',weight='bold',color=ACC)
-ax.text(7.2,3.15,'Закрытые сведения о купленной паре в SFP+ удалены\nВстречные Tx/Rx; модели уточнить',ha='center',fontsize=10,linespacing=1.5)
+ax.text(7.2,3.15,'Требуется подтверждённая 10G-пара\nЗакрытые сведения о заказе удалены',ha='center',fontsize=10,linespacing=1.5)
 ax.plot([12.05,11.7,11.7],[5.75,5.75,4.75],c=MUT,lw=1.7);ax.text(10.1,5.35,'1G LAN',fontsize=10,color=MUT)
 block(14.0,3.2,2.75,1.05,'Synology','10G — только с 10G NIC')
 block(14.0,1.55,2.75,1.05,'A6 · закрытое размещение Mist удалено','Локальный PoE-кабель')
 ax.plot([13.5,14],[3.7,3.7],c=ACC,lw=1.7);ax.plot([13.0,13.0,14.0],[2.8,2.05,2.05],c=ACC,lw=1.7)
 ax.text(.3,2.45,'Закрытые результаты и инвентаризация линий удалены.\nЗакрытая инвентаризация локальных соединений удалена.\nИх длины зависят от компоновки оборудования.',fontsize=11,va='top',linespacing=1.6)
 ax.text(5.7,2.45,'Закрытая оценка маршрута LAN удалена.\nПолная длина AT&T пока не посчитана:\nеё исходная точка отличается от свитча V1.',fontsize=11,va='top',linespacing=1.6)
-ax.text(.3,.45,'Две жилы = два сервиса, запасной жилы нет. Общий кабель не даёт резервирования.\n10G к NAS в одной VLAN проходит через свитчи; интернет и меж-VLAN через ER-4 ограничены его гигабитными портами.',fontsize=11,linespacing=1.6,color=INK)
+ax.text(.3,.45,'Закрытые сведения о покупке удалены. APC напрямую с UPC не соединять.\n10G к NAS в одной VLAN проходит через свитчи; интернет и меж-VLAN через ER-4 ограничены его гигабитными портами.',fontsize=11,linespacing=1.6,color=INK)
 ax.set_title('Две жилы до шеда · раздельно AT&T PON и 10G Ethernet',fontsize=19,pad=18,weight='bold')
 fig.supxlabel('Источники: AT&T BGW320 FAQ; Ubiquiti ER-4 QSG; подробности в research/bidi-att-shed-review.md • 14.10.2026',fontsize=9);save(fig,'08-network-topology')
 
@@ -183,3 +192,38 @@ sections=[
 for y,title,body in sections:
  bx.text(0,y,title,fontsize=12,weight='bold',va='top',color=ACC);bx.text(0,y-.035,body,fontsize=10.5,va='top',linespacing=1.7,color=INK)
 fig.supxlabel('Источник: config/placements.json и прошивка RuView, ESP32-S3 datasheet, Juniper AP63 • 14.10.2026\nЗакрытые координаты удалены; положение и перепад высот условны. Частоты действующей сети этим проектом не менялись.',fontsize=9);save(fig,'09-shed-sensing')
+
+# Four independent home runs; garage plan and vertical route use the same vertices.
+fig=plt.figure(figsize=(15,10),layout='constrained');gs=fig.add_gridspec(2,2,width_ratios=[1.05,1.2],height_ratios=[1,1.05]);ax=fig.add_subplot(gs[:,0])
+ax.add_patch(Polygon(g['garage_polygon_xz_m'],closed=True,facecolor='#f2f5f5',edgecolor=INK,lw=1.4))
+lane=g['garage_perimeter_ceiling_lane_xz_m'];lane=lane+[lane[0]]
+ax.plot([v[0] for v in lane],[v[1] for v in lane],ls=':',lw=1,c=MUT,label='Проектная линия вдоль стен')
+gr=[v for v in r['cables'] if v['candidate']=='V1' and v['endpoint'].startswith('G')]
+for row in gr:
+ if row['endpoint'] in ['G02','G03']:continue
+ level=g['elevations']['garage_ceiling_service_y_upper_m']
+ lower=[v for v in row['route_xyz'] if abs(v[1]-level)<1e-6]
+ ax.plot([v[0] for v in lower],[v[2] for v in lower],c=col[row['kind']],lw=2.5,label='G01–G03 · три отдельных кабеля' if row['endpoint']=='G01' else 'G04 · отдельный кабель камеры')
+ e=next(v for v in d['endpoints'] if v['id']==row['endpoint'])
+ ax.scatter(e['x'],e['z'],c=col[row['kind']],s=75,zorder=5)
+for rid in sorted(set(row['riser_id'] for row in gr)):
+ shaft=next(v for v in g['risers'] if v['id']==rid);x,z=shaft['shaft_xz_m'];ax.scatter(x,z,marker='v',s=75,c=ACC,zorder=5);ax.annotate(rid+' · сверху',xy=(x,z),xytext=(x-.15,z-(.85 if x>5 else .45)),ha='right' if x>5 else 'left',weight='bold',color=ACC,fontsize=10)
+ax.annotate('G01 / G02 / G03\nЗакрытое размещение удалено',xy=('REQUIRES_PRIVATE_GARAGE_POINT_COORDINATE','REQUIRES_PRIVATE_GARAGE_POINT_COORDINATE'),xytext=(2.4,17.2),arrowprops={'arrowstyle':'->','color':INK},fontsize=11,linespacing=1.5)
+ax.annotate('G04 · камера\nЗакрытая высота удалена',xy=('REQUIRES_PRIVATE_GARAGE_POINT_COORDINATE','REQUIRES_PRIVATE_GARAGE_POINT_COORDINATE'),xytext=(4.25,14.5),arrowprops={'arrowstyle':'->','color':ORANGE},color=ORANGE,fontsize=11)
+ax.annotate('',xy=('REQUIRES_PRIVATE_GARAGE_POINT_COORDINATE','REQUIRES_PRIVATE_GARAGE_POINT_COORDINATE'),xytext=(6,13.65),arrowprops={'arrowstyle':'->','color':ORANGE,'lw':1.1,'linestyle':'--'});ax.text('REQUIRES_PRIVATE_GARAGE_MAP_LABEL_COORDINATE','REQUIRES_PRIVATE_GARAGE_MAP_LABEL_COORDINATE','Направление камеры',rotation=-70,color=ORANGE,fontsize=9)
+ax.text('REQUIRES_PRIVATE_GARAGE_MAP_LABEL_COORDINATE','REQUIRES_PRIVATE_GARAGE_MAP_LABEL_COORDINATE','ВОРОТА',ha='center',weight='bold',fontsize=11)
+ax.set_aspect('equal');ax.set_xlim('REQUIRES_PRIVATE_GARAGE_PLOT_EXTENT','REQUIRES_PRIVATE_GARAGE_PLOT_EXTENT');ax.set_ylim('REQUIRES_PRIVATE_GARAGE_PLOT_EXTENT','REQUIRES_PRIVATE_GARAGE_PLOT_EXTENT');ax.set_xlabel('X, м');ax.set_ylabel('Z, м → к воротам');ax.grid(alpha=.12);ax.legend(loc='lower left',fontsize=8);ax.set_title('Закрытое размещение гаража удалено · V1',weight='bold',fontsize=15)
+bx=fig.add_subplot(gs[0,1])
+for row in [gr[0],gr[-1]]:
+ path=row['route_xyz'];xx=[0]
+ for u,v in zip(path,path[1:]):xx.append(xx[-1]+math.hypot(u[0]-v[0],u[2]-v[2]))
+ bx.plot(xx,[v[1] for v in path],'-o',markersize=3,lw=1.8,c=col[row['kind']],label='G01–G03 через '+row['riser_id'] if row['endpoint']=='G01' else 'G04 через '+row['riser_id'])
+for y,label in [('REQUIRES_PRIVATE_PRIVATE_LEVEL','Чердак'),(0,'Пол второго этажа'),('REQUIRES_PRIVATE_CEILING_OR_YARD_LEVEL','Пол гаража')]:bx.axhline(y,c=MUT,lw=.7,ls=':');bx.text(.15,y+.1,label,fontsize=8,color=MUT)
+bx.set_ylim('REQUIRES_PRIVATE_GARAGE_PLOT_EXTENT','REQUIRES_PRIVATE_GARAGE_PLOT_EXTENT');bx.set_xlabel('Накопленная горизонтальная длина, м');bx.set_ylabel('Y, м');bx.legend(loc='upper right',fontsize=8);bx.set_title('Спуски в стенах, затем вдоль гаража',weight='bold',fontsize=13)
+cx=fig.add_subplot(gs[1,1]);cx.axis('off');cx.text(0,1,'Сценарий: четыре порта → четыре устройства',weight='bold',fontsize=16,va='top',color=INK)
+y=.9
+for row,label in zip(gr,['Закрытая функция точки','Закрытая функция точки','Private endpoint role','Закрытая функция точки']):
+ cx.text(0,y,f"{row['endpoint']}  {label}",fontsize=11);cx.text(1,y,f"{row['design_m']:.1f} → {row['cut_m']} м",ha='right',weight='bold',fontsize=11);y-=.075
+cx.text(0,.57,f"V1: {sum(v['cut_m'] for v in gr)} м гаражных отрезков; всего {r['summary'][0]['copper_cut_m']} м.\nСначала +15% и 2 м петель, затем округление каждой линии.",fontsize=10,va='top',linespacing=1.5,color=MUT)
+cx.text(0,.43,'Закрытая инвентаризация свитчей удалена. Для работы при отключении\nнужно резервировать домашний свитч, нужный PoE\nи всю цепь до сервиса/NAS. Vue 3 и счётчик\nне становятся автономными от наличия Ethernet.\n\nЗакрытое размещение щита и камеры удалено.\nКоординаты, высоты, полости стен и межэтажный\nперепад — допущения для расчёта, проверить по месту.',fontsize=11,va='top',linespacing=1.5,color=INK)
+fig.supxlabel('Отдельные кабели могут идти общим пучком; длина каждого считается целиком. Шахты — предполагаемые проходы в совмещённых стенах.\n'+caption,fontsize=9);save(fig,'10-garage-routes')

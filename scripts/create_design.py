@@ -28,7 +28,7 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'REQUIRES_PR
 {'id':'V3','name':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_NAME','x':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_X','y':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_Y','z':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_Z','preferred':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_PREFERRED','basis':'furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_EXIT_XZ','house_drop_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_HOUSE_DROP_XZ','waypoints_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_WAYPOINTS_XZ','shed_switch_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_SHED_SWITCH_XZ','shed_switch_above_yard_m':'REQUIRES_PRIVATE_DESIGN_FIBER_SHED_SWITCH_ABOVE_YARD_M','basis':'utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
-d['version']=2
+d['version']=3
 d['user_confirmed'].update({
  'att_input':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_ATT_INPUT',
  'fiber_strands_available':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_FIBER_STRANDS_AVAILABLE',
@@ -37,12 +37,14 @@ d['user_confirmed'].update({
 d['fiber'].update({
  'calculation_scope':'REQUIRES_PRIVATE_DESIGN_FIBER_CALCULATION_SCOPE',
  'strands':[{'id':'A','service':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_1_SERVICE','termination':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_1_TERMINATION','active_ethernet_optics':False},
-            {'id':'B','service':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_2_SERVICE','termination':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_2_TERMINATION','active_ethernet_optics':True}],
+            {'id':'B','service':'REQUIRES_PRIVATE_DESIGN_FIBER_STRAND_2_SERVICE','termination':'10G design target requires a verified complementary SFP+ BiDi pair','active_ethernet_optics':True}],
  'spare_strands':'REQUIRES_PRIVATE_DESIGN_FIBER_SPARE_STRANDS',
  'att_feeder_length_m':None,
  'att_feeder_basis':'current demarc location and path to shared outdoor duct unknown; field measure separately',
  'connector_status':'verify exact types/polish; do not directly mate APC and UPC',
- 'redundancy':'two services share cable/duct, not redundant paths'})
+ 'redundancy':'two services share cable/duct, not redundant paths',
+ 'inventory_reference':'data/inventory.json',
+ 'ten_gigabit_optics_verified':False})
 d['shed']={
  'router':{'name':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_NAME','model':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_MODEL','software':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_SOFTWARE','physical_port_limit_gbps':'REQUIRES_PRIVATE_DESIGN_SHED_ROUTER_PHYSICAL_PORT_LIMIT_GBPS'},
  'gateway_model':None,'synology_model':None,'synology_nic_gbps':None,
@@ -54,7 +56,7 @@ d['shed']={
                  {'id':'S02','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_2_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_2_TO','length_m':None},
                  {'id':'S03','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_3_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_3_TO','length_m':None},
                  {'id':'S04','from':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_4_FROM','to':'REQUIRES_PRIVATE_DESIGN_SHED_CABLE_4_TO','length_m':None}],
- 'local_length_basis':'rack/device layout and penetrations not surveyed; excluded from house copper total'}
+ 'local_length_basis':'rack/device layout and penetrations not surveyed; excluded from house-switch copper totals'}
 d['sensing']={
  'source':'REQUIRES_PRIVATE_DESIGN_SENSING_SOURCE',
  'receiver_type':'ESP32-S3, 2.4GHz associated-only, single receive stream, 64 LLTF I/Q pairs',
@@ -65,4 +67,30 @@ d['sensing']={
  'new_receiver':'recommended for simultaneous additional link; location to qualify, not installed by this task',
  'polarization':'unverified; compare controlled mounting orientations',
  'recognition_status':'experimental; no claimed improvement or qualified fall/posture/position detection'}
+# Coordinates below remain provisional. The grouping and camera direction, not
+# the surveyed position of the panel or a clear wall cavity, were confirmed.
+garage=json.loads((r/'source/garage-context.json').read_text())
+garage['risks']=[
+ 'exact coordinates and heights remain approximate'
+ if 'Requested sensor/meter/monitor locations are unknown' in risk else risk
+ for risk in garage['risks']]
+selected=next(s for s in garage['scenarios'] if s['id']==garage['selected_scenario'])
+garage['selected_endpoints']=selected['endpoints']
+d['garage']=garage
+d['user_confirmed'].update({'garage_under_living':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_GARAGE_UNDER_LIVING','garage_independent_copper_runs':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_GARAGE_INDEPENDENT_COPPER_RUNS','garage_switch':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_GARAGE_SWITCH',
+ 'garage_device_grouping':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_GARAGE_DEVICE_GROUPING',
+ 'garage_camera':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_GARAGE_CAMERA',
+ 'garage_coordinates':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_GARAGE_COORDINATES'})
+names={'G01':'REQUIRES_PRIVATE_DESIGN_GARAGE_ENDPOINT_NAMES_G01','G02':'REQUIRES_PRIVATE_DESIGN_GARAGE_ENDPOINT_NAMES_G02',
+       'G03':'REQUIRES_PRIVATE_DESIGN_GARAGE_ENDPOINT_NAMES_G03','G04':'REQUIRES_PRIVATE_DESIGN_GARAGE_ENDPOINT_NAMES_G04'}
+for e in ends:e['floor']='upper'
+for e in selected['endpoints']:
+ x,y,z=e['position_xyz_upper_m']
+ endpoint=point(e['id'],names[e['id']],'REQUIRES_PRIVATE_DESIGN_GARAGE_ROOM',x,y,z,'camera' if e['id']=='REQUIRES_PRIVATE_DESIGN_GARAGE_CAMERA_ENDPOINT_ID' else 'iot',basis=e['basis'])
+ endpoint.update(floor='garage',routing='REQUIRES_PRIVATE_DESIGN_GARAGE_ROUTING_SELECTION',
+                 garage_lane_entry_xz=e['ceiling_lane_entry_xz_m'],
+                 height_above_garage_floor_m=e['height_above_garage_floor_m'],
+                 location_status=e['location_status'])
+ if 'aim_reference' in e:endpoint['aim_reference']=e['aim_reference']
+ ends.append(endpoint)
 (r/'data/design.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
