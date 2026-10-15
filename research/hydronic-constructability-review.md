@@ -1,5 +1,7 @@
 # Water-loop constructability: a large second tank is not mandatory
 
+**Historical comparison, superseded for the current design:** the owner selected actual mains water through attic PEX directly to the Rheem cold inlet, with no buffer, heat exchanger or circulation pump. See [the current design](direct-inlet-preheat.md). None of the storage recommendations below is selected.
+
 15 October 2026. This note follows the owner's decision to prioritize water-based attic heat recovery because two large air ducts through the second floor are impractical. The air arrangement is now a comparison only. No additional tank, heat exchanger or plumbing alteration has been selected or approved for purchase.
 
 ## Recommendation

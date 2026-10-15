@@ -264,11 +264,11 @@
     },
     {
       "id": "D",
-      "name": "Closed hydronic attic collector with isolated heat exchanger",
-      "status": "primary heat-recovery concept under owner routing constraint; component selection unresolved",
+      "name": "Direct potable attic preheat into original Rheem cold inlet",
+      "status": "primary owner-selected topology; potable-water and inlet compatibility unresolved",
       "air_path": [],
       "intentional_house_attic_air_transfer": false,
-      "notes": "No air crossing. Collector, pump, storage, potable-water separation and HPWH inlet compatibility need independent design."
+      "notes": "Actual mains water traverses attic PEX under supply pressure during a draw. No buffer, heat exchanger or circulation pump. Warm stagnation, peak temperature, bypass protection and HydroBoost inlet compatibility need resolution."
     },
     {
       "id": "E",
@@ -870,8 +870,8 @@
     "Survey the attic, vents, ceiling leakage, garage separation and actual HPWH location/air path.",
     "For a vented attic, restore balanced low/high passive paths and seal the ceiling before considering powered exhaust.",
     "Verify the existing HPWH baseline and use OEM scheduling where suitable.",
-    "Develop option D with two small insulated hydronic risers; owner excludes large paired air ducts through the second floor.",
-    "Keep option B as a comparison only. Validate storage, potable connection and measured useful heat for option D; retain roof ventilation and safe AP mounting."
+    "Develop option D with two small insulated potable-water risers; owner excludes storage, heat exchangers, circulation pumps and large paired air ducts through the second floor.",
+    "Keep option B as a comparison only. Resolve warm-potable-water management, HydroBoost inlet compatibility and peak-temperature protection before connecting option D; measure useful delivered heat and retain roof ventilation and safe AP mounting."
   ],
   "constraints": [
     {

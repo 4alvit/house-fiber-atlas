@@ -1,5 +1,7 @@
 # Attic heat recovery with PEX: independent hydronic review
 
+**Historical comparison, superseded for the current design:** the owner selected actual mains water through attic PEX directly to the Rheem cold inlet, with no buffer, heat exchanger or circulation pump. See [the current design](direct-inlet-preheat.md). None of the storage recommendations below is selected.
+
 Date: 15 October 2026. This is a conditional engineering concept and reproducible screening calculation, not a commissioned plumbing design.
 
 ## Decision

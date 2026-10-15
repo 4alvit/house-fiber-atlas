@@ -29,11 +29,11 @@
     "Illustrative numerical consistency only; no product fan-curve or site validation."
   ],
   "sha256": {
-    "scripts/analyze_ventilation.py": "7bcfd3ff6ee52f059e11de50738faaf62f8293e269f0349e25f4689603c1bd9a",
+    "scripts/analyze_ventilation.py": "77aa48f7c539ecfe41bc205553024acb8700fd6375e8a9e4c20bb3f76d7409a0",
     "scripts/verify_ventilation.py": "46363edd78279e0c5335e96088f103e6a3a1bd0e3f979a82197ecc8e2b0cea2b",
-    "research/ventilation-heat-recovery.md": "1dad6eac8a6d84f13af469ffb35ec60f75ac04ecbae1e02009479d96395c85d4",
+    "research/ventilation-heat-recovery.md": "3c313d70386dae2631bc3e15a509f4770433f8d2378de707fa71351931acead6",
     "research/room-ventilation-design.md": "772c0d37edbf8fa0e124454d5e7f90b4c677ed76f7af20ff978b4d5b2f53657d",
-    "data/ventilation-heat-recovery.json": "133466ae9425b5bcf4813eda9c7d72465e7f8f7ad3df7c8d7f0a519c0f7b848c",
+    "data/ventilation-heat-recovery.json": "c37c0a9f255f84d6710c8d5b0c7a799324d31ccb071ce8dafb1c1d3fa81e7e90",
     "exports/ventilation-sensible-heat.csv": "1efad8a30e7ab0b05567406f83471a15e5dcaa5ef893be2abd1e419953962fec",
     "exports/ventilation-room-pressure.csv": "403136b0a12c009b891f0572b69198df05202d10bf41f06ca04f51cf951240ce",
     "exports/ventilation-room-flow.csv": "82636b91acaec06ddd8ae292fa9aaf9a14cbdf440945ee8d5c872a77872bcd91",

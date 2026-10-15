@@ -24,8 +24,8 @@ def arrow(x1,y1,x2,y2,color):
     ax.annotate('',xy=(x2,y2),xytext=(x1,y1),arrowprops={'arrowstyle':'-|>','lw':2.2,
                 'color':color,'shrinkA':0,'shrinkB':0,'mutation_scale':15})
 
-ax.text(.45,13.5,'29 · Two water-loop options, one small riser pair',fontsize=23,weight='bold',color=ink)
-ax.text(.45,12.92,'Primary scope: water pipes through the house. Large attic-to-Rheem air ducts are excluded by the owner.',fontsize=12,color=muted)
+ax.text(.45,13.5,'29 · Historical storage / heat-exchanger alternatives',fontsize=22,weight='bold',color=ink)
+ax.text(.45,12.92,'Outside the selected scope. Current design: direct potable attic preheat; see Figure 30.',fontsize=12,color=muted)
 ax.plot([11,11],[3.15,12.45],color='#c3cfcb',lw=1)
 ax.text(.5,12.1,'A · STORE DAYTIME HEAT FOR A LATER DRAW',fontsize=13,weight='bold',color=potable)
 ax.text(11.5,12.1,'B · NO DEDICATED BUFFER: DRAW ONLY',fontsize=13,weight='bold',color=potable)

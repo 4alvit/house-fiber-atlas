@@ -1,6 +1,6 @@
 # Attic ventilation and heat recovery through the existing HPWH
 
-Review date: 15 October 2026. This is a conditional design study, not a roof survey, commissioned airflow test or installation approval. The **hydronic PEX collector is now the primary heat-recovery concept**: the owner considers large air ducts through the second floor impractical. This report retains the paired-air option as a technical comparison only, while attic ventilation and four-room ventilation remain in scope. Keep the Rheem in an approved local air arrangement; do not treat the air-duct calculations as a construction step.
+Review date: 15 October 2026. This is a conditional design study, not a roof survey, commissioned airflow test or installation approval. **Direct potable-water preheat through attic PEX is the selected heat-recovery topology**, with no buffer, heat exchanger or circulation pump. The owner considers large air ducts through the second floor impractical. This report retains the paired-air option as a technical comparison only, while attic ventilation and four-room ventilation remain in scope. Keep the Rheem in an approved local air arrangement; do not treat the air-duct calculations as a construction step.
 
 ## What the house model establishes
 
@@ -34,7 +34,7 @@ Three conflicts need clarification: manual p. 7 says **145°F**, but p. 18's ins
 
 **C — Conditional exhaust variant:** attic pickup → HPWH → outdoors. This extracts attic air and needs adequate outdoor makeup through the attic vents. Ceiling leakage can supply unwanted room air. It runs only when the HPWH demands heat, so it cannot replace continuous roof ventilation or guarantee AP cooling.
 
-**D — Primary recovery concept, hydronic:** attic closed PEX loop → isolated downstairs heat-transfer/storage arrangement → approved water-heater preheat connection. No attic air crosses into the house, but collector output, pumping, water separation and inlet compatibility add substantial design work. See the separate [hydronic data](../data/attic-hydronic-analysis.json). This is the selected development direction under the owner's routing constraint; exact components and the potable connection are still conditional.
+**D — Selected recovery topology, direct potable preheat:** cold mains → attic PEX branches → original Rheem cold inlet. Supply pressure moves the actual potable water during a draw; there is no buffer, heat exchanger or circulation pump. No attic air crosses into the house. Warm stagnation, first-draw peak temperature, bypass protection and HydroBoost inlet compatibility remain unresolved. See the [current design and calculations](direct-inlet-preheat.md); earlier storage studies do not define this scope.
 
 Avoid making occupied rooms the makeup or discharge path for an attic/outdoor connection. ENERGY STAR cautions that one-sided outdoor HPWH ducting causes pressure imbalance and that garage transfer can introduce contaminants. It also cautions against cold discharge near a thermostat. Rheem's support for certain exhaust-only fittings is not evidence of whole-house energy savings. [ENERGY STAR technical guide, pp. 7–8](https://www.energystar.gov/sites/default/files/2024-07/ENERGY%20STAR%20Heat%20Pump%20Water%20Heater%20Technical%20Guide%20508C.pdf).
 

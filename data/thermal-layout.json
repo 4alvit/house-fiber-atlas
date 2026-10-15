@@ -1,6 +1,15 @@
 {
   "as_of": "2026-10-15",
   "status": "Preliminary concept; unmeasured and unapproved for cutting",
+  "circuit_type": "direct_potable_mains_preheat",
+  "flow_sequence": [
+    "Potable mains at downstairs service",
+    "Potable up-riser",
+    "Two parallel 50 m attic branches",
+    "Preheated potable down-riser",
+    "Unresolved temperature-limit and connection detail",
+    "Original Rheem cold inlet"
+  ],
   "frame": "Existing house coordinates: X right, Y up, Z toward front facade; metres; not geographic north",
   "heater_floor_point_xyz_m": [
     5.83,
@@ -40,6 +49,62 @@
       3.0,
       11.4
     ]
+  ],
+  "common_pipes": [
+    {
+      "id": "potable_up_riser",
+      "function": "Mains water to attic inlet header",
+      "vertices_xyz_m": [
+        [
+          5.83,
+          -1.8599999999999999,
+          16.1
+        ],
+        [
+          5.83,
+          -1.8599999999999999,
+          15.426660465116282
+        ],
+        [
+          5.83,
+          3.0,
+          15.426660465116282
+        ],
+        [
+          4.2,
+          3.0,
+          11.4
+        ]
+      ],
+      "geometry_m": 9.877403818631194
+    },
+    {
+      "id": "preheated_down_riser",
+      "function": "Attic outlet header to original Rheem cold-inlet connection detail",
+      "vertices_xyz_m": [
+        [
+          4.2,
+          3.0,
+          11.4
+        ],
+        [
+          5.83,
+          3.0,
+          15.426660465116282
+        ],
+        [
+          5.83,
+          -1.8599999999999999,
+          15.426660465116282
+        ],
+        [
+          5.83,
+          -1.8599999999999999,
+          16.1
+        ]
+      ],
+      "geometry_m": 9.877403818631194
+    }
   ],
   "common_route_mode": "garage_offset_to_candidate_living_dining_partition_riser",
   "common_one_way_components_m": {
@@ -187,6 +252,7 @@
       ],
       "angular_centerline_m": 50.0,
       "planning_cut_m": 57,
+      "function": "One parallel potable branch from inlet header to outlet header at M",
       "status": "Concept routing envelope; not a shop drawing or verified clear path"
     },
     {
@@ -310,22 +376,25 @@
       ],
       "angular_centerline_m": 50.00000000000001,
       "planning_cut_m": 57,
+      "function": "One parallel potable branch from inlet header to outlet header at M",
       "status": "Concept routing envelope; not a shop drawing or verified clear path"
     }
   ],
   "collector_angular_centerline_total_m": 100.0,
   "collector_planning_cut_total_m": 114,
-  "reference_model_note": "Thermal reference uses exactly 100 m active plus 20 m insulated common pipe. Geometry is approximately 100 m plus 19.75 m via the candidate partition riser. Cut allowances are spare stock; if installed, include their volume/loss in the revised model.",
+  "reference_model_note": "Direct potable concept: two parallel 50 m attic branches plus 19.75 m of insulated up/down pipe via the candidate partition riser. The legacy loops geometry key denotes pipe shape, not circulation. Cut allowances are spare stock; installed lengths determine contained water volume and pressure loss.",
   "installation_constraints": [
     "Determine ceiling joists, roof members, wiring and HVAC before fixing a route; never drill or notch trusses from this drawing.",
     "The living/dining partition near the clock is a candidate riser, not a verified open cavity. Its plan thickness is not usable pipe space; inspect the complete garage-to-attic path and maintain required separation.",
-    "Each circuit has two distinct connections at M; coincident drawn endpoints are schematic, not a tee short circuit.",
-    "Use continuous rated oxygen-barrier tubing, compatible manifolds and swept bends meeting its exact minimum radius; no sharp field corners.",
+    "Each parallel branch has distinct inlet and outlet connections at M; coincident drawn endpoints are schematic, not a hydraulic short circuit.",
+    "Use tubing and fittings certified for potable water at the actual temperature and pressure, with compatible headers and swept bends meeting the exact minimum radius; no sharp field corners.",
     "Maintain service access to APs and future ventilation ducts; separate water from energized equipment and place no joints over it.",
     "Attic pipe must exchange heat with air, not be buried in insulation; shade/protect tubing from UV and hot flues.",
     "Manifold requires a reachable supporting frame, leak detection and a containment/drain strategy; no hidden joints in the ceiling.",
-    "Any selected buffer belongs downstairs on verified support, never on ceiling joists by default; 100 L is the compact candidate, 200 L only the benchmark.",
-    "The paired water lines and sensor cable need an approved sealed penetration through any garage fire separation."
+    "The original Rheem cold inlet also supplies the existing HydroBoost mixing arrangement. Permitted preheated-inlet limits and the connection/temperature-protection detail remain unresolved; no setpoint is selected here.",
+    "A cold service-bypass requires a designed operating and stagnation-management arrangement; bypassed wet attic pipe cannot remain an abandoned warm dead leg.",
+    "The existing Rheem T&P relief and its separate discharge remain independent of the attic path.",
+    "The potable up-riser, preheated down-riser and any sensor cable need an approved sealed penetration through any garage fire separation."
   ],
   "source_sha256": {
     "source/architecture.json": "59757c0b150fd62b3fb19f35a90baae2e6e5d139cc1e9314112c410f5ee2051c",
