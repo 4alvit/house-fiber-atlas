@@ -1,5 +1,7 @@
 # Independent calculation review
 
+> Historical review of the original 14-upper-floor-line model. It does not describe the current 18-line garage roof-route model. Current checks are in `exports/verification.json` and `scripts/verify.py`.
+
 Reviewed `data/design.json`, `source/architecture.json`, `scripts/calculate.py`, and generated `data/results.json`. This pass was read-only with respect to the main data and calculation. Independent check results are saved in `research/independent-calculation-check.json`.
 
 ## Result

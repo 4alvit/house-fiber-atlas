@@ -1,19 +1,20 @@
 {
   "date_local": "2026-10-14",
-  "design_version": 4,
+  "design_version": 5,
   "html_browser": "Codex in-app browser, narrow native viewport",
-  "default_v1": "245 m copper / 36.9 m LAN fiber route / 20 m longest; 18 rows rendered",
-  "switch_to_v3": "226 m copper / 38.8 m LAN fiber route / 20 m longest rendered",
-  "select_G04_v3": "1.60 m rise + 4.88 m attic + GNE 3.41 m shaft + 2.06 m lower horizontal + 0.05 m final drop rendered",
-  "allowance_16_percent_v3": "226 m rounded copper / 39.1 m LAN fiber route / 20 m longest rendered; restored to 15 percent and V1/all lines",
-  "layers": "Upper plan draws attic paths to risers; garage draws lower level independently. Four lower routes and grouped panel labels present.",
+  "default_v1": "275 m copper / 36.9 m LAN fiber route / 32 m longest; 18 rows rendered",
+  "switch_to_v3": "254 m copper / 38.8 m LAN fiber route / 29 m longest rendered",
+  "select_G04_v3": "1.60m rise +0.63m attic +1.20m roof entry +8.05m roof +3.61m exterior +7.57m lower horizontal +0.05m endpoint drop rendered",
+  "allowance_16_percent_v3": "Historical v3 check; not repeated for v5. Programmatic v5 cable totals and renderer formulas checked by agent.",
+  "layers": "Three distinct layers: attic toR1; outdoor facade/roof projection; lower garage route. All3candidates exact polylines checked against results.",
   "inventory": "Five direct Amazon product links rendered; 305 m OS2 steel armor/UPC, CCA exclusion and unverified 10G pair visible",
   "power": "V1 56.1V/160W/60C displays54.85V,3.65W,2.92A; 48V displays46.53V with out-of-range warning; switching toV3 updates feeder35m and46.44V; reloaded to defaultV1/54V/120W/60C",
   "browser_console_errors": [],
   "canvas_typescript": "Strict TypeScript passed against installed cursor/canvas SDK; managed/repo copies match",
-  "static_figures": "Figures05,06,08 updated;08,11,12 visually inspected this revision;12SVG/PNG pairs parsed and validated",
+  "static_figures": "v5 figures02,07,10 visually inspected; all12SVG/PNG pairs parsed and validated; power11/12 unchanged from inspected v4.",
   "physical_tests": "Not performed. No network, RuView or electrical configuration changed.",
   "power_topology": "Two identical netPower16P on direct DC; independent user-confirmed Orion5V->Pi3 branch; exact converter article/input/current pending",
   "switch_capacity": "16RJ45,18lines,2deficit; hypothetical24-port schedule explicitly separate",
-  "programmatic_ui_checks": "Agent verified144DC scenario values/status flags,3copper variants,18upper plan routes and4garage paths; strict TypeScript passed"
+  "programmatic_ui_checks": "Agent checked all3variants and12garage component sums, no duplicate outdoor subtotal; all144DCscenarios, strict TS, Canvas sync passed",
+  "select_G04_v1": "1.60m rise +3.71m attic +1.20m roof entry +8.05m roof +3.61m exterior +7.57m lower horizontal +0.05m endpoint drop rendered"
 }

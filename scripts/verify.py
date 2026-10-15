@@ -10,15 +10,19 @@ a = json.loads((R/'source/architecture.json').read_text())
 d = json.loads((R/'data/design.json').read_text())
 r = json.loads((R/'data/results.json').read_text())
 p = d['parameters']; g = d['garage']; gy = g['elevations']['garage_ceiling_service_y_upper_m']
+roof = g['roof_route']
+historical = json.loads((R/g['wall_riser_comparison_reference']).read_text())
 ends = {e['id']: e for e in d['endpoints']}
 candidates = {c['id']: c for c in d['candidates']}
 risers = {s['id']: s for s in g['risers']}
 garage_ends = [e for e in ends.values() if e['floor'] == 'garage']
-assert d['version'] == r['design_version'] == 4
+assert d['version'] == r['design_version'] == 5
 assert len(d['endpoints']) == len(ends) == 18
 assert len(candidates) == 3 and len(r['cables']) == 54
 assert len(garage_ends) == 4 and len(risers) == 4
 assert len(r['garage_riser_alternatives']) == 48
+assert g['active_route_mode'] == 'outdoor_roof'
+assert all(x['comparison_only'] and not x['selected'] for x in r['garage_riser_alternatives'])
 assert g['route_contract']['garage_switch'] is False
 assert d['user_confirmed']['garage_independent_copper_runs'] == 4
 assert len({tuple(ends[key][axis] for axis in ['x','y','z']) for key in ['G01','G02','G03']}) == 1
@@ -83,6 +87,17 @@ for shaft in risers.values():
     x, z = shaft['shaft_xz_m']
     x0, z0, x1, z1 = shaft['shared_wall_overlap_bounds_xz_m']
     assert x0 <= x <= x1 and z0 <= z <= z1
+assert poly.contains(Point(roof['roof_entry_xz']))
+assert roof['attic_entry_xyz'] == [roof['roof_entry_xz'][0],p['attic_cable_y_m'],roof['roof_entry_xz'][1]]
+assert roof['roof_entry_xyz'][::2] == roof['roof_entry_xz']
+assert roof['garage_exit_xyz'][1] == gy
+assert roof['outdoor_route_xyz'] == [roof['roof_entry_xyz'],roof['roof_turn_xyz'],roof['eave_xyz'],roof['garage_exit_xyz']]
+assert 'Separate' in roof['penetration'] and 'never' in roof['penetration']
+assert len(historical['garage_riser_alternatives']) == 48
+for row in r['garage_riser_alternatives']:
+    original = next(x for x in historical['garage_riser_alternatives'] if (x['candidate'],x['endpoint'],x['riser_id']) == (row['candidate'],row['endpoint'],row['riser_id']))
+    assert all(row[key] == value for key,value in original.items() if key != 'selected')
+    assert row['selected_in_wall_comparison'] == original['selected']
 
 # Each endpoint contributes one independently cabled route. Three co-located
 # panel ports remain three costs; the source does not gain an implicit switch.
@@ -90,22 +105,20 @@ def options(e):
     up = p['attic_cable_y_m']-p['switch_y_m']
     if e['floor'] != 'garage':
         return [(tuple(e['anchor']), up+p['attic_cable_y_m']-e['y']+math.dist(e['anchor'], [e['x'], e['z']]))]
-    choices = []
-    for shaft in risers.values():
-        fixed = (up + math.dist(shaft['attic_anchor_xz_m'], shaft['shaft_xz_m'])
-                 + p['attic_cable_y_m']-gy
-                 + math.dist(shaft['shaft_xz_m'], shaft['garage_ceiling_entry_xz_m'])
-                 + perimeter_distance(shaft['garage_ceiling_entry_xz_m'], e['garage_lane_entry_xz'])
-                 + math.dist(e['garage_lane_entry_xz'], [e['x'],e['z']]) + gy-e['y'])
-        choices.append((tuple(shaft['attic_anchor_xz_m']), fixed))
-    return choices
+    # Current routing has one nominated roof entry, not a choice among old shafts.
+    fixed = (up + math.dist(roof['attic_entry_xyz'],roof['roof_entry_xyz'])
+             + length(roof['outdoor_route_xyz'])
+             + math.dist(roof['garage_exit_xyz'],[roof['garage_exit_lane_xz'][0],gy,roof['garage_exit_lane_xz'][1]])
+             + perimeter_distance(roof['garage_exit_lane_xz'],e['garage_lane_entry_xz'])
+             + math.dist(e['garage_lane_entry_xz'],[e['x'],e['z']]) + gy-e['y'])
+    return [(tuple(roof['roof_entry_xz']),fixed)]
 
 endpoint_options = [options(e) for e in ends.values()]
 def expected_total(q):
     return sum(min(direct_or_boundary(tuple(q), terminal)+fixed for terminal, fixed in choices)
                for choices in endpoint_options)
 
-components = ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m']
+components = ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m','roof_entry_m','roof_m','exterior_m']
 for row in r['cables'] + r['garage_riser_alternatives']:
     e = ends[row['endpoint']]; c = candidates[row['candidate']]
     assert row['floor'] == e['floor']
@@ -114,13 +127,40 @@ for row in r['cables'] + r['garage_riser_alternatives']:
     assert row['route_xyz'][0] == [c['x'], c['y'], c['z']]
     assert row['route_xyz'][-1] == [e['x'], e['y'], e['z']]
     close(length(row['route_xyz']), row['geometric_m'])
-    close(sum(row[key] for key in components), row['geometric_m'])
+    close(sum(row.get(key,0) for key in components), row['geometric_m'])
     close(row['attic_m'], length(row['path_xz']))
     close(row['up_m'], p['attic_cable_y_m']-c['y'])
     close(row['slack_m'], p['copper_slack_switch_m']+p['copper_slack_endpoint_m'])
     close(row['design_m'], row['geometric_m']*(1+p['route_allowance_fraction'])+row['slack_m'])
     assert row['cut_m'] == math.ceil(row['design_m'])
-    if e['floor'] == 'garage':
+    if e['floor'] == 'garage' and not row.get('comparison_only',False):
+        assert row['route_mode'] == 'outdoor_roof' and row['riser_id'] is None
+        assert row['roof_entry_id'] == roof['id']
+        assert row['roof_entry_xz'] == roof['roof_entry_xz'] == row['path_xz'][-1]
+        assert row['outdoor_route_xyz'] == roof['outdoor_route_xyz']
+        assert row['garage_path_xz'][0] == roof['garage_exit_lane_xz']
+        assert row['garage_path_xz'][-1] == e['garage_lane_entry_xz']
+        assert all(garage_poly.covers(LineString([u,v])) and ring.buffer(1e-7).covers(LineString([u,v]))
+                   for u,v in zip(row['garage_path_xz'],row['garage_path_xz'][1:]) if math.dist(u,v)>1e-9)
+        assert garage_poly.covers(LineString([e['garage_lane_entry_xz'],[e['x'],e['z']]]))
+        close(row['garage_perimeter_m'],perimeter_distance(roof['garage_exit_lane_xz'],e['garage_lane_entry_xz']))
+        close(length(row['garage_path_xz']),row['garage_perimeter_m'])
+        close(row['garage_wall_tail_m'],math.dist(roof['garage_exit_xyz'],[roof['garage_exit_lane_xz'][0],gy,roof['garage_exit_lane_xz'][1]]))
+        close(row['garage_endpoint_tail_m'],math.dist(e['garage_lane_entry_xz'],[e['x'],e['z']]))
+        close(row['garage_m'],row['garage_perimeter_m']+row['garage_wall_tail_m']+row['garage_endpoint_tail_m'])
+        close(row['roof_entry_m'],math.dist(roof['attic_entry_xyz'],roof['roof_entry_xyz']))
+        close(row['roof_m'],sum(length(segment) for segment in roof['roof_segments']))
+        close(row['exterior_m'],sum(length(segment) for segment in roof['exterior_segments']))
+        close(row['outdoor_m'],row['roof_m']+row['exterior_m'])
+        close(row['outdoor_m'],length(row['outdoor_route_xyz']))
+        assert row['shaft_m'] == row['attic_tail_m'] == row['external_tail_m'] == 0
+        close(row['down_m'],gy-e['y'])
+        start=row['route_xyz'].index(roof['roof_entry_xyz'])
+        assert row['route_xyz'][start-1] == roof['attic_entry_xyz']
+        assert row['route_xyz'][start:start+len(roof['outdoor_route_xyz'])] == roof['outdoor_route_xyz']
+        assert row['route_xyz'][start+len(roof['outdoor_route_xyz'])] == [roof['garage_exit_lane_xz'][0],gy,roof['garage_exit_lane_xz'][1]]
+        anchor=tuple(roof['roof_entry_xz'])
+    elif e['floor'] == 'garage':
         shaft = risers[row['riser_id']]; sx, sz = shaft['shaft_xz_m']
         assert row['path_xz'][-1] == shaft['attic_anchor_xz_m']
         assert row['garage_path_xz'][0] == shaft['garage_ceiling_entry_xz_m']
@@ -146,6 +186,9 @@ for row in r['cables'] + r['garage_riser_alternatives']:
         close(row['down_m'], p['attic_cable_y_m']-e['y'])
         close(row['external_tail_m'], math.dist(e['anchor'], [e['x'],e['z']]))
         assert row['path_xz'][-1] == e['anchor']
+        assert row['route_mode'] == 'upper_attic'
+        assert row['outdoor_route_xyz'] == [] and row['roof_entry_id'] is None and row['roof_entry_xz'] is None
+        assert all(row[key] == 0 for key in ['roof_entry_m','roof_m','exterior_m','outdoor_m'])
         anchor = tuple(e['anchor'])
     close(row['attic_m'], direct_or_boundary((c['x'],c['z']), anchor))
 
@@ -153,11 +196,9 @@ for c in candidates.values():
     for e in garage_ends:
         alternatives = [x for x in r['garage_riser_alternatives'] if x['candidate'] == c['id'] and x['endpoint'] == e['id']]
         assert len(alternatives) == 4 and {x['riser_id'] for x in alternatives} == set(risers)
-        selected = [x for x in alternatives if x['selected']]
+        selected = [x for x in alternatives if x['selected_in_wall_comparison']]
         assert len(selected) == 1
-        row = next(x for x in r['cables'] if x['candidate'] == c['id'] and x['endpoint'] == e['id'])
-        assert selected[0]['riser_id'] == row['riser_id']
-        close(min(x['geometric_m'] for x in alternatives), row['geometric_m'])
+        close(min(x['geometric_m'] for x in alternatives), selected[0]['geometric_m'])
 
 for s in r['summary']:
     rows = [x for x in r['cables'] if x['candidate'] == s['id']]
@@ -173,6 +214,20 @@ for s in r['summary']:
     f = s['fiber']
     close(length(f['route_xyz']), f['geometric_m'])
     close(sum(f[k] for k in ['attic_m','house_up_m','house_descent_m','outside_offset_m','duct_m','shed_tail_m','shed_rise_m']), f['geometric_m'])
+    assert s['garage_route_mode'] == 'outdoor_roof'
+    old=next(x for x in historical['summary'] if x['id'] == s['id'])
+    assert s['fiber'] == old['fiber'], 'Garage route update must not change fiber/power length proxy'
+    close(s['historical_wall_comparison']['copper_geometric_m'],old['copper_geometric_m'])
+    close(s['historical_wall_comparison']['additional_geometry_m'],s['copper_geometric_m']-old['copper_geometric_m'])
+
+assert len(r['garage_roof_sensitivity']) == 3*len(roof['sensitivity_extra_common_outdoor_m'])
+for item in r['garage_roof_sensitivity']:
+    extra=item['extra_common_outdoor_m_per_run']
+    s=next(x for x in r['summary'] if x['id'] == item['candidate'])
+    close(item['added_total_geometry_m'],4*extra)
+    close(item['copper_geometric_m'],s['copper_geometric_m']+4*extra)
+    close(item['copper_design_m'],s['copper_design_m']+4*extra*(1+p['route_allowance_fraction']))
+    close(item['copper_cut_m'],sum(math.ceil((x['geometric_m']+(extra if x['floor']=='garage' else 0))*(1+p['route_allowance_fraction'])+x['slack_m']) for x in r['cables'] if x['candidate']==s['id']))
 
 for x, z, total in r['grid']:
     assert poly.contains(Point(x,z))
@@ -184,7 +239,7 @@ close(best[2], r['grid_min']['copper_geometric_m'])
 for e in ends.values():
     if e['kind'] == 'ap':
         assert Polygon(next(room['polygon'] for room in a['rooms'] if room['id'] == e['room'])).contains(Point(e['x'],e['z']))
-for filename, count in [('cable-schedule.csv',54),('garage-riser-alternatives.csv',48)]:
+for filename, count in [('cable-schedule.csv',54),('historical-garage-wall-riser-alternatives-v4.csv',48),('garage-roof-sensitivity.csv',len(r['garage_roof_sensitivity']))]:
     with (R/'exports'/filename).open() as f:
         assert len(list(csv.DictReader(f))) == count
 for suffix in ['svg','png']:
@@ -206,11 +261,12 @@ for href in re.findall(r'\]\(([^)]+)\)',(R/'README.md').read_text()):
 receipt = json.loads((R/'infrastructure/provisioning-receipt.json').read_text())
 assert receipt['repository']['private'] is True
 verification = {
-    'date_local':'2026-10-14','design_version':4,'routes':54,'garage_routes':12,
-    'garage_riser_alternatives':48,'independent_route_cost_checks':'all 54 selected and 48 alternative routes; all optimization grid points',
+    'date_local':'2026-10-14','design_version':5,'routes':54,'garage_routes':12,
+    'historical_garage_riser_alternatives':48,'independent_route_cost_checks':'all 54 current routes, 48 historical wall alternatives, and all current optimization grid points; historical wall paths are excluded from active grid',
     'grid_points_checked':len(r['grid']),'fiber_routes':3,'figures':12,'figure_formats':['SVG','PNG'],
     'accounting':'passed','route_containment':'attic paths and garage ceiling perimeter paths passed within assumed geometry; wall transitions checked separately',
-    'garage_routing':'four independent cables; best full route among four aligned-wall risers; both perimeter arcs considered',
+    'garage_routing':'four independent outdoor cables via provisional roof entry R1; shortest garage perimeter arc per endpoint; exterior wall tail counted once',
+    'garage_roof_sensitivity':'each additional common outdoor metre adds 4 total geometric metres and 4.6 design metres before rounding',
     'portable_html':'passed, embedded SVG/data, no external requests',
     'prior_upper_only_review':'research/independent-calculation-check.json (historical 14-endpoint model)',
     'limitations':'No physical survey, empty wall cavity, construction clearance, equipment port compatibility or RF coverage test performed'}

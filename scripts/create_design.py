@@ -27,7 +27,7 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'front entry
 {'id':'V3','name':'Студия · перегородка у входа','x':3.37597,'y':1.4,'z':11.45,'preferred':False,'basis':'East B3 partition shared with dining room (not hall); furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':[4.55,0.0],'house_drop_xz':[4.55,-.20],'waypoints_xz':[[4.55,-.20],[3.50,-.20],[3.50,-5.00],[4.53,-5.00]],'shed_switch_xz':[4.53,-5.50],'shed_switch_above_yard_m':1.4,'basis':'Proposed protected perimeter/central-clear-lane duct, through provisional gap between play and solar zones; utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
-d['version']=4
+d['version']=5
 d['user_confirmed'].update({
  'att_input':'fiber directly into gateway',
  'fiber_strands_available':2,
@@ -79,14 +79,15 @@ d['garage']=garage
 d['user_confirmed'].update({'garage_under_living':True,'garage_independent_copper_runs':4,'garage_switch':False,
  'garage_device_grouping':'water-level converter, Victron meter and Vue3 ESPHome at one panel near entrance',
  'garage_camera':'deep in garage, facing vehicle gates',
- 'garage_coordinates':'provisional; entry interpreted as west pedestrian entry, not surveyed'})
+ 'garage_coordinates':'provisional; entry interpreted as west pedestrian entry, not surveyed',
+ 'garage_cable_route':'four separate outdoor Ethernet runs via roof to a separate sealed attic penetration near the ventilation pipe at the corridor beginning approached from living/dining; exact geometry unmeasured'})
 names={'G01':'Датчик уровня воды · Ethernet','G02':'Счётчик Victron · Ethernet',
        'G03':'Vue3 ESPHome · Ethernet','G04':'Камера гаража → ворота'}
 for e in ends:e['floor']='upper'
 for e in selected['endpoints']:
  x,y,z=e['position_xyz_upper_m']
  endpoint=point(e['id'],names[e['id']],'G',x,y,z,'camera' if e['id']=='G04' else 'iot',basis=e['basis'])
- endpoint.update(floor='garage',routing='wall_riser_and_garage_perimeter',
+ endpoint.update(floor='garage',routing='outdoor_roof_and_garage_perimeter',
                  garage_lane_entry_xz=e['ceiling_lane_entry_xz_m'],
                  height_above_garage_floor_m=e['height_above_garage_floor_m'],
                  location_status=e['location_status'])

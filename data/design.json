@@ -1,6 +1,6 @@
 {
   "name": "House Fiber Atlas",
-  "version": 4,
+  "version": 5,
   "user_confirmed": {
     "porch": "front entry",
     "five_ap_rooms": [
@@ -27,6 +27,7 @@
     "garage_device_grouping": "water-level converter, Victron meter and Vue3 ESPHome at one panel near entrance",
     "garage_camera": "deep in garage, facing vehicle gates",
     "garage_coordinates": "provisional; entry interpreted as west pedestrian entry, not surveyed",
+    "garage_cable_route": "four separate outdoor Ethernet runs via roof to a separate sealed attic penetration near the ventilation pipe at the corridor beginning approached from living/dining; exact geometry unmeasured",
     "house_switch_supply": "direct battery DC over copper AWG12 from shed",
     "battery_charge_upper_v": 56.1,
     "battery_capacity_kwh": 36,
@@ -301,7 +302,7 @@
       ],
       "basis": "One common panel near garage entrance. Assumes west pedestrian entry A02, handoff just south of opening; if entrance means vehicle gates or north lobby doorway, revise point. Three distinct cable runs/ports, not one shared Ethernet line.",
       "floor": "garage",
-      "routing": "wall_riser_and_garage_perimeter",
+      "routing": "outdoor_roof_and_garage_perimeter",
       "garage_lane_entry_xz": [
         1.821263758389262,
         16.5
@@ -323,7 +324,7 @@
       ],
       "basis": "One common panel near garage entrance. Assumes west pedestrian entry A02, handoff just south of opening; if entrance means vehicle gates or north lobby doorway, revise point. Three distinct cable runs/ports, not one shared Ethernet line.",
       "floor": "garage",
-      "routing": "wall_riser_and_garage_perimeter",
+      "routing": "outdoor_roof_and_garage_perimeter",
       "garage_lane_entry_xz": [
         1.821263758389262,
         16.5
@@ -345,7 +346,7 @@
       ],
       "basis": "One common panel near garage entrance. Assumes west pedestrian entry A02, handoff just south of opening; if entrance means vehicle gates or north lobby doorway, revise point. Three distinct cable runs/ports, not one shared Ethernet line.",
       "floor": "garage",
-      "routing": "wall_riser_and_garage_perimeter",
+      "routing": "outdoor_roof_and_garage_perimeter",
       "garage_lane_entry_xz": [
         1.821263758389262,
         16.5
@@ -365,9 +366,9 @@
         6.0,
         13.65
       ],
-      "basis": "Near north/rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Route through GNE aligned wall, not arbitrary vertical through upper room floor.",
+      "basis": "Near rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Current cable route follows the garage ceiling perimeter to the common exterior/roof feed; exact coordinates remain provisional.",
       "floor": "garage",
-      "routing": "wall_riser_and_garage_perimeter",
+      "routing": "outdoor_roof_and_garage_perimeter",
       "garage_lane_entry_xz": [
         6.0,
         13.567400000000001
@@ -519,7 +520,7 @@
     "recognition_status": "experimental; no claimed improvement or qualified fall/posture/position detection"
   },
   "garage": {
-    "schema": "house-fiber-atlas.garage-context.v1",
+    "schema": "house-fiber-atlas.garage-context.v2",
     "source": {
       "files": [
         "home-floorplan-3d/floor_ground.py",
@@ -530,7 +531,8 @@
       "garage_under_living": "user_confirmed",
       "source_device_inventory": "ground inventory items empty; requested device locations absent",
       "no_live_access": true,
-      "user_update": "Three wired devices co-located at one panel near garage entrance; camera deep in garage aimed at vehicle gates. Exact coordinates still unmeasured."
+      "user_update": "Three wired devices co-located at one panel near garage entrance; camera deep in garage aimed at vehicle gates. Exact coordinates still unmeasured.",
+      "user_route_update": "Four separate outdoor Ethernet runs from garage, over house roof to attic entry near the ventilation pipe at the corridor beginning approached from living/dining. Exact exit, pipe position and roof heights unmeasured."
     },
     "frame": "Metres; X/Z shared plan datums; +Y up; upper finished floor Y=0; no geographic north established",
     "elevations": {
@@ -854,7 +856,7 @@
               ],
               "description": "Toward vehicle gates at increasing plan Z; optical field of view unverified"
             },
-            "basis": "Near north/rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Route through GNE aligned wall, not arbitrary vertical through upper room floor."
+            "basis": "Near rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Current cable route follows the garage ceiling perimeter to the common exterior/roof feed; exact coordinates remain provisional."
           }
         ]
       },
@@ -1012,26 +1014,140 @@
       "garage_switch": false,
       "sequence": [
         "House switch rise to attic",
-        "Shortest legal attic path to chosen riser attic anchor",
-        "Any anchor-to-shaft horizontal tail at attic level",
-        "Vertical shaft in aligned upper/garage wall to garage ceiling service plane",
-        "Horizontal tail through wall to garage perimeter ceiling lane",
-        "Shortest admissible clockwise/counterclockwise perimeter lane to endpoint lane entry",
-        "Endpoint horizontal tail at garage ceiling level",
-        "Final vertical drop to endpoint proposed height"
+        "Shortest attic path to R1 at the corridor beginning",
+        "Vertical attic-to-roof cable penetration next to the ventilation pipe",
+        "Provisional route across roof and down exterior facade",
+        "Single horizontal wall transition from exterior exit to garage perimeter ceiling lane",
+        "Shortest garage perimeter arc to each endpoint",
+        "Endpoint horizontal tail and final drop"
       ],
-      "shared_riser": "Four separate cables may share a suitable pathway; calculate full route length separately per endpoint, never once as a trunk.",
-      "independent_risers": "Choose any validated supplied shaft per cable using complete attic and garage path cost; current candidate split is GW for the three panel runs and GNE for camera. GE-N and GE are alternative aligned-wall scenarios. There is no garage Ethernet switch."
+      "shared_riser": "No active interior wall riser. Four separate cables share an outdoor route corridor; each cable contributes its full length.",
+      "independent_risers": "The four historical wall risers are retained solely for comparison; they are not candidates in the active minimum or grid."
     },
     "risks": [
       "Existing floor-to-floor height unmeasured",
-      "Shared wall overlap is geometric only; no verified empty continuous shaft",
       "Garage fire separation and penetrations require appropriate site-approved detailing",
-      "Front ceiling lane could conflict with garage door tracks/openers; reroute or use rear perimeter if needed",
-      "East utility region contains heaters/HVAC/laundry and possible flues; preserve clearances",
-      "Grouping at one panel near the entrance and deep camera direction are user-confirmed; coordinates, heights and specific entrance interpretation remain provisional."
+      "Grouping at one panel near the entrance and deep camera direction are user-confirmed; coordinates, heights and specific entrance interpretation remain provisional.",
+      "Vent-pipe position, roof shape, eave/roof heights and exterior exit are not surveyed; routing dimensions are provisional scenario values.",
+      "Four exterior Ethernet runs require cable and installation details suitable for the actual roof/exposure; the drawing does not establish route clearance or protection."
     ],
     "selected_scenario": "confirmed_grouped_panel_and_deep_camera",
+    "active_route_mode": "outdoor_roof",
+    "wall_risers_status": "Historical interior-wall comparison only; not the selected design-v5 routing method",
+    "wall_riser_comparison_reference": "data/snapshots/garage-wall-risers-v4.json",
+    "roof_route": {
+      "id": "R1",
+      "status": "selected preliminary scenario; all exit/roof/pipe coordinates and roof heights are assumptions",
+      "roof_entry_xz": [
+        3.9,
+        11.1
+      ],
+      "roof_entry_xyz": [
+        3.9,
+        4.2,
+        11.1
+      ],
+      "attic_entry_xyz": [
+        3.9,
+        3.0,
+        11.1
+      ],
+      "entry_basis": "Corridor H meets dining D at Z=11.1633. X=3.90,Z=11.10 approximates the corridor beginning approached from living via dining; no ventilation-pipe coordinate is present in the source model.",
+      "penetration": "Separate properly sealed cable penetration near the ventilation pipe; never route cable inside an operating ventilation, plumbing vent or flue.",
+      "garage_exit_lane_xz": [
+        1.821263758389262,
+        16.5
+      ],
+      "garage_exit_xyz": [
+        1.45,
+        -0.4099999999999997,
+        16.5
+      ],
+      "eave_xyz": [
+        1.45,
+        3.2,
+        16.5
+      ],
+      "roof_turn_xyz": [
+        3.9,
+        4.2,
+        16.5
+      ],
+      "outdoor_route_xyz": [
+        [
+          3.9,
+          4.2,
+          11.1
+        ],
+        [
+          3.9,
+          4.2,
+          16.5
+        ],
+        [
+          1.45,
+          3.2,
+          16.5
+        ],
+        [
+          1.45,
+          -0.4099999999999997,
+          16.5
+        ]
+      ],
+      "outdoor_route_direction": "house roof entry to garage facade exit; four separate cables follow the common corridor",
+      "roof_segments": [
+        [
+          [
+            3.9,
+            4.2,
+            11.1
+          ],
+          [
+            3.9,
+            4.2,
+            16.5
+          ]
+        ],
+        [
+          [
+            3.9,
+            4.2,
+            16.5
+          ],
+          [
+            1.45,
+            3.2,
+            16.5
+          ]
+        ]
+      ],
+      "exterior_segments": [
+        [
+          [
+            1.45,
+            3.2,
+            16.5
+          ],
+          [
+            1.45,
+            -0.4099999999999997,
+            16.5
+          ]
+        ]
+      ],
+      "roof_shape_status": "Two-segment length proxy only. Not a traced roof shape, measured pitch, ridge location or construction detail.",
+      "exit_basis": "Common west facade exit near provisional panel location. Wall-to-lane horizontal tail is charged once under garage_wall_tail_m, not outdoor_m.",
+      "sensitivity_extra_common_outdoor_m": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        5
+      ],
+      "sensitivity_interpretation": "An extra metre in the common outdoor route adds one metre to each of four independent cables: +4 m total geometry before slack and allowance. Negative changes represent a shorter measured route, not a new plotted polyline."
+    },
     "selected_endpoints": [
       {
         "id": "G01",
@@ -1106,7 +1222,7 @@
           ],
           "description": "Toward vehicle gates at increasing plan Z; optical field of view unverified"
         },
-        "basis": "Near north/rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Route through GNE aligned wall, not arbitrary vertical through upper room floor."
+        "basis": "Near rear garage-lobby boundary, inset west of east shoulder for a potential clear view toward vehicle opening. Current cable route follows the garage ceiling perimeter to the common exterior/roof feed; exact coordinates remain provisional."
       }
     ]
   },

@@ -32,6 +32,7 @@ def shortest(start,end):
  return [nodes[k] for k in path[::-1]]
 def length(path):return sum(math.dist(x,y) for x,y in zip(path,path[1:]))
 garage=d['garage'];garage_y=garage['elevations']['garage_ceiling_service_y_upper_m']
+roof=garage['roof_route']
 lane=garage['garage_perimeter_ceiling_lane_xz_m']
 lane_ring=LineString(lane+[lane[0]])
 lane_stations=[0.]
@@ -47,17 +48,14 @@ def perimeter_path(start,end):
   return [list(u)]+[point for _,point in middle]+[list(v)]
  paths=[forward(start,end),list(reversed(forward(end,start)))]
  return min(paths,key=length)
-def lower_parts(e,riser):
- path=perimeter_path(riser['garage_ceiling_entry_xz_m'],e['garage_lane_entry_xz'])
- wall=math.dist(riser['shaft_xz_m'],riser['garage_ceiling_entry_xz_m'])
- tail=math.dist(e['garage_lane_entry_xz'],[e['x'],e['z']])
- return dict(garage_path_xz=path,garage_perimeter_m=length(path),garage_wall_tail_m=wall,
-             garage_endpoint_tail_m=tail,garage_m=length(path)+wall+tail,
-             attic_tail_m=math.dist(riser['attic_anchor_xz_m'],riser['shaft_xz_m']),
-             shaft_m=p['attic_cable_y_m']-garage_y,down_m=garage_y-e['y'])
-lower_cache={(e['id'],riser['id']):lower_parts(e,riser) for e in d['endpoints'] if e['floor']=='garage' for riser in garage['risers']}
 def finish_cable(c,e,path,route,parts,riser_id=None):
- geom=sum(parts[k] for k in ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m'])
+ for key in ['roof_entry_m','roof_m','exterior_m']:parts.setdefault(key,0.)
+ parts.setdefault('outdoor_route_xyz',[])
+ parts.setdefault('roof_entry_xz',None)
+ parts.setdefault('roof_entry_id',None)
+ parts.setdefault('route_mode','upper_attic' if e['floor']=='upper' else 'historical_wall_riser')
+ parts['outdoor_m']=parts['roof_m']+parts['exterior_m']
+ geom=sum(parts[k] for k in ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m','roof_entry_m','roof_m','exterior_m'])
  if min(parts[k] for k in ['up_m','down_m','shaft_m']) < -1e-9:raise ValueError('Invalid vertical routing height')
  slack=p['copper_slack_switch_m']+p['copper_slack_endpoint_m'];design=geom*(1+p['route_allowance_fraction'])+slack
  return dict(candidate=c['id'],endpoint=e['id'],name=e['name'],kind=e['kind'],floor=e['floor'],riser_id=riser_id,
@@ -72,20 +70,31 @@ def upper_cable(c,e):
  parts=dict(attic_m=attic,external_tail_m=tail,up_m=up,down_m=down,attic_tail_m=0.,shaft_m=0.,garage_m=0.,
             garage_perimeter_m=0.,garage_wall_tail_m=0.,garage_endpoint_tail_m=0.,garage_path_xz=[])
  return finish_cable(c,e,path,route,parts)
-def garage_cable(c,e,riser):
- path=shortest([c['x'],c['z']],riser['attic_anchor_xz_m']);parts=lower_cache[e['id'],riser['id']].copy()
+def roof_lower_parts(e):
+ path=perimeter_path(roof['garage_exit_lane_xz'],e['garage_lane_entry_xz'])
+ wall=math.dist(roof['garage_exit_xyz'],[roof['garage_exit_lane_xz'][0],garage_y,roof['garage_exit_lane_xz'][1]])
+ tail=math.dist(e['garage_lane_entry_xz'],[e['x'],e['z']])
+ return dict(garage_path_xz=path,garage_perimeter_m=length(path),garage_wall_tail_m=wall,
+             garage_endpoint_tail_m=tail,garage_m=length(path)+wall+tail,
+             attic_tail_m=0.,shaft_m=0.,down_m=garage_y-e['y'],
+             roof_entry_m=math.dist(roof['attic_entry_xyz'],roof['roof_entry_xyz']),
+             roof_m=sum(length(segment) for segment in roof['roof_segments']),
+             exterior_m=sum(length(segment) for segment in roof['exterior_segments']),
+             outdoor_route_xyz=roof['outdoor_route_xyz'],roof_entry_xz=roof['roof_entry_xz'],
+             roof_entry_id=roof['id'],route_mode='outdoor_roof')
+roof_lower_cache={e['id']:roof_lower_parts(e) for e in d['endpoints'] if e['floor']=='garage'}
+def roof_cable(c,e):
+ path=shortest([c['x'],c['z']],roof['roof_entry_xz']);parts=roof_lower_cache[e['id']].copy()
  parts.update(attic_m=length(path),external_tail_m=0.,up_m=p['attic_cable_y_m']-c['y'])
- sx,sz=riser['shaft_xz_m']
  route=[[c['x'],c['y'],c['z']]]+[[x,p['attic_cable_y_m'],z] for x,z in path]
- if parts['attic_tail_m']:route.append([sx,p['attic_cable_y_m'],sz])
- route.append([sx,garage_y,sz])
+ route.extend(parts['outdoor_route_xyz'])
  route.extend([x,garage_y,z] for x,z in parts['garage_path_xz'])
  if parts['garage_endpoint_tail_m']:route.append([e['x'],garage_y,e['z']])
  route.append([e['x'],e['y'],e['z']])
- return finish_cable(c,e,path,route,parts,riser['id'])
+ return finish_cable(c,e,path,route,parts)
 def cable(c,e):
  if e['floor']!='garage':return upper_cable(c,e)
- return min((garage_cable(c,e,riser) for riser in garage['risers']),key=lambda row:row['geometric_m'])
+ return roof_cable(c,e)
 def fiber(c,yard_depth=None,floor_drop=None):
  f=d['fiber'];floor_drop=p['yard_below_upper_floor_m'] if floor_drop is None else floor_drop
  yard_depth=p['yard_depth_m'] if yard_depth is None else yard_depth
@@ -104,7 +113,9 @@ def fiber(c,yard_depth=None,floor_drop=None):
  geom=up+attic+outside+descent+duct_m+rise+shed_tail_m
  route=[[c['x'],c['y'],c['z']]]+[[x,p['attic_cable_y_m'],z] for x,z in path]+[[duct[0][0],p['attic_cable_y_m'],duct[0][1]]]+[[x,ground_y,z] for x,z in duct]+[[duct[-1][0],-floor_drop+f['shed_switch_above_yard_m'],duct[-1][1]],[shed[0],-floor_drop+f['shed_switch_above_yard_m'],shed[1]]]
  return dict(attic_m=attic,house_up_m=up,house_descent_m=descent,outside_offset_m=outside,duct_m=duct_m,shed_tail_m=shed_tail_m,shed_rise_m=rise,geometric_m=geom,design_m=geom*(1+p['route_allowance_fraction'])+p['fiber_slack_house_m']+p['fiber_slack_shed_m'],route_xyz=route,path_xz=path,duct_xz=duct)
-rows=[];summary=[];alternatives=[]
+rows=[];summary=[]
+wall_snapshot=json.loads((ROOT/garage['wall_riser_comparison_reference']).read_text())
+alternatives=[dict(x,selected=False,selected_in_wall_comparison=x['selected'],comparison_only=True) for x in wall_snapshot['garage_riser_alternatives']]
 for c in d['candidates']:
  r=[cable(c,e) for e in d['endpoints']];rows+=r;f=fiber(c)
  totals={}
@@ -112,12 +123,14 @@ for c in d['candidates']:
   subset=[x for x in r if x['floor']==floor]
   totals[floor+'_runs']=len(subset)
   totals.update({floor+'_'+field:sum(x[field] for x in subset) for field in ['geometric_m','design_m','cut_m']})
- totals['components_m']={field:sum(x[field] for x in r) for field in ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m','garage_perimeter_m','garage_wall_tail_m','garage_endpoint_tail_m','slack_m']}
+ totals['components_m']={field:sum(x[field] for x in r) for field in ['attic_m','attic_tail_m','external_tail_m','up_m','down_m','shaft_m','garage_m','garage_perimeter_m','garage_wall_tail_m','garage_endpoint_tail_m','roof_entry_m','roof_m','exterior_m','outdoor_m','slack_m']}
+ previous=next(x for x in wall_snapshot['summary'] if x['id']==c['id'])
+ totals['garage_route_mode']='outdoor_roof'
+ totals['historical_wall_comparison']={'status':'superseded internal-wall scenario, not the active route',
+                                      'copper_geometric_m':previous['copper_geometric_m'],
+                                      'copper_cut_m':previous['copper_cut_m'],
+                                      'additional_geometry_m':sum(x['geometric_m'] for x in r)-previous['copper_geometric_m']}
  summary.append(dict(**c,copper_geometric_m=sum(x['geometric_m'] for x in r),copper_design_m=sum(x['design_m'] for x in r),copper_cut_m=sum(x['cut_m'] for x in r),longest_cut_m=max(x['cut_m'] for x in r),fiber=f,**totals))
- for e in d['endpoints']:
-  if e['floor']!='garage':continue
-  chosen=next(x['riser_id'] for x in r if x['endpoint']==e['id'])
-  alternatives.extend(dict(**garage_cable(c,e,riser),selected=riser['id']==chosen) for riser in garage['risers'])
 # Prepare corner-to-terminal shortest distances once for the global 0.20m grid.
 terminals=[];endpoint_options=[]
 def terminal_id(point):
@@ -128,12 +141,9 @@ up=p['attic_cable_y_m']-p['switch_y_m']
 if any(c['y']!=p['switch_y_m'] for c in d['candidates']):raise ValueError('Grid requires a common candidate height')
 for e in d['endpoints']:
  if e['floor']=='garage':
-  choices=[]
-  for riser in garage['risers']:
-   lower=lower_cache[e['id'],riser['id']]
-   fixed=up+sum(lower[k] for k in ['attic_tail_m','shaft_m','garage_m','down_m'])
-   choices.append((terminal_id(riser['attic_anchor_xz_m']),fixed))
-  endpoint_options.append(choices)
+  lower=roof_lower_cache[e['id']]
+  fixed=up+sum(lower[k] for k in ['garage_m','down_m','roof_entry_m','roof_m','exterior_m'])
+  endpoint_options.append([(terminal_id(roof['roof_entry_xz']),fixed)])
  else:
   fixed=up+p['attic_cable_y_m']-e['y']+math.dist(e['anchor'],[e['x'],e['z']])
   endpoint_options.append([(terminal_id(e['anchor']),fixed)])
@@ -150,10 +160,23 @@ for ix in range(1,39):
 best=min(grid,key=lambda x:x[2])
 for s in summary:s['extra_copper_vs_best_grid_m']=s['copper_geometric_m']-best[2]
 sensitivity=[{'yard_depth_m':depth,'floor_drop_m':drop,**{c['id']:fiber(c,depth,drop)['design_m'] for c in d['candidates']}} for depth in [5,7,10,15] for drop in [1.8,2.86,3.2]]
-results=dict(design_version=d['version'],assumptions=p,garage=garage,summary=summary,cables=rows,garage_riser_alternatives=alternatives,grid_min={'x':best[0],'z':best[1],'copper_geometric_m':best[2],'grid_step_m':.2,'endpoint_count':len(d['endpoints']),'scope':'Global grid inside assumed attic footprint; full 18-run cost including best of four wall risers and shortest garage perimeter arc per garage cable; not limited to mountable wall cavities'},grid=grid,fiber_sensitivity=sensitivity)
+roof_sensitivity=[]
+for s in summary:
+ for extra in roof['sensitivity_extra_common_outdoor_m']:
+  candidate_rows=[row for row in rows if row['candidate']==s['id']]
+  revised=[(row['geometric_m']+(extra if row['floor']=='garage' else 0))*(1+p['route_allowance_fraction'])+row['slack_m'] for row in candidate_rows]
+  roof_sensitivity.append(dict(candidate=s['id'],extra_common_outdoor_m_per_run=extra,
+                               added_total_geometry_m=4*extra,copper_geometric_m=s['copper_geometric_m']+4*extra,
+                               copper_design_m=sum(revised),copper_cut_m=sum(math.ceil(value) for value in revised),
+                               interpretation='Length-only uncertainty; 4 separate cables, not a new measured or plotted roof geometry'))
+results=dict(design_version=d['version'],assumptions=p,garage=garage,summary=summary,cables=rows,
+             garage_riser_alternatives=alternatives,garage_riser_alternatives_status='historical comparison only; all selected=false in current design',
+             garage_wall_comparison_reference=garage['wall_riser_comparison_reference'],garage_roof_sensitivity=roof_sensitivity,
+             grid_min={'x':best[0],'z':best[1],'copper_geometric_m':best[2],'grid_step_m':.2,'endpoint_count':len(d['endpoints']),
+                       'scope':'Global grid inside assumed attic footprint; full 18-run cost with four garage cables via the fixed provisional roof entry R1, outdoor route and shortest garage perimeter arcs; no historical wall riser optimization; not limited to mountable wall cavities'},grid=grid,fiber_sensitivity=sensitivity)
 (ROOT/'data/results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
 def scalar_rows(rows):return [{k:v for k,v in row.items() if not isinstance(v,(list,dict,tuple))} for row in rows]
-for filename,data in [('cable-schedule.csv',scalar_rows(rows)),('garage-riser-alternatives.csv',scalar_rows(alternatives)),('fiber-sensitivity.csv',sensitivity)]:
+for filename,data in [('cable-schedule.csv',scalar_rows(rows)),('garage-roof-sensitivity.csv',roof_sensitivity),('fiber-sensitivity.csv',sensitivity)]:
  with (ROOT/'exports'/filename).open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator="\n");w.writeheader();w.writerows(data)
 # Route-by-route vertex export for CAD/interchange, including all vertical runs.

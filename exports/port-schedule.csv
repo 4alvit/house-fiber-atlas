@@ -13,10 +13,10 @@ port,endpoint,name,note,allocation_basis
 12,E07,Zigbee в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
 13,E08,Samsung в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
 14,E09,Резервная точка в коридоре,PoE only if endpoint supports it,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-15,G01,Датчик уровня воды · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-16,G02,Счётчик Victron · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-17,G03,Vue3 ESPHome · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
-18,G04,Камера гаража → ворота,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+15,G01,Датчик уровня воды · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+16,G02,Счётчик Victron · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+17,G03,Vue3 ESPHome · Ethernet,Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
+18,G04,Камера гаража → ворота,Deep garage camera aimed at vehicle gates; exact position/PoE model unverified; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior,Hypothetical 24-port target; NOT actual netPower 16P port assignment
 19,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
 20,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit
 21,SPARE,Резерв только целевого 24-портового варианта,,Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit

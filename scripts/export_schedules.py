@@ -20,6 +20,7 @@ with (r/'exports/port-schedule.csv').open('w',newline='') as f:
   note='PoE required; actual netPower 16P RJ45 is limited to 1GbE, including AP63 links' if e['kind']=='ap' else 'PoE only if endpoint supports it'
   if e['id'] in ('G01','G02','G03'):note='Garage common panel near entrance; separate cable per device; Ethernet/PoE capability must be verified'
   elif e['id']=='G04':note='Deep garage camera aimed at vehicle gates; exact position/PoE model unverified'
+  if e.get('floor')=='garage':note+='; planned exterior wall/roof route via separate sealed penetration beside vent R1; not through active vent interior'
   w.writerow([i,e['id'],e['name'],note,'Hypothetical 24-port target; NOT actual netPower 16P port assignment'])
  for i in range(len(ends)+1,25):w.writerow([i,'SPARE','Резерв только целевого 24-портового варианта','','Hypothetical 24-port target; actual netPower 16P has zero spare and a two-line deficit'])
  w.writerow(['SFP+1','SHED','Оптика до шеда','Target 10G BiDi on strand B; complementary SFP+ pair unverified; located purchase is 1.25G SFP','Hypothetical target assignment; actual netPower has 2 SFP+ cages'])

@@ -42,7 +42,7 @@ def route(ax,s,labels=True):
   if row['candidate']!=s['id']:continue
   path=row['path_xz']; ax.plot([x[0] for x in path],[x[1] for x in path],color=col[row['kind']],lw=1.05,alpha=.7)
   e=next(e for e in d['endpoints'] if e['id']==row['endpoint'])
-  if row.get('riser_id'):
+  if row.get('riser_id') or row.get('roof_entry_id'):
    ax.scatter(path[-1][0],path[-1][1],marker='v',s=30,c=col[row['kind']],zorder=6)
    continue
   if row['external_tail_m']>0:ax.plot([e['anchor'][0],e['x']],[e['anchor'][1],e['z']],c=col[e['kind']],ls=':')
@@ -54,7 +54,7 @@ fig,axs=plt.subplots(1,3,figsize=(14,12),layout='constrained')
 for ax,s in zip(axs,r['summary']):
  base(ax);route(ax,s);ax.set_title(s['id']+' · '+['Шкаф студии','Вторая спальня','Студия у входа'][int(s['id'][1])-1]+'\n'+f"{s['copper_cut_m']} м меди к нарезке; оптика ≈ {s['fiber']['design_m']:.1f} м",fontsize=12,weight='bold',color=INK)
 fig.suptitle('Три места домашнего свитча: одинаковые 18 линий',fontsize=18,color=INK)
-fig.supxlabel('Бирюзовый: AP; синий: TV/розетка; охра: камеры; серый: коридор. Ромб: свитч.\nЛинии — чердак; треугольники — спуски в гараж. Нижние трассы: рисунок 10. '+caption,fontsize=9)
+fig.supxlabel('Бирюзовый: AP; синий: TV/розетка; охра: камеры; серый: коридор. Ромб: свитч.\nЛинии — чердак; треугольники — выход к крыше для гаражных линий. Наружный маршрут: рисунок 10. '+caption,fontsize=9)
 save(fig,'01-three-options')
 # Detailed selected plan with schedule panel.
 fig=plt.figure(figsize=(14,12),layout='constrained');gs=fig.add_gridspec(1,2,width_ratios=[1,1.15]);ax=fig.add_subplot(gs[0]);base(ax);route(ax,r['summary'][0]);ax.set_title('V1 · скрытый отсек в шкафу студии',weight='bold')
@@ -65,7 +65,7 @@ for e in d['endpoints']:
  row=next(x for x in r['cables'] if x['candidate']=='V1' and x['endpoint']==e['id'])
  bx.text(0,y,e['id'],weight='bold',color=col[e['kind']]);bx.text(.09,y,{'G01':'Гараж · уровень воды','G02':'Гараж · счётчик Victron','G03':'Гараж · Vue 3 ESPHome','G04':'Гараж · камера в глубине'}.get(e['id'],e['name']),fontsize=10);bx.text(.99,y,f"{row['cut_m']} м",ha='right',weight='bold');y-=.035
 bx.text(0,.18,'Решение',fontsize=14,weight='bold',color=INK)
-bx.text(0,.145,'Сухая задняя стенка ниши, общая со спальней B2.\nНе стенка малой ванной. Доступ и воздух — из студии.\nПлата за скрытое место: +19 м меди к нарезке\nотносительно V3; самая длинная линия — 20 м.',fontsize=11,va='top',linespacing=1.65)
+bx.text(0,.145,f"Сухая задняя стенка ниши, общая со спальней B2.\nНе стенка малой ванной. Доступ и воздух — из студии.\nПлата за скрытое место: +{r['summary'][0]['copper_cut_m']-r['summary'][2]['copper_cut_m']} м меди к нарезке\nотносительно V3; самая длинная линия — {r['summary'][0]['longest_cut_m']} м.",fontsize=11,va='top',linespacing=1.65)
 fig.supxlabel(caption,fontsize=9);save(fig,'02-preferred-routes')
 # Cost comparisons + optimization heatmap.
 fig=plt.figure(figsize=(14,10),layout='constrained');gs=fig.add_gridspec(2,2,width_ratios=[1.15,1]);ax=fig.add_subplot(gs[:,0]);base(ax,False)
@@ -128,7 +128,7 @@ s=r['summary'][0];ax.scatter(s['x'],s['z'],s['y'],marker='D',s=80,c=INK);ax.text
 for e in d['endpoints']:
  if e['id'] in ['G02','G03']:continue
  ax.scatter(e['x'],e['z'],e['y'],c=col[e['kind']],s=15);ax.text(e['x'],e['z'],e['y']+.1,'G01–03' if e['id']=='G01' else e['id'],fontsize=7)
-ax.set_xlabel('X, м');ax.set_ylabel('Z, м');ax.set_zlabel('Y, м (высота)');ax.set_xlim(0,8);ax.set_ylim(21,0);ax.set_zlim(-3.1,3.5);ax.set_box_aspect((8,21,7));ax.view_init(elev=42,azim=-63);ax.set_title('V1 · 3D-трассы со спусками\nЧердак Y=3,00 м; пол гаража Y=−2,86 м — проектные отметки',fontsize=15,pad=15)
+ax.set_xlabel('X, м');ax.set_ylabel('Z, м');ax.set_zlabel('Y, м (высота)');ax.set_xlim(0,8);ax.set_ylim(21,0);ax.set_zlim(-3.1,4.7);ax.set_box_aspect((8,21,7));ax.view_init(elev=42,azim=-63);ax.set_title('V1 · 3D-трассы: чердак, крыша и гараж\nЧердак Y=3,00 м; кровельный ввод Y=4,20 м — условные отметки',fontsize=15,pad=15)
 fig.text(.5,.035,'Бирюзовый: AP; синий: TV/розетка; охра: камеры; серый: коридор.\n'+caption,ha='center',fontsize=9);save(fig,'07-routes-3d')
 # DXF 3D polylines + room footprints, no external CAD dependency.
 out=['0','SECTION','2','ENTITIES']
@@ -165,7 +165,7 @@ ax.plot([12.05,11.7,11.7],[5.75,5.75,4.75],c=MUT,lw=1.7);ax.text(10.1,5.35,'1G L
 block(14.0,3.2,2.75,1.05,'Synology','10G — только с 10G NIC')
 block(14.0,1.55,2.75,1.05,'A6 · Mist в шеде','Локальный PoE-кабель')
 ax.plot([13.5,14],[3.7,3.7],c=ACC,lw=1.7);ax.plot([13.0,13.0,14.0],[2.8,2.05,2.05],c=ACC,lw=1.7)
-ax.text(.3,2.45,'Дом + гараж: 245 м к нарезке; 18 линий.\nЧетыре локальных соединения шеда — отдельно.\nИх длины зависят от компоновки оборудования.',fontsize=11,va='top',linespacing=1.6)
+ax.text(.3,2.45,f"Дом + гараж: {r['summary'][0]['copper_cut_m']} м к нарезке; 18 линий.\nЧетыре локальных соединения шеда — отдельно.\nИх длины зависят от компоновки оборудования.",fontsize=11,va='top',linespacing=1.6)
 ax.text(5.7,2.45,'LAN V1 ↔ шед: 36,9 м с запасом — оценка.\nПолная длина AT&T пока не посчитана:\nеё исходная точка отличается от свитча V1.',fontsize=11,va='top',linespacing=1.6)
 ax.text(.3,.45,'Куплено: 305 м OS2, LC/UPC–SC/UPC, стальная броня. APC напрямую с UPC не соединять.\nОба свитча: прямой DC от батареи 36 кВт·ч. Pi 3 — отдельная ветвь через Orion → 5 V; модель Orion уточняется.',fontsize=11,linespacing=1.6,color=INK)
 ax.set_title('Две жилы до шеда · раздельно AT&T PON и 10G Ethernet',fontsize=19,pad=18,weight='bold')
@@ -194,37 +194,45 @@ for y,title,body in sections:
  bx.text(0,y,title,fontsize=12,weight='bold',va='top',color=ACC);bx.text(0,y-.035,body,fontsize=10.5,va='top',linespacing=1.7,color=INK)
 fig.supxlabel('Источник: config/placements.json и прошивка RuView, ESP32-S3 datasheet, Juniper AP63 • 14.10.2026\nКоординаты модели; положение A6 и перепад высот условны. Частоты действующей сети этим проектом не менялись.',fontsize=9);save(fig,'09-shed-sensing')
 
-# Four independent home runs; garage plan and vertical route use the same vertices.
-fig=plt.figure(figsize=(15,10),layout='constrained');gs=fig.add_gridspec(2,2,width_ratios=[1.05,1.2],height_ratios=[1,1.05]);ax=fig.add_subplot(gs[:,0])
+# Four separate garage cables share one provisional exterior/roof corridor.
+fig=plt.figure(figsize=(16,13),layout='constrained');gs=fig.add_gridspec(3,2,width_ratios=[1,1.25],height_ratios=[1.3,1,1.0]);ax=fig.add_subplot(gs[:2,0])
 ax.add_patch(Polygon(g['garage_polygon_xz_m'],closed=True,facecolor='#f2f5f5',edgecolor=INK,lw=1.4))
 lane=g['garage_perimeter_ceiling_lane_xz_m'];lane=lane+[lane[0]]
-ax.plot([v[0] for v in lane],[v[1] for v in lane],ls=':',lw=1,c=MUT,label='Проектная линия вдоль стен')
+ax.plot([v[0] for v in lane],[v[1] for v in lane],ls=':',lw=1,c=MUT)
 gr=[v for v in r['cables'] if v['candidate']=='V1' and v['endpoint'].startswith('G')]
 for row in gr:
  if row['endpoint'] in ['G02','G03']:continue
  level=g['elevations']['garage_ceiling_service_y_upper_m']
  lower=[v for v in row['route_xyz'] if abs(v[1]-level)<1e-6]
- ax.plot([v[0] for v in lower],[v[2] for v in lower],c=col[row['kind']],lw=2.5,label='G01–G03 · три отдельных кабеля' if row['endpoint']=='G01' else 'G04 · отдельный кабель камеры')
- e=next(v for v in d['endpoints'] if v['id']==row['endpoint'])
- ax.scatter(e['x'],e['z'],c=col[row['kind']],s=75,zorder=5)
-for rid in sorted(set(row['riser_id'] for row in gr)):
- shaft=next(v for v in g['risers'] if v['id']==rid);x,z=shaft['shaft_xz_m'];ax.scatter(x,z,marker='v',s=75,c=ACC,zorder=5);ax.annotate(rid+' · сверху',xy=(x,z),xytext=(x-.15,z-(.85 if x>5 else .45)),ha='right' if x>5 else 'left',weight='bold',color=ACC,fontsize=10)
-ax.annotate('G01 / G02 / G03\nОбщий щит у входа\nВысота: 1,50 м',xy=(1.8,16.5),xytext=(2.4,17.2),arrowprops={'arrowstyle':'->','color':INK},fontsize=11,linespacing=1.5)
-ax.annotate('G04 · камера\nВысота: 2,40 м',xy=(6,13.65),xytext=(4.25,14.5),arrowprops={'arrowstyle':'->','color':ORANGE},color=ORANGE,fontsize=11)
-ax.annotate('',xy=(4,19.65),xytext=(6,13.65),arrowprops={'arrowstyle':'->','color':ORANGE,'lw':1.1,'linestyle':'--'});ax.text(5.1,17.5,'Направление камеры',rotation=-70,color=ORANGE,fontsize=9)
+ ax.plot([v[0] for v in lower],[v[2] for v in lower],c=col[row['kind']],lw=2.5,label='G01–G03 · три кабеля' if row['endpoint']=='G01' else 'G04 · кабель камеры')
+ e=next(v for v in d['endpoints'] if v['id']==row['endpoint']);ax.scatter(e['x'],e['z'],c=col[row['kind']],s=75,zorder=5)
+ext=gr[0]['outdoor_route_xyz'];exit_xyz=ext[-1]
+ax.scatter(exit_xyz[0],exit_xyz[2],marker='^',s=90,c=ACC,zorder=5)
+ax.annotate('Общий выход\nна фасад → вверх',xy=(exit_xyz[0],exit_xyz[2]),xytext=(2.2,15.4),arrowprops={'arrowstyle':'->','color':ACC},color=ACC,fontsize=11)
+ax.annotate('G01 / G02 / G03\nЩит у входа · 1,50 м',xy=(1.8,16.5),xytext=(2.5,17.5),arrowprops={'arrowstyle':'->','color':INK},fontsize=11,linespacing=1.5)
+ax.annotate('G04 · камера · 2,40 м',xy=(6,13.65),xytext=(2.8,14.5),arrowprops={'arrowstyle':'->','color':ORANGE},color=ORANGE,fontsize=11)
+ax.annotate('',xy=(4,19.65),xytext=(6,13.65),arrowprops={'arrowstyle':'->','color':ORANGE,'lw':1.1,'linestyle':'--'})
 ax.text(4,20.45,'ВОРОТА',ha='center',weight='bold',fontsize=11)
-ax.set_aspect('equal');ax.set_xlim(1,8);ax.set_ylim(21,12.8);ax.set_xlabel('X, м');ax.set_ylabel('Z, м → к воротам');ax.grid(alpha=.12);ax.legend(loc='lower left',fontsize=8);ax.set_title('Гараж под залом · V1',weight='bold',fontsize=15)
-bx=fig.add_subplot(gs[0,1])
+ax.set_aspect('equal');ax.set_xlim(1,8);ax.set_ylim(21,12.8);ax.set_xlabel('X, м');ax.set_ylabel('Z, м → к воротам');ax.grid(alpha=.12);ax.legend(loc='lower left',fontsize=9);ax.set_title('1 · Гараж: четыре кабеля к одному выходу',weight='bold',fontsize=13)
+bx=fig.add_subplot(gs[0,1]);base(bx,False);bx.set_ylim(21,8);bx.set_xlim(-.1,8)
+bx.plot([v[0] for v in ext],[v[2] for v in ext],c=ORANGE,lw=2.5,ls='--',label='Наружу, вверх и по крыше')
+pth=gr[0]['path_xz'];bx.plot([v[0] for v in pth],[v[1] for v in pth],c=ACC,lw=2.5,label='По чердаку к V1')
+bx.scatter(*pth[0],c=INK,marker='D',s=60);bx.annotate('V1',xy=pth[0],xytext=(.3,8.7),weight='bold')
+bx.scatter(*pth[-1],c=ORANGE,marker='^',s=65);bx.annotate('R1 · возле венттрубы\nX≈3,90; Z≈11,10 м',xy=pth[-1],xytext=(4.4,10),arrowprops={'arrowstyle':'->','color':ORANGE},fontsize=9,color=ORANGE)
+bx.text(4.8,18.7,'Контуры комнат —\nтолько ориентиры;\nформа крыши неизвестна',fontsize=9,color=MUT)
+bx.legend(loc='lower left',fontsize=8);bx.set_title('2 · Фасад → крыша → ввод R1 → чердак',weight='bold',fontsize=13)
+cx=fig.add_subplot(gs[1,1])
 for row in [gr[0],gr[-1]]:
  path=row['route_xyz'];xx=[0]
  for u,v in zip(path,path[1:]):xx.append(xx[-1]+math.hypot(u[0]-v[0],u[2]-v[2]))
- bx.plot(xx,[v[1] for v in path],'-o',markersize=3,lw=1.8,c=col[row['kind']],label='G01–G03 через '+row['riser_id'] if row['endpoint']=='G01' else 'G04 через '+row['riser_id'])
-for y,label in [(3,'Чердак'),(0,'Пол второго этажа'),(-2.86,'Пол гаража')]:bx.axhline(y,c=MUT,lw=.7,ls=':');bx.text(.15,y+.1,label,fontsize=8,color=MUT)
-bx.set_ylim(-3.1,3.9);bx.set_xlabel('Накопленная горизонтальная длина, м');bx.set_ylabel('Y, м');bx.legend(loc='upper right',fontsize=8);bx.set_title('Спуски в стенах, затем вдоль гаража',weight='bold',fontsize=13)
-cx=fig.add_subplot(gs[1,1]);cx.axis('off');cx.text(0,1,'Четыре порта дома → четыре устройства',weight='bold',fontsize=16,va='top',color=INK)
-y=.9
-for row,label in zip(gr,['Уровень воды','Счётчик Victron','Vue 3 / ESPHome','Камера в глубине']):
- cx.text(0,y,f"{row['endpoint']}  {label}",fontsize=11);cx.text(1,y,f"{row['design_m']:.1f} → {row['cut_m']} м",ha='right',weight='bold',fontsize=11);y-=.075
-cx.text(0,.57,f"V1: {sum(v['cut_m'] for v in gr)} м гаражных отрезков; всего {r['summary'][0]['copper_cut_m']} м.\nСначала +15% и 2 м петель, затем округление каждой линии.",fontsize=10,va='top',linespacing=1.5,color=MUT)
-cx.text(0,.43,'Свитча в гараже нет. Для работы при отключении\nнужно резервировать домашний свитч, нужный PoE\nи всю цепь до сервиса/NAS в шеде. Vue 3 и счётчик\nне становятся автономными от наличия Ethernet.\n\nЩит у входа и направление камеры подтверждены.\nКоординаты, высоты, полости стен и межэтажный\nперепад — допущения для расчёта, проверить по месту.',fontsize=11,va='top',linespacing=1.5,color=INK)
-fig.supxlabel('Отдельные кабели могут идти общим пучком; длина каждого считается целиком. Шахты — предполагаемые проходы в совмещённых стенах.\n'+caption,fontsize=9);save(fig,'10-garage-routes')
+ cx.plot(xx,[v[1] for v in path],'-o',markersize=3,lw=1.8,c=col[row['kind']],label='G01–G03' if row['endpoint']=='G01' else 'G04')
+for y,label in [(4.2,'Ввод 4,20'),(3,'Чердак 3,00'),(0,'Пол этажа 0'),(-2.86,'Пол гаража −2,86')]:cx.axhline(y,c=MUT,lw=.7,ls=':');cx.text(.15,y+.08,label,fontsize=8,color=MUT)
+cx.set_ylim(-3.1,5.3);cx.set_xlabel('От свитча к гаражу: горизонтальная длина пути, м');cx.set_ylabel('Y, м');cx.legend(loc='upper right',fontsize=8);cx.set_title('3 · Развёртка полных трасс; высоты условны',weight='bold',fontsize=12)
+ax=fig.add_subplot(gs[2,0]);ax.axis('off');ax.text(0,1,'Ведомость V1: расчётная → нарезка',weight='bold',fontsize=14,va='top',color=INK)
+for i,(row,label) in enumerate(zip(gr,['Уровень воды','Счётчик Victron','Vue 3 / ESPHome','Камера в глубине'])):
+ y=.8-i*.13;ax.text(0,y,f"{row['endpoint']}  {label}",fontsize=11);ax.text(1,y,f"{row['design_m']:.1f} → {row['cut_m']} м",ha='right',weight='bold',fontsize=11)
+ax.text(0,.16,f"Гараж: {sum(v['cut_m'] for v in gr)} м; весь V1: {r['summary'][0]['copper_cut_m']} м.\nКаждая линия: +15% и 2 м петель, затем округление.",fontsize=11,color=MUT,va='top')
+ax=fig.add_subplot(gs[2,1]);ax.axis('off');ax.text(0,1,'Проходка рядом с трубой — не внутри неё',weight='bold',fontsize=14,va='top',color=ORANGE)
+ax.text(0,.79,'R1, выход из гаража, карниз и высоты крыши — гипотеза.\nФорма крыши не обмерена. Нужна отдельная герметичная\nпроходка и подходящий цельномедный наружный кабель.\nКаждый лишний 1 м общего пути = +4 м геометрии,\nили +4,6 м с запасом до округления. Гаражного свитча нет.\nСтарые внутренние стояки сохранены только для сравнения.',fontsize=11,va='top',linespacing=1.6,color=INK)
+fig.suptitle('Новый маршрут гаража: наружный пучок через крышу',fontsize=20,weight='bold',color=INK)
+fig.supxlabel('Коридор задан владельцем; его XYZ, кровельный профиль и проходка проектные. Схема не разрешает проход кабеля через действующую вентиляцию/дымоход.\n'+caption,fontsize=9);save(fig,'10-garage-routes')
