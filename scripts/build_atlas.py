@@ -225,6 +225,8 @@ managed=Path('/REQUIRES_PRIVATE_ATLAS_OUTPUT/house-fiber-atlas.canvas.tsx')
 if dual_ready:
  import runpy
  runpy.run_path(str(R/'scripts/build_dual_atlas.py'),run_name='__main__')
+ if (R/'data/final-decision.json').exists():
+  runpy.run_path(str(R/'scripts/build_deep_review.py'),run_name='__main__')
 else:
  try:managed.write_text(canvas)
  except FileNotFoundError:print('Managed Canvas destination unavailable; repository copy saved.')
