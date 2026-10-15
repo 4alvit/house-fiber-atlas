@@ -28,7 +28,7 @@ d={'name':'House Fiber Atlas','version':1,'user_confirmed':{'porch':'REQUIRES_PR
 {'id':'V3','name':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_NAME','x':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_X','y':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_Y','z':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_Z','preferred':'REQUIRES_PRIVATE_DESIGN_CANDIDATE_3_PREFERRED','basis':'furniture/access constraint'}],
 'endpoints':ends,
 'fiber':{'exit_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_EXIT_XZ','house_drop_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_HOUSE_DROP_XZ','waypoints_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_WAYPOINTS_XZ','shed_switch_xz':'REQUIRES_PRIVATE_DESIGN_FIBER_SHED_SWITCH_XZ','shed_switch_above_yard_m':'REQUIRES_PRIVATE_DESIGN_FIBER_SHED_SWITCH_ABOVE_YARD_M','basis':'utility survey mandatory before routing. Outdoor ground geometry unmeasured.'}}
-d['version']=3
+d['version']=4
 d['user_confirmed'].update({
  'att_input':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_ATT_INPUT',
  'fiber_strands_available':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_FIBER_STRANDS_AVAILABLE',
@@ -93,4 +93,7 @@ for e in selected['endpoints']:
                  location_status=e['location_status'])
  if 'aim_reference' in e:endpoint['aim_reference']=e['aim_reference']
  ends.append(endpoint)
+d['power_design_reference']='data/power-design.json'
+d['switch_inventory_reference']='data/power-design.json#/switch'
+d['user_confirmed'].update({'house_switch_supply':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_HOUSE_SWITCH_SUPPLY','battery_charge_upper_v':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_BATTERY_CHARGE_UPPER_V','battery_capacity_kwh':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_BATTERY_CAPACITY_KWH','sunny_day_solar_yield_up_to_kwh':'REQUIRES_PRIVATE_DESIGN_USER_CONFIRMED_SUNNY_DAY_SOLAR_YIELD_UP_TO_KWH'})
 (r/'data/design.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')

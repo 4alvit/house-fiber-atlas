@@ -101,7 +101,7 @@ for id,two,five in rf:
  e=next(e for e in d['endpoints'] if e['id']==id);ax.scatter(e['x'],e['z'],s=90,c=ACC,marker='s');ax.annotate(id+'\n2,4: '+two+'\n5: '+five,(e['x'],e['z']),(e['x']+.35,e['z']-.4),fontsize=8,weight='bold',color=INK)
 bx=fig.add_subplot(gs[1]);bx.axis('off');bx.text(0,1,'Пять кабелей ≠ пять радио 2,4 ГГц',fontsize=18,weight='bold',va='top',color=INK)
 bx.text(0,.92,'Стартовый план; ширина везде 20 МГц.\nЧастотный регион: подтвердить в Mist.\n\nЗакрытые назначения AP и каналов удалены.\nРазные 20-МГц каналы. Не ставить 80 МГц\nс теми же номерами без нового планирования.\n\nРезервная AP: радио выключены до отказа.\nSamsung: учесть в этом же плане либо\nотключить Wi-Fi, если он не нужен.\nZigbee: канал задаёт координатор;\nне менять отдельно на роутере.\n\nЛицом вниз — проверить на временном\nкреплении. Не класть корпус на вату.\nКрепить к конструкции, не к гипсокартону.\n\nНет расчётных «кругов покрытия»:\nсостав потолка и радиозатухание неизвестны.\nЗакрытое помещение проверить отдельно.',fontsize=12,va='top',linespacing=1.55,color=INK)
-fig.supxlabel('Источники: Juniper AP63 / Mist RRM; полный список в research/hardware-review.md • 14.10.2026\nПроект нового развёртывания. Не применять к текущему RuView без отдельного теста. Сценарий A6: см. рисунок 09.',fontsize=9);save(fig,'05-radio-plan')
+fig.supxlabel('Источники: Juniper AP63 / Mist RRM; полный список в research/hardware-review.md • 14.10.2026\nРадиоплан требует проверки питания: netPower 16P не гарантирует максимум пяти AP63. Сценарий A6: рисунок 09.',fontsize=9);save(fig,'05-radio-plan')
 # Cabinet detail, schematic dimensions not equipment fit.
 fig,axs=plt.subplots(1,2,figsize=(14,8),layout='constrained');ax=axs[0]
 for room in a['rooms']:
@@ -115,7 +115,7 @@ ax=axs[1];ax.set_xlim(0,10);ax.set_ylim(0,10);ax.axis('off');ax.set_title('Ра�
 ax.add_patch(Rectangle((1,1),1.1,8,facecolor=GRAY,edgecolor=MUT));ax.text(1.5,9.3,'Стена',ha='center');ax.add_patch(Rectangle((1.2,2),4.7,5.8,facecolor='#f2f5f5',edgecolor=INK,lw=1.7));ax.add_patch(Rectangle((2.4,4.4),2.2,1.2,facecolor=INK));ax.text(3.5,5,'Свитч',ha='center',va='center',color='white');ax.text(3.5,6.5,'Патч-панель / оптика',ha='center',fontsize=10)
 for y,to_right in [(2.4,False),(7.4,True)]:ax.annotate('',xy=(8.5,y) if to_right else (3,y),xytext=(3,y) if to_right else (8.5,y),arrowprops={'arrowstyle':'->','lw':2,'color':ACC})
 ax.text(6.3,2.8,'Приток из комнаты',fontsize=10);ax.text(6.3,7.8,'Выход в комнату',fontsize=10);ax.text(6.3,5.1,'Съёмная дверца\nБез одежды перед ней',fontsize=10)
-ax.text(.5,.6,'Габариты отсека — после выбора свитча.\nОбщая толщина стены — это не полезная глубина.\nКорпус может выступать. Заподлицо не обещается.',fontsize=10,color=INK)
+ax.text(.5,.6,'netPower 16P: 303 × 212 × 78 мм без запаса на кабели.\nОбщая толщина стены — это не полезная глубина.\nЗазоры, радиусы кабелей и доступ проверяются отдельно.',fontsize=10,color=INK)
 fig.supxlabel('Схема вентиляции без масштаба; строительная конструкция и зазоры оборудования не обследованы.\n'+caption,fontsize=9);save(fig,'06-cabinet-detail')
 # Genuine XYZ traces with upper floor walls clipped for visibility.
 fig=plt.figure(figsize=(14,10));ax=fig.add_subplot(111,projection='3d')
@@ -141,6 +141,8 @@ for room in a['rooms']:line3('FLOOR_'+room['id'],[[x,0,z] for x,z in room['polyg
 line3('FLOOR_GARAGE',[[x,g['elevations']['garage_floor_y_upper_m'],z] for x,z in g['garage_polygon_xz_m']+[g['garage_polygon_xz_m'][0]]])
 for row in r['cables']:line3(row['candidate']+'_'+row['endpoint'],row['route_xyz'])
 for s in r['summary']:line3(s['id']+'_FIBER',s['fiber']['route_xyz'])
+power=json.loads((R/'data/power-results.json').read_text())
+for b in power['baselines']:line3(b['candidate']+'_DC_POWER',b['route_xyz'])
 out+=['0','ENDSEC','0','EOF'];(R/'exports/routes-3d.dxf').write_text('\n'.join(out)+'\n')
 print('Rendered base figures and CAD traces (DXF, model metre units).')
 # Two independent services over the model's two fibers.
@@ -155,8 +157,8 @@ ax.text(7.2,8.5,'ЖИЛА A · AT&T PON',ha='center',weight='bold',color=ORANGE)
 ax.text(7.2,7.45,'Пассивное удлинение\nБез Ethernet-SFP и без свитча',ha='center',fontsize=10,linespacing=1.5)
 block(12.05,5.15,4.7,1.55,'h3 · OpenWrt / ER-4','WAN и LAN: порты 1 Гбит/с.\nIP Passthrough у AT&T — по модели.')
 ax.annotate('',xy=(14.3,6.7),xytext=(14.3,7.35),arrowprops={'arrowstyle':'->','color':MUT,'lw':1.7})
-block(.25,3.1,4.25,2.55,'V1 · сценарий свитча','24 RJ45 + ≥2 SFP+\nЗакрытое распределение портов удалено')
-block(9.95,2.8,3.55,1.95,'Свитч шеда · LAN','10G SFP+\nЗакрытое распределение портов удалено\nПорт NAS — по адаптеру')
+block(.25,3.1,4.25,2.55,'V1 · netPower 16P','16×1GbE PoE + 2×10G SFP+\nЗакрытая инвентаризация RJ45 удалена\nЗакрытые сведения о питании удалены')
+block(9.95,2.8,3.55,1.95,'netPower 16P · шед','10G SFP+\nЗакрытое распределение портов удалено')
 ax.plot([4.5,9.95],[4,4],lw=3,c=ACC)
 ax.text(7.2,4.5,'ЖИЛА B · 10G BiDi LAN',ha='center',weight='bold',color=ACC)
 ax.text(7.2,3.15,'Требуется подтверждённая 10G-пара\nЗакрытые сведения о заказе удалены',ha='center',fontsize=10,linespacing=1.5)
@@ -166,7 +168,7 @@ block(14.0,1.55,2.75,1.05,'A6 · закрытое размещение Mist уд
 ax.plot([13.5,14],[3.7,3.7],c=ACC,lw=1.7);ax.plot([13.0,13.0,14.0],[2.8,2.05,2.05],c=ACC,lw=1.7)
 ax.text(.3,2.45,'Закрытые результаты и инвентаризация линий удалены.\nЗакрытая инвентаризация локальных соединений удалена.\nИх длины зависят от компоновки оборудования.',fontsize=11,va='top',linespacing=1.6)
 ax.text(5.7,2.45,'Закрытая оценка маршрута LAN удалена.\nПолная длина AT&T пока не посчитана:\nеё исходная точка отличается от свитча V1.',fontsize=11,va='top',linespacing=1.6)
-ax.text(.3,.45,'Закрытые сведения о покупке удалены. APC напрямую с UPC не соединять.\n10G к NAS в одной VLAN проходит через свитчи; интернет и меж-VLAN через ER-4 ограничены его гигабитными портами.',fontsize=11,linespacing=1.6,color=INK)
+ax.text(.3,.45,'Закрытые сведения о покупке удалены. APC напрямую с UPC не соединять.\nЗакрытая цепь питания удалена; модель Orion уточняется.',fontsize=11,linespacing=1.6,color=INK)
 ax.set_title('Две жилы до шеда · раздельно AT&T PON и 10G Ethernet',fontsize=19,pad=18,weight='bold')
 fig.supxlabel('Источники: AT&T BGW320 FAQ; Ubiquiti ER-4 QSG; подробности в research/bidi-att-shed-review.md • 14.10.2026',fontsize=9);save(fig,'08-network-topology')
 
