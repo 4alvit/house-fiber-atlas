@@ -2,72 +2,72 @@
 
 [Private installation inventory or topology removed from this historical paragraph; originals remain in the private archive.]
 
-Откройте **[итоговый интерактивный атлас](atlas.html)**: выбранная схема, кабельные трассы, сценарии питания, сравнение сечений и матрица отказов. Он автономен и не делает сетевых запросов. [Canvas](house-fiber-atlas.canvas.tsx) показывает тот же анализ внутри Codex. Приватный репозиторий создан Terraform в `4alvit`.
+Open the **[final interactive atlas](atlas.html)** for the selected layout, cable routes, power scenarios, conductor-size comparisons and failure matrix. It is self-contained and makes no network requests. The [Canvas](house-fiber-atlas.canvas.tsx) presents the same analysis inside Codex. The private repository was created through Terraform under `4alvit`.
 
-![Итоговое размещение](review-figures/17-final-layout-and-topology.png)
+![Final layout](review-figures/17-final-layout-and-topology.png)
 
-## Конкретное решение
+## The specific decision
 
 [Private installation inventory or topology removed from this historical paragraph; originals remain in the private archive.]
 
 Feeder lengths are one-way lengths. Any additional cable remains a disconnected spare; parallel conductors were not adopted for installation. The exact converter part number remained unconfirmed.
 
-Частная топология отказов и соответствующие длины сохранены в архиве. Выбор ввода отдавал приоритет доступности части устройств при отказе другого свитча или внутренней оптики; резервного маршрута нет. Работа приложений, DHCP/VLAN и записи ещё не проверена.
+The private failure topology and route lengths remain in the archive. The chosen entry prioritizes continued access for part of the installation when another switch or internal fiber fails; there is no redundant route. Application operation, DHCP/VLAN behavior and recording have not yet been verified.
 
-Длины рассчитаны по частной модели, а не обмерены. Оси модели: X вправо, Z по глубине плана, Y вверх от пола. Высота ниш — допущение, её частное значение сохранено в архиве. Отрезки Ethernet = `ceil(геометрия × 1,15 + 2 м)`, оптика = `ceil(геометрия × 1,15 + 6 м)`, DC = `ceil(геометрия × 1,15 + 2 м)`. Расчётная LAN-трасса не является обмером полного пути PON. Неразрезанная оптическая сборка сохраняет свою полную оптическую длину независимо от длины проложенного маршрута.
+Lengths were calculated from a private model, not measured on site. Model axes are X right, Z along the plan depth and Y upward from the floor. Cabinet heights are assumptions whose private values remain in the archive. Ethernet cuts = `ceil(geometry × 1.15 + 2 m)`, fiber = `ceil(geometry × 1.15 + 6 m)`, DC = `ceil(geometry × 1.15 + 2 m)`. The calculated LAN route does not establish the complete PON path. An intact optical assembly retains its full optical length regardless of the installed route length.
 
-## Три варианта и результат поиска
+## Three options and the search results
 
-Частные кандидатные места, назначения, координаты и метраж сохранены в архиве.
+Private candidate locations, assignments, coordinates and lengths remain in the archive.
 
-1. Основной вариант выбран по практическому пути и нарезке среди исходных кандидатных пар.
-2. Геометрический поиск дал меньшую нарезку, но конфликтовал с размещением мебели и обслуживанием. Он не заменил основной выбор. Минимум доказан только для указанного ограниченного математического домена, не всех физических мест здания.
-3. Альтернатива с сохранением шкафа жертвует метражом ради скрытого размещения. Самостоятельной электрической гарантии у этого варианта нет.
+1. The main option was selected for practical routing and cut length among the original candidate pairs.
+2. A geometric alternative reduced cut length but conflicted with furniture and service access; it did not replace the main choice. The minimum is proved only within the specified restricted mathematical domain, not across every physical location in the building.
+3. A cupboard alternative trades extra cable for concealed placement. It has no independent electrical guarantee.
 
-Частные высоты и результаты чувствительности сохранены в архиве. Подъём оборудования сокращает вертикальные участки, но меняет видимость и доступ. Неопределённость общего наружного пути может оказаться важнее сантиметровой оптимизации положения на стене.
+Private heights and sensitivity results remain in the archive. Raising equipment shortens vertical cable sections but changes visibility and access. Uncertainty in a shared outdoor route can matter more than centimeter-scale wall-position optimization.
 
-![Геометрия](review-figures/18-geometry-and-sensitivity.png)
+![Geometry](review-figures/18-geometry-and-sensitivity.png)
 
-## Питание: AWG10, редакция 15.10.2026
+## Power: AWG10, revision 15.10.2026
 
-**Выбран одиночный медный AWG10 на каждую полярность, отдельный фидер к каждому свитчу.** Частные длины и закупочные количества сохранены в архиве. Количество токоведущих жил учитывается отдельно от длины кабеля и защитных проводников. Дополнительный резервный кабель следует оставить отключённым, изолированным и промаркированным; автоматического переключения нет.
+**A single copper AWG10 conductor per polarity is selected, with an independent feeder to each switch.** Private lengths and procurement quantities remain in the archive. Current-carrying conductor length is accounted for separately from cable length and protective conductors. Leave additional spare cables disconnected, insulated and labeled; there is no automatic switchover.
 
-Частное напряжение батареи сохранено в архиве. Сценарий использует температуру жилы 60°C, контакты каждой петли 0,02 Ом, 21 Вт на свитч, AP по 30 Вт PSE и камеры по 10 Вт PSE:
+The private battery voltage remains in the archive. The scenario uses a conductor temperature of 60°C, 0.02 Ω of contacts in each loop, 21 W per switch, 30 W PSE per AP and 10 W PSE per camera:
 
-Численные результаты, зависящие от частных длин и нагрузок, сохранены в архиве. Сравнивались одиночный AWG10 и идеальные 2×AWG10 на полярность при внутреннем падении PSE 0,5 В, а также чувствительность к 1 В. Основной выигрыш двойной модели — запас напряжения; реальное внутреннее падение не измерено.
+Numerical results that depend on private feeder lengths and loads remain in the archive. Single AWG10 and ideal 2×AWG10 per polarity were compared at an internal PSE drop of 0.5 V, with sensitivity at 1 V. The main benefit of the doubled model is voltage margin; the actual internal drop has not been measured.
 
-**Двойная медь — сравнение, не принятая схема параллельного подключения.** Применимость исключения NEC 310.10(G) к этому силовому фидеру не установлена. Дополнительный отключённый кабель не уменьшает сопротивление. Подробнее: [решение AWG10 и первичные источники](research/awg10-feeders.md).
+**Doubled copper is a comparison, not an adopted parallel-wiring scheme.** Whether the NEC 310.10(G) exception applies to this power feeder has not been established. An additional disconnected cable does not reduce resistance. See the [AWG10 decision and primary sources](research/awg10-feeders.md).
 
-HV netPower: 48–57 В на входе, 0,6 А на порт, 1,4 А на восьмёрку, 2,8 А суммарно. Для полного Type 2 принято 50–57 В PSE. LV-вход не является вторым HV-входом; повышающего преобразователя нет. Двойная медь не увеличивает пределы PoE. Частные расчётные пределы нагрузки сохранены в архиве; результаты сценария не являются допуском будущих моделей. [MikroTik](https://mikrotik.com/product/netpower_16p), [Type 2](https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF).
+netPower HV limits: 48–57 V input, 0.6 A per port, 1.4 A per eight-port group, 2.8 A total. Full Type 2 operation is assessed at 50–57 V PSE. The LV input is not a second HV input; there is no boost converter. Doubled copper does not increase the PoE limits. Private calculated load limits remain in the archive; the scenario does not qualify future camera models. [MikroTik](https://mikrotik.com/product/netpower_16p), [Type 2](https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF).
 
-**Модели новых Ethernet/PoE-камер и пиковые нагрузки остаются неизвестными.** Остальные линии также не имеют полного бюджета мощности. Приведённая энергия исключает дополнительные инфраструктурные и серверные нагрузки; их частный перечень сохранён в архиве. Нужны проверка пуска и реальных потерь, подходящие окончания и DC-защита. Прямое питание от батареи сохраняется.
+**The new Ethernet/PoE camera models and peak loads remain unknown.** Other runs also lack a complete power budget. The energy figures exclude additional infrastructure and server loads; their private inventory remains in the archive. Startup and actual losses, suitable terminations and DC protection must be checked. Direct battery power is retained.
 
-![AWG10: сравнение](review-figures/21-awg10-feeders.png)
+![AWG10 comparison](review-figures/21-awg10-feeders.png)
 
-## Сеть и монтаж
+## Network and installation
 
-Частная схема волокон и закупочная запись сохранены в архиве. Для оптической сборки необходимо подтвердить пригодность оболочки для трассы и соответствие разъёмов. Нельзя напрямую сопрягать APC и UPC. Штатное PON-окончание сохраняется; generic Ethernet SFP не заменяет PON.
+The private fiber allocation and purchase record remain in the archive. An optical assembly requires verification of jacket suitability and connector compatibility. APC and UPC must not mate directly. The original PON termination is retained; a generic Ethernet SFP does not replace PON.
 
-Закупочные записи сохранены в архиве; они не подтвердили наличие модулей требуемой скорости. Для каждой BiDi-линии нужна совместимая комплементарная пара. RJ45 netPower и интерфейсы EdgeRouter 4 — 1G; 10G backbone не означает 10G через маршрутизатор или к каждому AP. NAS требует подтверждения модели/NIC.
+Private purchase records remain in the archive; they did not confirm modules at the target link speed. Each BiDi link needs a compatible complementary pair. netPower RJ45 and EdgeRouter 4 interfaces are 1G; a 10G backbone does not mean 10G through the router or to every AP. The NAS model/NIC needs confirmation.
 
-Корпус netPower 303×212×78 мм. Условная полость 2×4 глубиной 88,9 мм оставляет лишь 10,9 мм сверх корпуса, без разъёмов, крепления и воздуха. Нужен обслуживаемый отсек с вентиляцией в комнату; возможно выступание в мебель. Монтаж заподлицо не доказан. Штатный DC-адаптер принимает AWG14–20: более толстый фидер требует рассчитанного перехода. Номиналы DC-защиты здесь не назначены.
+The netPower body is 303×212×78 mm. An assumed 2×4 wall cavity 88.9 mm deep leaves only 10.9 mm beyond the body, excluding connectors, mounting and airflow. An accessible compartment ventilated to the room is needed; it may project into furniture. Flush installation has not been established. The supplied DC adapter accepts AWG14–20: a thicker feeder requires an engineered transition. DC protection ratings are not specified here.
 
-NM-B — только сухие внутренние участки. CCA исключён из постоянных PoE-линий. Экранирование/заземление и защита вводов проверяются по конкретным изделиям. AP63 крепится к конструкции, не лежит на утеплителе; температурный предел не заменяет летний тест. Дополнительная Mist для RuView требует отдельного приёмного пути и проверки CSI; распознавание падений не обещается из-за одной дополнительной AP.
+NM-B is for dry indoor sections only. CCA is excluded from permanent PoE runs. Shielding/grounding and entry protection must be checked for the actual products. AP63 must be secured to the structure, not rest on insulation; its temperature rating does not replace a summer test. An additional Mist AP for RuView needs a separate receiving path and CSI validation; one additional AP does not establish fall detection.
 
-![Отказы](review-figures/20-failure-domains.png)
+![Failure domains](review-figures/20-failure-domains.png)
 
-Количество AP не равно количеству независимых каналов 2,4 ГГц. Начальный радиоплан может использовать 20 МГц и разнесённые точки на 1/6/11; необходимость отключения 2,4 ГГц на дополнительных AP проверяется по покрытию IoT. Все дополнительные передатчики входят в тот же план помех. Частная инвентаризация радиоустройств сохранена в архиве. [Mist: неперекрывающиеся каналы](https://www.mist.com/documentation/vble-impact-2-4-ghz-wifi/).
+The number of APs is not the number of independent 2.4 GHz channels. An initial plan can use 20 MHz and spatially separated APs on 1/6/11; check IoT coverage before deciding which additional radios to disable. All transmitters belong in the same interference plan. The private radio inventory remains in the archive. [Mist: non-overlapping channels](https://www.mist.com/documentation/vble-impact-2-4-ghz-wifi/).
 
-## Файлы и воспроизведение
+## Files and reproduction
 
-- **[Итоговое решение JSON](data/final-decision.json)**; [Кабельные трассы](exports/final-cable-schedule.csv), [порты](exports/final-port-schedule.csv), [оптика](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [XYZ-трассы](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF в метрах; CAD X/Y/Z = модель X/Z/Y.
-- [Геометрия: отчёт](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 CSV `deep-route-*`.
-- [AWG10: решение](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864 режима CSV](exports/feeder-scenarios.csv), сравнение одиночной и двойной меди, обрыв целой параллельной ветви.
-- [Исходное питание AWG12: отчёт](research/deep-power-analysis.md), [JSON](data/deep-power-analysis.json), восемь CSV `deep-power-*`: 452 электрических сценария и 36 вариантов преобразования.
-- [Сеть/монтаж: отчёт](research/deep-network-review.md), [JSON](data/deep-network-review.json), 16 сценариев отказа и первичные источники.
-- [Пять новых рисунков PNG/SVG](review-figures/); [прежние 16 рисунков](figures/), [геометрия дома](source/architecture.json), [размеры комнат](exports/room-dimensions.csv), [исходный план](source/source-plan.png).
-- [Прежний атлас вариантов](route-explorer.html), [базовый документ](BASELINE.md) и [односвитчевое сравнение](single-switch-comparison.html) **не переопределяют итоговую схему ввода и новую модель питания**.
-- [Terraform и приватный репозиторий](infrastructure/README.md). State, секреты и платёжные данные исключены.
+- **[Final decision JSON](data/final-decision.json)**; [Cable runs](exports/final-cable-schedule.csv), [ports](exports/final-port-schedule.csv), [fiber](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [XYZ routes](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF units are meters; CAD X/Y/Z = model X/Z/Y.
+- [Geometry report](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 `deep-route-*` CSV files.
+- [AWG10 decision](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864-scenario CSV](exports/feeder-scenarios.csv), single/doubled-copper comparison and complete parallel-branch failure.
+- [Original AWG12 power report](research/deep-power-analysis.md), [JSON](data/deep-power-analysis.json), eight `deep-power-*` CSV files: 452 electrical scenarios and 36 conversion options.
+- [Network/installation report](research/deep-network-review.md), [JSON](data/deep-network-review.json), 16 failure scenarios and primary sources.
+- [Five new PNG/SVG figures](review-figures/); [previous 16 figures](figures/), [house geometry](source/architecture.json), [room dimensions](exports/room-dimensions.csv), [source plan](source/source-plan.png).
+- The [previous option atlas](route-explorer.html), [baseline document](BASELINE.md) and [single-switch comparison](single-switch-comparison.html) **do not override the final entry arrangement or the new power model**.
+- [Terraform and private repository](infrastructure/README.md). State, secrets and payment details are excluded.
 
 ```sh
 .venv-atlas/bin/python scripts/deep_route_analysis.py
@@ -79,4 +79,4 @@ NM-B — только сухие внутренние участки. CCA иск
 .venv-atlas/bin/python scripts/verify_deep_review.py
 ```
 
-Базовые расчёты описаны в `BASELINE.md`. Для монтажной спецификации нужны обмер ниш/трасс, паспорта новых нагрузок, измерения DC/PSE и идентификация оптики. Работающая сеть не изменялась.
+Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.

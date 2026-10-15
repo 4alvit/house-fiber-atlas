@@ -14,10 +14,10 @@ R = Path(__file__).resolve().parents[1]
 def main():
     baseline = json.loads((R / 'data/deep-power-analysis.json').read_text())
     options = [
-        dict(id='awg12', label='AWG12 · прежнее сравнение', awg=12, parallel_count=1, ohms_per_1000ft=1.662, selected=False),
+        dict(id='awg12', label='AWG12 · previous comparison', awg=12, parallel_count=1, ohms_per_1000ft=1.662, selected=False),
         dict(id='awg10', label='AWG10 · reference case', awg=10, parallel_count=1, ohms_per_1000ft=1.040, selected=True),
-        dict(id='awg8', label='AWG8 · сравнение', awg=8, parallel_count=1, ohms_per_1000ft=.653, selected=False),
-        dict(id='parallel_awg10', label='2×AWG10 · идеальная параллель, не монтаж', awg=10, parallel_count=2, ohms_per_1000ft=1.040, selected=False),
+        dict(id='awg8', label='AWG8 · comparison', awg=8, parallel_count=1, ohms_per_1000ft=.653, selected=False),
+        dict(id='parallel_awg10', label='2×AWG10 · ideal parallel, not an installation design', awg=10, parallel_count=2, ohms_per_1000ft=1.040, selected=False),
     ]
     def calc(option, switch, **kwargs):
         return dict(option_id=option['id'], **evaluate(switch,
