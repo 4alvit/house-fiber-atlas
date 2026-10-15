@@ -59,6 +59,7 @@ def main():
                      'insulated preheated down-riser','approved inlet-temperature arrangement','original Rheem cold inlet'],
         'dedicated_storage_l':0,'heat_exchanger_count':0,'circulation_pump_count':0,
         'flow_driver':'Water-main pressure during domestic draw',
+        'owner_water_use_context':json.loads((R/'source/thermal-design-constraints.json').read_text())['owner_water_use_context'],
         'geometry_note':'100 m active reference plus 20 m rounded common pipe; installation-specific drawn route omitted and remained unmeasured.',
         'assumptions':{
             'nominal_tube_in':'3/4 CTS','tube_potable_listing_verified':False,
@@ -75,10 +76,10 @@ def main():
             'all_added_potable_water_l':volume_l('3/4',120),
             'ideal_active_pipe_energy_above_20c_at_45c_kwh':volume_l('3/4',100)/1000*RHO*CP*25/3.6e6,
             'limitation':'Finite ideal initial inventory only. Outlet peak, mixing, wall storage, transport, losses and actual hygiene control are not modeled; do not add this bound to a steady curve as a validated draw yield.',
-            'hygiene':'Warm stagnant potable water is an unresolved design constraint. The downstream hot tank does not ensure treatment of the HydroBoost cold mixing branch.'},
+            'hygiene':'Pipe length and volume alone do not establish stagnation. Assess actual inlet-branch turnover and attic temperature, with separate absence/bypass behavior. The downstream hot tank does not treat the HydroBoost cold mixing branch.'},
         'open_items':['Exact potable-rated pipe/fittings and temperature/pressure ratings',
                       'Rheem accepted preheated-inlet range and HydroBoost arrangement',
-                      'Potable-water hygiene plan including low use, absence, seasonal bypass and return to service',
+                      'Confirm inlet-branch turnover and temperature; define extended absence, bypass and return-to-service behavior',
                       'Temperature-limiting/bypass behavior without abandoned warm dead legs or trapped unrelieved heated water',
                       'Actual mains pressure and fixture duty after all components'],
         'sources':[
