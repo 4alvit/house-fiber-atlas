@@ -1,21 +1,26 @@
-"""Model a separate two-conductor DC supply along the provisional shed/house route.
+"""Calculate an explicitly selected, separate two-conductor DC supply scenario.
 
-Input: data/power-design.json. Resistance keys are reference_ohm_per_m,
-reference_temperature_c, temperature_coefficient_per_c, connector_loop_ohm.
-The cable is not allocated to the fiber conduit. A shared geometric route is
-only a length proxy, and the battery is provisionally at the shed switch.
+The existing calculation API and reference assumptions are preserved. The CLI
+reads only named inputs and writes a new private snapshot outside the checkout.
 """
+import argparse
 import csv
+import hashlib
+import io
 import json
 import math
 from pathlib import Path
 
 if __package__:
     from .numerical.dc import inclusive_values, loop_resistance, operating_point
+    from .private_io import encode, load_json, read_regular, write_outputs
 else:
     from numerical.dc import inclusive_values, loop_resistance, operating_point
+    from private_io import encode, load_json, read_regular, write_outputs
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_INPUT_BYTES = 8 * 1024 * 1024
+MAX_RESULT_ROWS = 100_000
 
 
 def csv_write(path, rows):
@@ -120,16 +125,81 @@ def calculate(design, routes):
                     'Autonomy allocates the assumed usable battery exclusively to this load and excludes all other loads and conversion/charging losses.' ])
 
 
+def validate_expansion(design, routes):
+    """Bound generated tables before the unchanged model allocates them."""
+    pending = [(design, 0), (routes, 0)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > 64:
+            raise ValueError('Input nesting exceeds limit')
+        if isinstance(value, dict):
+            pending.extend((item, depth + 1) for item in value.values())
+        elif isinstance(value, list):
+            pending.extend((item, depth + 1) for item in value)
+        elif isinstance(value, float) and not math.isfinite(value):
+            raise ValueError('Input contains a nonfinite number')
+    settings = design['scenarios']
+    groups = [routes['summary'], settings['temperatures_c'],
+              settings['source_voltages_v'], settings['switch_loads_w']]
+    if any(not isinstance(group, list) or not group for group in groups):
+        raise ValueError('Scenario arrays must be nonempty')
+    curve = design.get('curve', {})
+    start = curve.get('min_source_v', settings.get('curve_min_source_v', 46))
+    stop = curve.get('max_source_v', settings.get('curve_max_source_v', 60))
+    step = curve.get('step_v', settings.get('curve_step_v', .1))
+    if any(type(value) not in (int, float) or not math.isfinite(value)
+           for value in (start, stop, step)) or step <= 0 or stop < start:
+        raise ValueError('Curve requires finite increasing bounds and a positive step')
+    curve_steps = (stop - start) / step
+    if not math.isfinite(curve_steps) or curve_steps > MAX_RESULT_ROWS:
+        raise ValueError('Curve exceeds result limit')
+    count, temperatures, voltages, loads = map(len, groups)
+    rows = (count + count * temperatures * voltages * loads
+            + (math.ceil(curve_steps) + 1) * loads
+            + count * loads + count * temperatures * loads)
+    if rows > MAX_RESULT_ROWS:
+        raise ValueError('Scenario expansion exceeds result limit')
+
+
+def csv_bytes(rows):
+    flat = [{key: value for key, value in row.items()
+             if not isinstance(value, (list, dict, tuple))} for row in rows]
+    buffer = io.StringIO(newline='')
+    writer = csv.DictWriter(buffer, fieldnames=list(flat[0]), lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(flat)
+    return buffer.getvalue().encode()
+
+
+def run_power(design_path, routes_path, output):
+    raw = {'design': read_regular(design_path, MAX_INPUT_BYTES),
+           'routes': read_regular(routes_path, MAX_INPUT_BYTES)}
+    design, routes = (load_json(raw[key]) for key in ('design', 'routes'))
+    validate_expansion(design, routes)
+    result = calculate(design, routes)
+    outputs = {'power-results.json': encode(result)}
+    for suffix, key in [('baselines', 'baselines'), ('scenarios', 'scenarios'),
+                        ('curve', 'curve'), ('energy', 'energy_examples'),
+                        ('voltage-windows', 'voltage_windows')]:
+        outputs['power-' + suffix + '.csv'] = csv_bytes(result[key])
+    receipt = {'schema': 'atlas.power-calculation-receipt.v1',
+               'inputs': {key: hashlib.sha256(data).hexdigest() for key, data in raw.items()},
+               'outputs': {key: hashlib.sha256(data).hexdigest() for key, data in outputs.items()},
+               'rows': {key: len(result[key]) for key in ('baselines', 'scenarios', 'curve',
+                                                         'energy_examples', 'voltage_windows')}}
+    outputs['power-receipt.json'] = encode(receipt)
+    write_outputs(output, outputs)
+    return receipt
+
+
 def main():
-    design = json.loads((ROOT/'data/power-design.json').read_text())
-    routes = json.loads((ROOT/'data/results.json').read_text())
-    result = calculate(design,routes)
-    (ROOT/'data/power-results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    for suffix,key in [('baselines','baselines'),('scenarios','scenarios'),('curve','curve'),('energy','energy_examples'),('voltage-windows','voltage_windows')]:
-        csv_write(ROOT/('exports/power-'+suffix+'.csv'),result[key])
-    print(json.dumps({'baselines':[{k:b[k] for k in ['candidate','route_geometric_m','one_way_design_m']} for b in result['baselines']],
-                      'scenario_count':len(result['scenarios']),'curve_count':len(result['curve']),
-                      'energy_examples':len(result['energy_examples'])},indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--design', required=True)
+    parser.add_argument('--routes', required=True)
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args()
+    receipt = run_power(args.design, args.routes, args.output)
+    print(json.dumps(receipt['rows'], indent=2))
 
 
 if __name__ == '__main__':
