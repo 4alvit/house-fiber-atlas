@@ -1,21 +1,20 @@
 """Power checks for the separate, one-endpoint-move alternatives."""
 import hashlib
 import json
-from calculate_dual_power import ROOT, calculate, analyze_limits, write_csv
+from calculate_dual_power import calculate, analyze_limits, write_csv
 
 
-def main():
+def main(ROOT, context):
     names=['design.json','dual-balanced-alternatives.json','power-design.json']
     raw={name:(ROOT/'data'/name).read_bytes() for name in names}
     design=json.loads(raw['design.json'])
     geometry=json.loads(raw['dual-balanced-alternatives.json'])
-    dual={'pairs':geometry['scenarios'],'choices':{'best_free':'V2_V3_move_C06',
-          'keep_v1':'V1_V3_move_A4','practical_compromise':'V3_V4_move_C01'}}
-    result=calculate(design,dual,json.loads(raw['power-design.json']),reference_camera_w=10)
+    dual={'pairs':geometry['scenarios'],'choices':context['balanced_choices']}
+    result=calculate(design,dual,json.loads(raw['power-design.json']),reference_camera_w=10,context=context)
     result['schema']='house-fiber-atlas.dual-balanced-power-results.v1'
     result['uniform_camera_limits'],result['unbudgeted_headroom_bounds']=analyze_limits(result,design)
     result['input_sha256']={name:hashlib.sha256(data).hexdigest() for name,data in raw.items()}
-    result['assignment_scope']='Separate one-endpoint-move alternatives; original28 assignments unchanged. Fixed groups optimized for the hypothetical10W camera PSE case.'
+    result['assignment_scope']=context['assignment_scope']
     (ROOT/'data/dual-balanced-power-results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     for suffix,key in [('feeders','baselines'),('groups','groupings'),('scenarios','scenarios'),
                        ('energy','energy_combined'),('voltage-windows','voltage_windows'),
@@ -27,4 +26,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from dual_power_inputs import run
+    run('balanced', main)
