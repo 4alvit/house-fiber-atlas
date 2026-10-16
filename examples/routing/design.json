@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "parameters": {
+    "attic_cable_y_m": 3,
+    "switch_y_m": 1,
+    "yard_below_upper_floor_m": 1,
+    "yard_depth_m": 4,
+    "duct_depth_below_yard_m": 0.5,
+    "route_allowance_fraction": 0.1,
+    "copper_slack_switch_m": 0.5,
+    "copper_slack_endpoint_m": 0.5,
+    "fiber_slack_house_m": 1,
+    "fiber_slack_shed_m": 1
+  },
+  "garage": {
+    "elevations": {
+      "garage_ceiling_service_y_upper_m": 0
+    },
+    "roof_route": {
+      "id": "example-roof",
+      "garage_exit_lane_xz": [
+        0,
+        0
+      ],
+      "garage_exit_xyz": [
+        0,
+        0,
+        0
+      ],
+      "attic_entry_xyz": [
+        0,
+        3,
+        0
+      ],
+      "roof_entry_xyz": [
+        0,
+        4,
+        0
+      ],
+      "roof_entry_xz": [
+        0,
+        0
+      ],
+      "roof_segments": [
+        [
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            1
+          ]
+        ]
+      ],
+      "exterior_segments": [
+        [
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "outdoor_route_xyz": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "sensitivity_extra_common_outdoor_m": [
+        0,
+        1
+      ]
+    },
+    "garage_perimeter_ceiling_lane_xz_m": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "wall_riser_comparison_reference": "data/snapshots/garage-wall-risers-v4.json"
+  },
+  "endpoints": [
+    {
+      "id": "fictional-camera",
+      "name": "Fictional upper endpoint",
+      "kind": "camera",
+      "floor": "upper",
+      "x": 3,
+      "y": 2,
+      "z": 1,
+      "anchor": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "fictional-panel",
+      "name": "Fictional lower endpoint",
+      "kind": "other",
+      "floor": "garage",
+      "x": 1,
+      "y": -1,
+      "z": 0,
+      "garage_lane_entry_xz": [
+        1,
+        0
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "fictional-site",
+      "name": "Fictional candidate",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  ],
+  "fiber": {
+    "exit_xz": [
+      0,
+      0
+    ],
+    "waypoints_xz": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -4
+      ]
+    ],
+    "shed_switch_xz": [
+      0,
+      -4
+    ],
+    "shed_switch_above_yard_m": 1
+  },
+  "additional_camera_placements": {
+    "cameras": [
+      {
+        "id": "fictional-camera",
+        "name": "Fictional upper endpoint",
+        "room": "demo",
+        "proposed_xyz_m": [
+          3,
+          2,
+          1
+        ],
+        "user_description": "Independent rectangular example",
+        "placement_basis": "Invented geometry",
+        "height_basis": "Invented",
+        "power": "Unknown",
+        "opening_provenance": [],
+        "asset_provenance": [],
+        "ambiguities": []
+      }
+    ]
+  }
+}
