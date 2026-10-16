@@ -178,5 +178,53 @@ class LayoutInputTests(unittest.TestCase):
         build.assert_called_once()
         self.assertFalse((self.base / 'output').exists())
 
+    def test_required_presentation_context_before_plotting(self):
+        keys = ('common_route_mode', 'partition_route_description', 'inlet_mixing_description',
+                'partition_label', 'partition_cavity_description', 'inlet_mixing_label',
+                'source_reference', 'heater_inlet_label', 'heater_inlet_detail',
+                'relief_device_description')
+        original = copy.deepcopy(self.values)
+        for key in keys:
+            for bad in (None, '', 17, 'x' * 4097, 'bad\x00text'):
+                with self.subTest(key=key, bad_type=type(bad).__name__):
+                    self.values = copy.deepcopy(original)
+                    if bad is None:
+                        del self.values['context'][key]
+                    else:
+                        self.values['context'][key] = bad
+                    self.save()
+                    build = Mock()
+                    with self.assertRaises(ValueError):
+                        layout.execute(build, self.manifest_path, self.pin, self.base / 'missing-context')
+                    build.assert_not_called()
+                    self.assertFalse((self.base / 'missing-context').exists())
+        for bad in ('UpperCase', 'with space', 'with\nnewline', 'x' * 129):
+            self.values = copy.deepcopy(original)
+            self.values['context']['common_route_mode'] = bad
+            self.save()
+            with self.assertRaises(ValueError): self.load()
+        self.values = copy.deepcopy(original)
+        self.values['context']['schema'] = 'house-fiber-atlas.thermal-layout-context.v1'
+        self.save()
+        with self.assertRaises(ValueError): self.load()
+
+    def test_presentation_values_remain_data_in_real_output(self):
+        import xml.etree.ElementTree as ET
+        self.values['context']['partition_label'] = 'Example "<&>" {not_code}'
+        self.values['context']['heater_inlet_label'] = 'Example inlet Ω'
+        self.values['context']['common_route_mode'] = 'independent_example_route'
+        self.save()
+        from render_thermal_layout import build
+        layout.execute(build, self.manifest_path, self.pin, self.base / 'presentation')
+        report = json.loads((self.base / 'presentation/data/thermal-layout.json').read_text())
+        self.assertEqual(report['common_route_mode'], 'independent_example_route')
+        self.assertEqual(report['flow_sequence'][-1], 'Example inlet Ω')
+        self.assertEqual(report['heater_floor_point_xyz_m'], self.values['context']['heater'])
+        self.assertEqual([x['planning_cut_m'] for x in report['loops']], [57, 57])
+        svg = ET.parse(self.base / 'presentation/thermal-figures/24-thermal-routing.svg')
+        content = ''.join(svg.getroot().itertext())
+        self.assertIn('Example "<&>" {not_code}', content)
+        self.assertIn('Example inlet Ω stays the endpoint', content)
+
 
 if __name__ == '__main__': unittest.main()

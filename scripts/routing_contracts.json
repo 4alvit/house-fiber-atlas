@@ -593,7 +593,9 @@
         "narrative_24_36": "text",
         "narrative_27_44": "text",
         "narrative_39_84": "text",
-        "narrative_23_27": "text"
+        "narrative_23_27": "text",
+      "service_entry_label": "text",
+      "service_termination_label": "text"
       },
       "expected": {}
     },

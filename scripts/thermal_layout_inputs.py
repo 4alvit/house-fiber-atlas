@@ -19,7 +19,8 @@ SOURCES = ('render_thermal_layout.py', 'thermal_layout_inputs.py', 'thermal_bund
 CONTEXT_KEYS = {'schema', 'manifold', 'loop_a', 'loop_b', 'heater', 'attic_y', 'service_height',
                 'dining_room', 'living_room', 'passage', 'clock', 'clock_source', 'lower_label_rooms',
                 'xlim', 'ylim', 'heater_point_source', 'winter_freeze_context', 'frame',
-                'partition_basis', 'manifold_note', 'source_labels'}
+                'partition_basis', 'manifold_note', 'source_labels',
+                'common_route_mode', 'partition_route_description', 'inlet_mixing_description', 'partition_label', 'partition_cavity_description', 'inlet_mixing_label', 'source_reference', 'heater_inlet_label', 'heater_inlet_detail', 'relief_device_description'}
 
 
 def exact(value, keys):
@@ -86,7 +87,7 @@ def bounded_tree(value):
 def validate(inputs):
     c = inputs['context']
     exact(c, CONTEXT_KEYS)
-    if c['schema'] != 'house-fiber-atlas.thermal-layout-context.v1':
+    if c['schema'] != 'house-fiber-atlas.thermal-layout-context.v2':
         raise ValueError('Unknown layout context')
     for key in ('manifold', 'heater'):
         point(c[key], 3)
@@ -110,6 +111,11 @@ def validate(inputs):
             raise ValueError('Empty plot limits')
     for key in ('dining_room', 'living_room', 'passage', 'clock', 'clock_source',
                 'heater_point_source', 'winter_freeze_context', 'frame', 'partition_basis', 'manifold_note'):
+        text(c[key])
+    if (not isinstance(c['common_route_mode'], str)
+            or not re.fullmatch(r'[a-z][a-z0-9_]{0,127}', c['common_route_mode'])):
+        raise ValueError('Invalid route metadata label')
+    for key in ('partition_route_description', 'inlet_mixing_description', 'partition_label', 'partition_cavity_description', 'inlet_mixing_label', 'source_reference', 'heater_inlet_label', 'heater_inlet_detail', 'relief_device_description'):
         text(c[key])
     sequence(c['lower_label_rooms'])
     for item in c['lower_label_rooms']:

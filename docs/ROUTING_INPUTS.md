@@ -90,3 +90,15 @@ behavior and failure before publishing outputs.
 ```sh
 .venv-atlas/bin/python -B -m unittest discover -s tests -p test_routing_inputs.py
 ```
+
+## Service labels in schedule exports
+
+The `export_schedules` context requires `service_entry_label` and
+`service_termination_label` for the service-strand row's `from` and `to` cells.
+These are plain text values written through the CSV writer; they cannot select
+paths or alter routes. The strand identifier, medium, unknown-length marker and
+passive-PON/no-Ethernet-switch qualification remain fixed.
+
+Preserve the original context, manifest and approval. A changed context needs a
+new reviewed manifest and a separately pinned approval for that exact manifest;
+there is no fallback to an installation label embedded in source.

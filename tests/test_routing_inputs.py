@@ -18,6 +18,72 @@ FIXTURE = ROOT / 'examples/routing'
 
 
 class RoutingInputTests(unittest.TestCase):
+    def prepare_export(self, labels=None):
+        context = {k: ['panel_a', 'panel_b', 'panel_c'] if isinstance(t, list) else 'fictional'
+                   for k, t in R.contracts()['fields']['export_schedules']['context'].items()}
+        context.update(labels or {})
+        data = {
+            'source/architecture.json': {'rooms': [{'id': 'room_a', 'name': 'Example', 'polygon': [[0, 0], [4, 0], [4, 3], [0, 3]]}]},
+            'data/design.json': {'endpoints': [{'id': 'radio_a', 'kind': 'ap', 'name': 'Example radio'}],
+                                 'shed': {'local_cables': [], 'ap': {'id': 'other_radio', 'x': 0, 'z': 0, 'height_above_yard_m': 1}},
+                                 'parameters': {'yard_below_upper_floor_m': 0}, 'sensing': {'receivers': []}},
+            'data/power-design.json': {'switch': {'manufacturer': 'Example', 'model': 'Synthetic', 'rj45_ports': 16, 'rj45_speed_gbps': 1, 'sfp_plus_ports': 2}},
+            'data/dual-results.json': {'pairs': []}, 'data/dual-power-results.json': {'groupings': []},
+            'data/dual-balanced-alternatives.json': {'scenarios': []}, 'data/dual-balanced-power-results.json': {'groupings': []}}
+        files = {}
+        for i, (name, value) in enumerate(data.items()):
+            path = self.root / f'export-input-{i}.json'; path.write_bytes(R.encode(value))
+            files[name] = {'path': str(path), 'sha256': R.digest(path.read_bytes())}
+        path = self.root / 'export-context.json'; path.write_bytes(R.encode(context))
+        manifest = self.root / 'export-inputs.json'
+        manifest.write_bytes(R.encode({'schema': 'house-fiber-atlas.routing-inputs.v1', 'command': 'export_schedules',
+                                      'files': files, 'context': {'path': str(path), 'sha256': R.digest(path.read_bytes())}}))
+        approval = self.root / 'export-approval.json'
+        approval.write_bytes(R.encode({'schema': 'house-fiber-atlas.routing-approval.v1', 'command': 'export_schedules',
+                                      'inputs_sha256': R.digest(manifest.read_bytes()), 'checks': {}}))
+        return manifest, R.digest(manifest.read_bytes()), approval, R.digest(approval.read_bytes())
+
+    def test_export_service_labels_are_csv_data(self):
+        import csv
+        import export_schedules
+        labels = {'service_entry_label': 'Example "entry", Ω', 'service_termination_label': 'Example\ntermination'}
+        args = self.prepare_export(labels)
+        result = R.execute('export_schedules', export_schedules.build, *args, self.root / 'exported')
+        with (self.root / 'exported/exports/shed-connections.csv').open(newline='') as f:
+            rows = list(csv.reader(f))
+        self.assertEqual(rows[1], ['F-A', labels['service_entry_label'], labels['service_termination_label'],
+                                  'single-mode strand A', '', 'passive PON extension; exact whole route unknown; no Ethernet switch'])
+        self.assertEqual(len(result['output_sha256']), 7)
+        # Existing routing text semantics deliberately permit empty labels.
+        R.execute('export_schedules', export_schedules.build,
+                  *self.prepare_export({'service_entry_label': '', 'service_termination_label': ''}),
+                  self.root / 'empty-export')
+
+    def test_export_label_contract_rejects_before_build(self):
+        for key in ('service_entry_label', 'service_termination_label'):
+            for bad in (None, 12, 'bad\x00text', 'x' * 65537):
+                args = self.prepare_export({key: bad})
+                if bad is None:
+                    manifest, _, approval, _ = args
+                    data = json.loads(manifest.read_text())
+                    path = Path(data['context']['path']); context = json.loads(path.read_text()); del context[key]
+                    path.write_bytes(R.encode(context)); data['context']['sha256'] = R.digest(path.read_bytes())
+                    manifest.write_bytes(R.encode(data))
+                    approved = json.loads(approval.read_text()); approved['inputs_sha256'] = R.digest(manifest.read_bytes())
+                    approval.write_bytes(R.encode(approved))
+                    args = manifest, R.digest(manifest.read_bytes()), approval, R.digest(approval.read_bytes())
+                build = Mock()
+                with self.subTest(key=key, bad_type=type(bad).__name__):
+                    with self.assertRaises(ValueError):
+                        R.execute('export_schedules', build, *args, self.root / 'bad-label')
+                    build.assert_not_called(); self.assertFalse((self.root / 'bad-label').exists())
+        args = self.prepare_export()
+        manifest = json.loads(args[0].read_text()); path = Path(manifest['context']['path'])
+        path.write_bytes(path.read_bytes() + b' ')
+        build = Mock()
+        with self.assertRaises(ValueError): R.execute('export_schedules', build, *args, self.root / 'changed-label')
+        build.assert_not_called()
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name).resolve()

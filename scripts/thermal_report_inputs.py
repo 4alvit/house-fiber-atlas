@@ -130,7 +130,8 @@ def load_inputs(path, pin):
     bounded(context); bounded(expected)
     exact(context, REPORTS)
     context_keys = {
-        'thermal': ('owner_use', 'winter_observation', 'existing_pipe_html', 'existing_pipe_canvas', 'partition_location', 'purchase_record'),
+        'thermal': ('owner_use', 'winter_observation', 'existing_pipe_html', 'existing_pipe_canvas', 'partition_location', 'purchase_record',
+                    'footprint_observation', 'heater_placement', 'heater_air_arrangement'),
         'improvement': ('owner_use_html', 'owner_use_canvas', 'stock_html', 'stock_comparison', 'stock_canvas', 'stock_heading', 'network_note')}
     for kind, values in context.items():
         exact(values, context_keys[kind])

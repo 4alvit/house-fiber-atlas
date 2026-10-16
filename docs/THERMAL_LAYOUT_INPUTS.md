@@ -51,3 +51,20 @@ may retain bounded fields used by their own tools, while this renderer validates
 every field and cross-reference it consumes.
 
 Historical reports, geometry and source hashes remain unchanged in the private archive. Some historical source hashes fail verification; do not rewrite them or weaken checks. Other [figure generators](THERMAL_FIGURE_INPUTS.md) and [report builders](THERMAL_REPORT_INPUTS.md) now select explicit inputs. Adopting a new layout requires a reviewed dependency binding and does not qualify a whole pipeline.
+## Context version 2
+
+The renderer requires `house-fiber-atlas.thermal-layout-context.v2`. Preserve old
+contexts and receipts; an old context is not a fallback for a new source version.
+The additional required fields are `common_route_mode`,
+`partition_route_description`, `inlet_mixing_description`, `partition_label`,
+`partition_cavity_description`, `inlet_mixing_label`, `source_reference`,
+`heater_inlet_label`, `heater_inlet_detail` and `relief_device_description`. They
+supply selected installation labels and observations, not executable templates.
+The route metadata label is a lowercase slug of at most 128 characters. Other
+fields are bounded plain text using the existing context validator. Geometry,
+object selectors and model constraints remain separate and unchanged.
+
+Prepare a new private context and manifest, independently review their contents
+and pin, and retain the original inputs. Generic uncertainty, temperature,
+pressure-relief, inspection and penetration warnings remain in the renderer.
+Do not turn these descriptive inputs into an installation approval.

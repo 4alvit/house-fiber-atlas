@@ -1,5 +1,4 @@
 """Export dimensions, a hypothetical 24-port plan, and actual switch capacity."""
-raise RuntimeError("Historical installation context unavailable; reproduce only from the preserved private archive.")
 import json,csv
 from pathlib import Path
 from shapely.geometry import Polygon
@@ -41,7 +40,7 @@ def build(root, context, approved):
      w=csv.writer(f,lineterminator="\n");w.writerow(['connection','from','to','medium','length_m','note'])
      for link in d['shed']['local_cables']:
       w.writerow([link['id'],link['from'],link['to'],'copper',link['length_m'],'local layout unmeasured; excluded from house cable total'])
-     w.writerow(['F-A','REQUIRES_PRIVATE_SERVICE_ENTRY_LABEL','REQUIRES_PRIVATE_SERVICE_TERMINATION_LABEL','single-mode strand A','','passive PON extension; exact whole route unknown; no Ethernet switch'])
+     w.writerow(['F-A',context['service_entry_label'],context['service_termination_label'],'single-mode strand A','','passive PON extension; exact whole route unknown; no Ethernet switch'])
      w.writerow(['F-B','house switch SFP+','shed switch SFP+','single-mode strand B','',context['narrative_39_84']])
     with (r/'exports/sensing-link-geometry.csv').open('w',newline='') as f:
      import math

@@ -101,7 +101,7 @@ def fixture():
                   'exports/preheat-transient-comparison.csv': csv_bytes([{k: v for k, v in t.items() if k not in ('draw_trace', 'time_trace')} for t in transient])})
     for figure in ('24-thermal-routing', '27-room-ventilation-layout', '28-independent-air-circuits', '30-direct-potable-preheat'):
         files[f'thermal-figures/{figure}.svg'] = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M 0 0 L 1 1"/></svg>'
-    context = {'thermal': {k: 'Fictional observation.' for k in ('owner_use', 'winter_observation', 'existing_pipe_html', 'existing_pipe_canvas', 'partition_location', 'purchase_record')},
+    context = {'thermal': {k: 'Fictional observation.' for k in ('owner_use', 'winter_observation', 'existing_pipe_html', 'existing_pipe_canvas', 'partition_location', 'purchase_record', 'footprint_observation', 'heater_placement', 'heater_air_arrangement')},
                'improvement': {k: 'Fictional selection.' for k in ('owner_use_html', 'owner_use_canvas', 'stock_html', 'stock_comparison', 'stock_canvas', 'stock_heading', 'network_note')}}
     expected = dict(heater_floor_point_xyz_m=[12, 34, 56], loop_geometry_m=50, loop_planning_cut_m=57,
                     collector_planning_cut_total_m=114, common_pair_planning_cut_m=26, room_routes=13, rooms=4,
@@ -256,6 +256,35 @@ class ReportTests(unittest.TestCase):
         r = subprocess.run([sys.executable, '-O', str(Path(M.__file__).with_name('build_thermal_study.py')),
                             '--inputs', str(path), '--inputs-sha256', pin, '--output', str(output)], capture_output=True)
         self.assertNotEqual(r.returncode, 0); self.assertFalse(output.exists()); self.assertNotIn(str(self.root).encode(), r.stderr)
+
+    def test_additional_observation_fields_required_before_build(self):
+        from unittest.mock import Mock
+        keys = ('footprint_observation', 'heater_placement', 'heater_air_arrangement')
+        original = dict(self.context['thermal'])
+        for key in keys:
+            for bad in (None, 7, 'x' * 8193, 'bad\ntext'):
+                with self.subTest(key=key, bad_type=type(bad).__name__):
+                    self.context['thermal'] = dict(original)
+                    if bad is None: del self.context['thermal'][key]
+                    else: self.context['thermal'][key] = bad
+                    path, pin, _ = self.manifest()
+                    build = Mock()
+                    with self.assertRaises(ValueError):
+                        M.execute('thermal', build, path, pin, self.root / 'bad-observation')
+                    build.assert_not_called()
+                    self.assertFalse((self.root / 'bad-observation').exists())
+
+    def test_additional_observations_use_existing_single_pass_encoding(self):
+        from html import escape
+        value = '<&"Ω>{not_code}</script> __DATA__ __CONTEXT_owner_use__'
+        for key in ('footprint_observation', 'heater_placement', 'heater_air_arrangement'):
+            self.context['thermal'][key] = value
+        package = M.ReportFiles(self.files, self.context, self.expected, 'thermal', '/fictional/report')
+        thermal(package)
+        self.assertEqual(package.generated['thermal-study.html'].decode().count(escape(value)), 2)
+        encoded = '{' + json.dumps(value).replace('<', '\\u003c') + '}'
+        self.assertEqual(package.generated['thermal-study.canvas.tsx'].decode().count(encoded), 1)
+        self.assertIn('temperature protection', package.generated['thermal-study.html'].decode())
 
 
 if __name__ == '__main__': unittest.main()
