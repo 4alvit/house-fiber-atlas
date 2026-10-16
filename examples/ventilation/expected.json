@@ -1,0 +1,118 @@
+{
+  "schema": "house-fiber-atlas.ventilation-expected.v1",
+  "analysis": {
+    "footprint_m2": 96,
+    "anchor_xz_m": [
+      2,
+      3
+    ],
+    "clock_position_xyz_m": [
+      2,
+      1,
+      2.5
+    ]
+  },
+  "layout": {
+    "service_xyz": [
+      6,
+      3,
+      6
+    ],
+    "terminals": [
+      {
+        "id": "S1",
+        "room": "B1",
+        "function": "supply",
+        "xyz": [
+          2,
+          2.7,
+          1
+        ]
+      },
+      {
+        "id": "S2",
+        "room": "B2",
+        "function": "supply",
+        "xyz": [
+          2,
+          2.7,
+          4
+        ]
+      },
+      {
+        "id": "S3",
+        "room": "B3",
+        "function": "supply",
+        "xyz": [
+          2,
+          2.7,
+          7
+        ]
+      },
+      {
+        "id": "S4",
+        "room": "L",
+        "function": "supply",
+        "xyz": [
+          2,
+          2.7,
+          10
+        ]
+      },
+      {
+        "id": "R1",
+        "room": "B1",
+        "function": "extract",
+        "xyz": [
+          4,
+          2.7,
+          2
+        ]
+      },
+      {
+        "id": "R2",
+        "room": "B2",
+        "function": "extract",
+        "xyz": [
+          4,
+          2.7,
+          5
+        ]
+      },
+      {
+        "id": "R3",
+        "room": "B3",
+        "function": "extract",
+        "xyz": [
+          4,
+          2.7,
+          8
+        ]
+      },
+      {
+        "id": "R4",
+        "room": "L",
+        "function": "extract",
+        "xyz": [
+          4,
+          2.7,
+          11
+        ]
+      },
+      {
+        "id": "RC",
+        "room": "D",
+        "function": "extract",
+        "xyz": [
+          7,
+          2.7,
+          6
+        ]
+      }
+    ],
+    "option_lengths_m": [
+      37.97701593192253,
+      23.15522006754247
+    ]
+  }
+}
