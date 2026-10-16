@@ -137,8 +137,10 @@ stored analysis or make its extracted installation identities public-safe.
 .venv-atlas/bin/python scripts/analyze_mist_placement.py
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
-.venv-atlas/bin/python scripts/verify_deep_review.py
+# Verification now requires the explicit manifest and approval described below.
 ```
+
+The two legacy verification commands now require [explicit private snapshot inputs and separate approval](docs/LEGACY_ATLAS_VERIFICATION.md). They write separate private results, preserve stale-attestation failures, and do not qualify a freshly regenerated pipeline or compare against a globally installed Canvas. The bare commands above are historical reproduction context, not an automatic current pipeline.
 
 The four ventilation calculation, layout, schematic and verification commands now use [explicit private ventilation inputs](docs/VENTILATION_INPUTS.md). Each needs its own pinned manifest, independent expected geometry and a new private output directory. They do not automatically consume newly generated outputs or update the stored household analysis.
 
