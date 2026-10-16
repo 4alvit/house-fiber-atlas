@@ -99,6 +99,8 @@ See the [integrated decision](research/preheat-improvement-decision.md), [compon
 Refreshing geometry uses the [explicit external import](docs/GEOMETRY_IMPORT.md),
 with an operator-selected model/configuration and private output receipt. No
 source project or image is selected implicitly.
+Installation-specific endpoint assembly likewise uses [explicit design inputs](docs/DESIGN_BUILD.md),
+with a separate private output and hash receipt.
 
 The [reusable numerical models](docs/NUMERICAL_MODELS.md) can be exercised with
 an independent fictional fixture, without reading the original geometry or
