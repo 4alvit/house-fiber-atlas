@@ -70,7 +70,4 @@ hashes already recorded inside historical reports are not replaced or declared
 fresh by this command. The seven previously identified stale source-hash entries
 remain unchanged, and the old report verifiers are not weakened.
 
-The report builders and their global output behavior are outside this stage.
-They still use their existing historical paths. Moving a new illustration bundle
-into their inputs requires the separately reviewed report-builder boundary.
-No existing deployment or generated repository artifact is updated here.
+The [report builders](THERMAL_REPORT_INPUTS.md) accept explicit private input bundles and do not install global Canvas files. Bind a new illustration through a reviewed input manifest; it does not automatically refresh an existing report or its verification receipt.
