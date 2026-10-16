@@ -2,12 +2,10 @@
 """Screening model for attic-air heat recovery, not an installation design.
 
 All uncertain coefficients are explicit assumptions. No external dependencies.
-Run from any directory; outputs stay inside this repository.
+Run from any directory with an explicit private context and output directory.
 """
 from __future__ import annotations
 
-import csv
-import json
 import math
 from pathlib import Path
 
@@ -21,6 +19,11 @@ else:
         CP, G, INCH, KPEX, KW, MU, PIPES, RHO, ROUGHNESS,
         capacity_rate, collector, hx_draw, section_head, volume_l,
     )
+
+try:
+    from .thermal_inputs import csv_bytes, run
+except ImportError:
+    from thermal_inputs import csv_bytes, run
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -172,15 +175,7 @@ def simulate(air_c: float = 45, h: float = 6, length_m: float = 100,
     return row, trace
 
 
-def save_csv(name: str, rows: list[dict]) -> None:
-    path = ROOT / "exports" / name
-    with path.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def main() -> None:
+def build(context):
     thermal = [collector(size, length, h, flow, 45, inlet)
                for size in PIPES for length in [50, 100, 200]
                for h in [3, 6, 10] for flow in [1, 2, 4] for inlet in [20, 30, 40]]
@@ -217,14 +212,7 @@ def main() -> None:
     outputs = {
         "schema_version": 1, "as_of": "2026-10-15",
         "status": "conditional_screening_not_commissionable",
-        "known": {"attic_can_exceed_c": 50, "source": "user report, no measured time series",
-                  "hpwh_purchase_family": "Rheem Performance Platinum ProTerra 50 gal 120 V shared-circuit plug-in HydroBoost",
-                  "hpwh_exact_model": "XE50T10HM00U0",
-                  "purchase_evidence": "Parent agent matched Home Depot purchase product ID 317100789 to exact manufacturer model; ordered 2024-12-02 and delivered 2024-12-13",
-                  "hydroboost_cold_branch": "Manual p4 and drawings pp11/34: factory mixing valve uses the same cold inlet supply",
-                  "hpwh_planned_location": "Owner reports garage underneath the living room, in front of the upstairs clock region; precise route pending geometry reconciliation",
-                  "winter_freezing": "Owner reports winters never freeze; this supports a water-based reference, but is not a recorded design minimum",
-                  "solar_daily_energy_reported_kwh": 16, "battery_capacity_reported_kwh": 36},
+        "known": context['attic']['known'],
         "unknown": {"allowed_preheated_inlet_c": None,
                     "attic_time_temperature_series": None, "mean_radiant_temperature": None,
                     "freeze_design_temperature": None, "hydronic_route_and_static_height_m": None,
@@ -241,7 +229,7 @@ def main() -> None:
             "same_fluid_volume_l": 200 + volume_l("3/4", 120),
             "potable_extraction": "Hypothetical listed immersed double-wall draw-through coil, finite UA 600 W/K baseline, no second pump",
             "not_modeled": ["External plate HX with second pump", "Separate glycol collector circuit and charging coil", "Stratified tank", "Rheem internal mixing and compressor performance"],
-            "freeze_note": "Owner reports nonfreezing winters, so the water reference may fit the site. If actual pipe exposure requires glycol, protection covers the whole connected volume and requires new fluid properties and compatibility checks",
+            "freeze_note": context['attic']['freeze_note'],
             "route_note": "Reference uses 100 m active collector plus 20 m total riser. Detailed geometry, bend allowance and additional tails are not silently included"},
         "assumed": {"water_reference_c": 40, "rho_kg_m3": RHO, "cp_j_kgk": CP,
                     "mu_pa_s": MU, "water_k_w_mk": KW, "pex_k_w_mk": KPEX,
@@ -278,13 +266,14 @@ def main() -> None:
                        "heat_flow_sign": "passed", "parallel_branch_head": "passed",
                        "temperature_bounds": "passed"},
     }
-    (ROOT / "data" / "attic-hydronic-analysis.json").write_text(json.dumps(outputs, indent=2) + "\n")
-    for name, rows in [("thermal", thermal), ("hydraulics", hydraulics), ("draw-hx", draws),
-                       ("storage", storage), ("electric", electric), ("reference-trace", trace)]:
-        save_csv(f"attic-{name}.csv", rows)
-    print(json.dumps({"reference_thermal": outputs["reference_thermal_cold"],
-                      "reference_hydraulic": selected_hydraulic,
-                      "reference_day": baseline, "validation": outputs["validation"]}, indent=2))
+    tables = {f"attic-{name}.csv": csv_bytes(rows) for name, rows in
+              [("thermal", thermal), ("hydraulics", hydraulics), ("draw-hx", draws),
+               ("storage", storage), ("electric", electric), ("reference-trace", trace)]}
+    return "attic-hydronic-analysis.json", outputs, tables
+
+
+def main():
+    run(build, __file__)
 
 
 if __name__ == "__main__":

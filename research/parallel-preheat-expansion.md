@@ -50,7 +50,7 @@ The predicted afternoon result is **about 65 L at or above 30°C for 4 × 50 m, 
 
 ## Reproducibility and limits
 
-Run `scripts/analyze_parallel_preheat.py` with the project Python environment. It imports the unchanged transient and hydraulic functions from the prior study. Five layouts, three schedules and three attic peaks produce 45 transient cases; three steady flows produce 15 rows. Equal total-length layouts must have identical thermal results; water/pipe energy balance is checked, and the four-by-50 m afternoon case is rerun with a finer grid and half time steps.
+Run `scripts/analyze_parallel_preheat.py` with the project Python environment and [required private context, approved digest and new output directory](../docs/THERMAL_INPUTS.md). It imports the unchanged transient and hydraulic functions from the prior study. Five layouts, three schedules and three attic peaks produce 45 transient cases; three steady flows produce 15 rows. Equal total-length layouts must have identical thermal results; water/pipe energy balance is checked, and the four-by-50 m afternoon case is rerun with a finer grid and half time steps.
 
 The heat source is prescribed and does not cool as more pipe extracts energy. This is a significant limitation for 300–400 m proposals: their extra output requires heat replenishment from the roof/air, and the real attic may not supply it. Equal branch flow, exposed tubing and the prior representative pipe properties are assumptions. Heat at the Rheem inlet is not net household electrical savings or equal delivered mixed-hot-water service.
 

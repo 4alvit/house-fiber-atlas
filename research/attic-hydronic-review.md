@@ -167,6 +167,6 @@ The remaining design gates are the actual pipe route and minimum exposure temper
 
 ## Reproducibility
 
-Run `python3 scripts/analyze_attic_hydronics.py`. It writes `data/attic-hydronic-analysis.json` and the six `exports/attic-*.csv` files for thermal output, hydraulics, draw heat exchangers, storage, electricity and the reference time trace. Known facts, assumptions and unknown values are separated. Energy conservation, zero-flow behavior, heat-flow direction, temperature bounds and the parallel-branch head relationship are checked during generation.
+Run `scripts/analyze_attic_hydronics.py` with the [required private context, approved digest and new output directory](../docs/THERMAL_INPUTS.md). It writes `attic-hydronic-analysis.json` and six `attic-*.csv` files in that private directory. The tracked `data/` and `exports/` files remain historical snapshots. Known facts, assumptions and unknown values are separated. Energy conservation, zero-flow behavior, heat-flow direction, temperature bounds and the parallel-branch head relationship are checked during generation.
 
 The model's 100 m active collector and 20 m common risers are reference lengths. Detailed geometry, bend allowances and additional installed tails must be reconciled separately; extra pipe adds volume and, unless insulated, changes heat exchange. No estimated route length is silently treated as a measured installation.

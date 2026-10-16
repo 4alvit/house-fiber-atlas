@@ -10,6 +10,11 @@ import csv, hashlib, json, math
 import numpy as np
 from analyze_attic_hydronics import PIPES, RHO, CP, KW, KPEX, G, collector, section_head, volume_l
 
+try:
+    from .thermal_inputs import csv_bytes, run
+except ImportError:
+    from thermal_inputs import csv_bytes, run
+
 R=Path(__file__).resolve().parents[1]
 DAY=86400.0
 DESIGNS=[
@@ -138,7 +143,7 @@ def steady(d,q):
             'pressure_20c_viscosity_psi':(b['head_m']+common['head_m'])*RHO*G/6894.757293168}
 
 
-def main():
+def build(context):
     cases=[simulate(d,s,p) for d in DESIGNS for s in SCHEDULES for p in [35,45,55]]
     for c in cases:
         assert 18-1e-8<=c['draw_volume_weighted_outlet_c']<=max(23,c['attic_peak_c'])+1e-8
@@ -165,11 +170,16 @@ def main():
                      'heat_change_fraction':diff/max(abs(ref['delivered_signed_heat_kwh']),1e-12),
                      'peak_outlet_change_c_on_refinement':abs(fine['peak_draw_outlet_c']-ref['peak_draw_outlet_c']),
                      'max_energy_residual_j':max(abs(c['energy_residual_j']) for c in cases)},
-         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py','scripts/analyze_preheat_improvements.py','source/thermal-design-constraints.json']}}
-    (R/'data/preheat-improvements.json').write_text(json.dumps(out,indent=2)+'\n')
-    for name,rows in [('preheat-design-comparison',steady_cases),('preheat-transient-comparison',[{k:v for k,v in c.items() if k not in ['time_trace','draw_trace']} for c in cases])]:
-        with (R/f'exports/{name}.csv').open('w',newline='') as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
-    print(json.dumps({'transient_cases':len(cases),'steady_cases':len(steady_cases),'reference_heat_kwh':ref['delivered_signed_heat_kwh'],'reference_peak_c':ref['peak_draw_outlet_c'],'refinement_heat_difference_kwh':diff,'max_energy_residual_j':out['numerics']['max_energy_residual_j']},indent=2))
+         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py','scripts/analyze_preheat_improvements.py']}}
+    tables = {f"{name}.csv": csv_bytes(rows) for name, rows in
+              [('preheat-design-comparison', steady_cases),
+               ('preheat-transient-comparison', [{k: v for k, v in c.items() if k not in ['time_trace', 'draw_trace']} for c in cases])]}
+    return "preheat-improvements.json", out, tables
 
-if __name__=='__main__':main()
+
+def main():
+    run(build, __file__)
+
+
+if __name__ == "__main__":
+    main()

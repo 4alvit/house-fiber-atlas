@@ -3,12 +3,15 @@
 Steady flowing-water scenarios only. A warm standby slug is a separate finite
 inventory bound, not added to the steady case as if it were a transient solution.
 """
-import csv
 import hashlib
-import json
 import math
 from pathlib import Path
 from analyze_attic_hydronics import collector, section_head, volume_l, RHO, CP, G
+
+try:
+    from .thermal_inputs import csv_bytes, run
+except ImportError:
+    from thermal_inputs import csv_bytes, run
 
 R=Path(__file__).resolve().parents[1]
 COMMON_M=20.0  # Rounded planning model; surveyed-equivalent route remains unmeasured.
@@ -40,7 +43,7 @@ def scenario(length, air, coefficient, flow):
         'nominal_one_inventory_passage_min':volume_l('3/4',length+COMMON_M)/flow,
     }
 
-def main():
+def build(context):
     cases=[scenario(length,air,h,q) for length in [25,50,100,200]
            for air in [35,45,55] for h in [3,6,10] for q in [4,8,12]]
     ref=scenario(100,45,6,8)
@@ -54,13 +57,13 @@ def main():
     assert all(a['pipe_and_assumed_local_loss_kpa']<b['pipe_and_assumed_local_loss_kpa'] for a,b in zip(selected,selected[1:]))
     out={
         'schema':'house-fiber-atlas.direct-potable-preheat.v1','as_of':'2026-10-15',
-        'status':'Owner-selected topology; physical installation and potable compatibility not established',
+        'status':context['direct']['status'],
         'flow_path':['cold mains','insulated up-riser','two parallel potable PEX attic branches',
                      'insulated preheated down-riser','approved inlet-temperature arrangement','original Rheem cold inlet'],
         'dedicated_storage_l':0,'heat_exchanger_count':0,'circulation_pump_count':0,
         'flow_driver':'Water-main pressure during domestic draw',
-        'owner_water_use_context':json.loads((R/'source/thermal-design-constraints.json').read_text())['owner_water_use_context'],
-        'geometry_note':'100 m active reference plus 20 m rounded common pipe; drawn pair is approximately 19.755 m and unmeasured.',
+        'owner_water_use_context':context['direct']['owner_water_use_context'],
+        'geometry_note':context['direct']['geometry_note'],
         'assumptions':{
             'nominal_tube_in':'3/4 CTS','tube_potable_listing_verified':False,
             'common_pipe_m':COMMON_M,'branch_local_k':10,'common_local_k':10,
@@ -76,10 +79,10 @@ def main():
             'all_added_potable_water_l':volume_l('3/4',120),
             'ideal_active_pipe_energy_above_20c_at_45c_kwh':volume_l('3/4',100)/1000*RHO*CP*25/3.6e6,
             'limitation':'Finite ideal initial inventory only. Outlet peak, mixing, wall storage, transport, losses and actual hygiene control are not modeled; do not add this bound to a steady curve as a validated draw yield.',
-            'hygiene':'Owner reports frequent normal water use. Pipe length and volume alone do not establish stagnation. Assess actual inlet-branch turnover and attic temperature, with separate absence/bypass behavior. The downstream hot tank does not treat the HydroBoost cold mixing branch.'},
+            'hygiene':context['direct']['hygiene']},
         'open_items':['Exact potable-rated pipe/fittings and temperature/pressure ratings',
                       'Rheem accepted preheated-inlet range and HydroBoost arrangement',
-                      'Confirm inlet-branch turnover and temperature under owner-reported frequent use; define extended absence, bypass and return-to-service behavior',
+                      context['direct']['turnover_open_item'],
                       'Temperature-limiting/bypass behavior without abandoned warm dead legs or trapped unrelieved heated water',
                       'Actual mains pressure and fixture duty after all components'],
         'sources':[
@@ -87,12 +90,15 @@ def main():
             {'title':'CDC Monitoring Building Water','url':'https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html'},
             {'title':'Uponor PEX installation guide, dimensions and potable installation','url':'https://www.uponor.com/getmedia/b88822e9-e713-432b-a495-d54bab71a37c/pex-piping-installguide-1223pdf?sitename=USA'}],
         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in
-                        ['scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py','source/thermal-design-constraints.json']},
+                        ['scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py']},
         'validation':{'temperature_bounds':'passed','heat_balance':'passed','pressure_monotonicity':'passed','scenario_count':len(cases)}
     }
-    (R/'data/direct-potable-preheat.json').write_text(json.dumps(out,indent=2)+'\n')
-    with (R/'exports/direct-potable-preheat.csv').open('w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(cases[0]),lineterminator='\n');w.writeheader();w.writerows(cases)
-    print(json.dumps({'cases':len(cases),'reference':ref},indent=2))
+    return "direct-potable-preheat.json", out, {"direct-potable-preheat.csv": csv_bytes(cases)}
 
-if __name__=='__main__':main()
+
+def main():
+    run(build, __file__)
+
+
+if __name__ == "__main__":
+    main()

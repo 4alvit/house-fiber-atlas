@@ -134,9 +134,6 @@ stored analysis or make its extracted installation identities public-safe.
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
-.venv-atlas/bin/python scripts/analyze_attic_hydronics.py
-.venv-atlas/bin/python scripts/analyze_hydronic_constructability.py
-.venv-atlas/bin/python scripts/analyze_direct_preheat.py
 .venv-atlas/bin/python scripts/analyze_ventilation.py
 .venv-atlas/bin/python scripts/verify_ventilation.py
 .venv-atlas/bin/python scripts/render_thermal_layout.py
@@ -147,15 +144,16 @@ stored analysis or make its extracted installation identities public-safe.
 .venv-atlas/bin/python scripts/render_direct_preheat.py
 .venv-atlas/bin/python scripts/build_thermal_study.py
 .venv-atlas/bin/python scripts/verify_thermal_study.py
-.venv-atlas/bin/python scripts/analyze_preheat_improvements.py
 .venv-atlas/bin/python scripts/render_collector_improvements.py
 .venv-atlas/bin/python scripts/render_preheat_improvements.py
 .venv-atlas/bin/python scripts/build_improvement_study.py
 .venv-atlas/bin/python scripts/verify_improvement_study.py
 ```
 
+The five thermal calculation drivers now require a reviewed private context, its independent digest, and a new output directory. See [thermal inputs and execution provenance](docs/THERMAL_INPUTS.md). Their fixed synthetic scenarios and numerical APIs are preserved. The legacy rendering/building commands above still consume historical checkout data; they are not a pipeline for the new private outputs.
+
 Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.
 
 ## Additional 3/4-inch parallel branches
 
-The owner proposed extra tees and branches. The next expansion candidate is **4 × 50 m of 3/4-inch PEX**, using a symmetric split/merge tree. This doubles the active pipe and water inventory compared with 2 × 50 m; simply dividing the original 100 m into four branches does not. [Analysis and connection concept](research/parallel-preheat-expansion.md), [Figure 33](thermal-figures/33-parallel-preheat-expansion.svg), [process and result diagram](thermal-figures/34-parallel-preheat-process.svg), [45 transient cases](data/parallel-preheat-expansion.json), and [15 steady comparisons](exports/parallel-preheat-expansion.csv). These use prescribed source temperatures and equal flow, not measured attic performance. Reproduce with `scripts/analyze_parallel_preheat.py`, then `scripts/render_parallel_preheat.py`, before rebuilding the improvement study.
+The owner proposed extra tees and branches. The next expansion candidate is **4 × 50 m of 3/4-inch PEX**, using a symmetric split/merge tree. This doubles the active pipe and water inventory compared with 2 × 50 m; simply dividing the original 100 m into four branches does not. [Analysis and connection concept](research/parallel-preheat-expansion.md), [Figure 33](thermal-figures/33-parallel-preheat-expansion.svg), [process and result diagram](thermal-figures/34-parallel-preheat-process.svg), [45 transient cases](data/parallel-preheat-expansion.json), and [15 steady comparisons](exports/parallel-preheat-expansion.csv). These use prescribed source temperatures and equal flow, not measured attic performance. Run the calculation with the [explicit private thermal input/output contract](docs/THERMAL_INPUTS.md). The legacy renderer and improvement-study builder still use tracked historical data; they are not refreshed by that invocation.
