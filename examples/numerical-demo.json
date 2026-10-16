@@ -1,0 +1,28 @@
+{
+  "schema": "atlas.numerical-example.v1",
+  "synthetic": true,
+  "description": "Independently authored arithmetic examples; no home geometry, device inventory, or installation parameters.",
+  "dc": {
+    "source_v": 24,
+    "load_w": 22,
+    "loop_ohm": 2,
+    "limits": {
+      "min": 20,
+      "max": 26
+    }
+  },
+  "collector": {
+    "size": "1/2",
+    "length_m": 7,
+    "h_external": 4.5,
+    "flow_lpm": 1.3,
+    "air_c": 32,
+    "inlet_c": 18
+  },
+  "pipe": {
+    "size": "1/2",
+    "length_m": 7,
+    "flow_lpm": 1.3,
+    "local_k": 2
+  }
+}
