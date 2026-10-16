@@ -37,7 +37,7 @@ def build(inputs, digests):
     service = [heater[0], heater[1]+context['service_height'], heater[2]]
     # The plan establishes a wall here, not an open or continuous pipe cavity.
     # Keep the garage offset explicit instead of passing vertically through the
-    # living-room floor at the assumed heater position.
+    # selected floor at the assumed heater position.
     dining_front_z = max(p[1] for room in rooms if room['id'] == context['dining_room'] for p in room['polygon'])
     living_rear_z = min(p[1] for room in rooms if room['id'] == context['living_room'] for p in room['polygon'])
     partition_z = (dining_front_z + living_rear_z) / 2
@@ -59,7 +59,7 @@ def build(inputs, digests):
         'circuit_type': 'direct_potable_mains_preheat',
         'flow_sequence': ['Potable mains at downstairs service', 'Potable up-riser',
                           'Two parallel 50 m attic branches', 'Preheated potable down-riser',
-                          'Unresolved temperature-limit and connection detail', 'Original Rheem cold inlet'],
+                          'Unresolved temperature-limit and connection detail', context['heater_inlet_label']],
         'frame': context['frame'],
         'heater_floor_point_xyz_m': heater,
         'heater_point_source': context['heater_point_source'],
@@ -69,10 +69,10 @@ def build(inputs, digests):
         'common_pipes': [
             {'id': 'potable_up_riser', 'function': 'Mains water to attic inlet header',
              'vertices_xyz_m': riser, 'geometry_m': common_one},
-            {'id': 'preheated_down_riser', 'function': 'Attic outlet header to original Rheem cold-inlet connection detail',
+            {'id': 'preheated_down_riser', 'function': 'Attic outlet header to ' + context['heater_inlet_detail'],
              'vertices_xyz_m': list(reversed(riser)), 'geometry_m': common_one}
         ],
-        'common_route_mode': 'garage_offset_to_candidate_living_dining_partition_riser',
+        'common_route_mode': context['common_route_mode'],
         'common_one_way_components_m': common_parts,
         'partition_riser_candidate': {
             'base_xyz_m': partition_base, 'attic_xyz_m': partition_top,
@@ -92,15 +92,15 @@ def build(inputs, digests):
         'reference_model_note': f'Direct potable concept: two parallel 50 m attic branches plus {2*common_one:.2f} m of insulated up/down pipe via the candidate partition riser. The legacy loops geometry key denotes pipe shape, not circulation. Cut allowances are spare stock; installed lengths determine contained water volume and pressure loss.',
         'installation_constraints': [
             'Determine ceiling joists, roof members, wiring and HVAC before fixing a route; never drill or notch trusses from this drawing.',
-            'The living/dining partition near the clock is a candidate riser, not a verified open cavity. Its plan thickness is not usable pipe space; inspect the complete garage-to-attic path and maintain required separation.',
+            context['partition_route_description'] + ', not a verified open cavity. Its plan thickness is not usable pipe space; inspect the complete garage-to-attic path and maintain required separation.',
             'Each parallel branch has distinct inlet and outlet connections at M; coincident drawn endpoints are schematic, not a hydraulic short circuit.',
             'Use tubing and fittings certified for potable water at the actual temperature and pressure, with compatible headers and swept bends meeting the exact minimum radius; no sharp field corners.',
             'Maintain service access to APs and future ventilation ducts; separate water from energized equipment and place no joints over it.',
             'Attic pipe must exchange heat with air, not be buried in insulation; shade/protect tubing from UV and hot flues.',
             'Manifold requires a reachable supporting frame, leak detection and a containment/drain strategy; no hidden joints in the ceiling.',
-            'The original Rheem cold inlet also supplies the existing HydroBoost mixing arrangement. Permitted preheated-inlet limits and the connection/temperature-protection detail remain unresolved; no setpoint is selected here.',
+            context['inlet_mixing_description'] + ' Permitted preheated-inlet limits and the connection/temperature-protection detail remain unresolved; no setpoint is selected here.',
             'A cold service-bypass requires a designed operating and stagnation-management arrangement; bypassed wet attic pipe cannot remain an abandoned warm dead leg.',
-            'The existing Rheem T&P relief and its separate discharge remain independent of the attic path.',
+            context['relief_device_description'] + ' remain independent of the attic path.',
             'The potable up-riser, preheated down-riser and any sensor cable need an approved sealed penetration through any garage fire separation.'
         ],
         'source_sha256': {context['source_labels'][role]: digests[role] for role in ('architecture', 'design', 'placement', 'inventory')},
@@ -132,7 +132,7 @@ def build(inputs, digests):
     ax.scatter(M[0],M[2],marker='s',s=50,color=ink,zorder=5)
     ax.annotate('M',(M[0],M[2]),xytext=(7,5),textcoords='offset points',fontweight='bold')
     ax.scatter(partition_top[0],partition_top[2],marker='D',s=45,color=ink,zorder=5)
-    ax.annotate('Partition near clock\ncavity unverified',(partition_top[0],partition_top[2]),xytext=(16,24),
+    ax.annotate(context['partition_label'] + '\ncavity unverified',(partition_top[0],partition_top[2]),xytext=(16,24),
                 textcoords='offset points',fontsize=8,arrowprops={'arrowstyle':'-','color':ink})
     ax.scatter(heater[0],heater[2],marker='o',s=45,facecolors='none',edgecolors=ink,zorder=5)
     ax.annotate('Heater below\nassumed position',(heater[0],heater[2]),xytext=(15,-24),
@@ -141,18 +141,18 @@ def build(inputs, digests):
     ax.spines[['top','right']].set_visible(False);ax.legend(loc='upper left',bbox_to_anchor=(1.08,-.015),frameon=False,fontsize=9)
     side.text(0,1,'A ROUTING ENVELOPE, NOT CUT LOCATIONS',fontsize=13,fontweight='bold',color=ink,va='top')
     notes=[
-     ('100 m of potable attic PEX', 'Two parallel approximately 50 m potable branches.\nMains water rises, traverses A or B, then descends\nto the original Rheem cold-inlet connection detail.\nActual supports and swept bends change these lengths.'),
+     ('100 m of potable attic PEX', 'Two parallel approximately 50 m potable branches.\nMains water rises, traverses A or B, then descends\nto the ' + context['heater_inlet_detail'] + '.\nActual supports and swept bends change these lengths.'),
      ('114 m of collector stock', '57 m per branch including planning allowances.\nSpare stock is not installed heat-collecting pipe.\nNo concealed tees or sharp elbows at the drawn corners.'),
-     (f'{2*common_one:.2f} m up/down pair; {data["common_pair_planning_cut_m"]} m planning stock', f'Each way: {common_parts["garage_offset_m"]:.2f} m garage offset + {common_parts["partition_rise_m"]:.2f} m rise\n+ {common_parts["attic_path_m"]:.2f} m attic path = {common_one:.2f} m. Both pipes insulated.\nCandidate living/dining partition cavity is unverified;\ninspect it before designing penetrations.'),
+     (f'{2*common_one:.2f} m up/down pair; {data["common_pair_planning_cut_m"]} m planning stock', f'Each way: {common_parts["garage_offset_m"]:.2f} m garage offset + {common_parts["partition_rise_m"]:.2f} m rise\n+ {common_parts["attic_path_m"]:.2f} m attic path = {common_one:.2f} m. Both pipes insulated.\n{context["partition_cavity_description"]};\ninspect it before designing penetrations.'),
      ('M: separate potable inlet/outlet headers', context['manifold_note']),
      ('Water, ducts and radios share the attic', 'Keep service space around APs. Reroute conflicts\nafter locating joists, wiring, roof and HVAC members.\nNo unapproved drilling or notching of trusses.'),
-     ('Original Rheem cold inlet stays the endpoint', 'HydroBoost also uses this inlet for its mixer.\nInlet limits and connection protection are unresolved.\nService bypass must address wet-pipe stagnation.\nExisting T&P discharge is separate. See figure 30.')]
+     (context['heater_inlet_label'] + ' stays the endpoint', context['inlet_mixing_label'] + '\nInlet limits and connection protection are unresolved.\nService bypass must address wet-pipe stagnation.\nExisting T&P discharge is separate. See figure 30.')]
     y=.925
     for title, body in notes:
         side.text(0,y,title,fontsize=12,fontweight='bold',color=teal,va='top')
         side.text(0,y-.032,body,fontsize=10.5,linespacing=1.45,color=ink,va='top');y-=.158
     fig.suptitle('24 · Direct potable preheat: conceptual attic routing',x=.08,y=.98,ha='left',fontsize=21,color=ink)
-    fig.text(.08,.035,'Source: traced house plan and clock-location reference; two parallel 50 m potable branches. No field measurements.\nNot geographic north. All dimensions are assumptions; potable-water and inlet-protection design is unresolved. Not an installation release.',fontsize=9,color=muted)
+    fig.text(.08,.035,context['source_reference'] + ' two parallel 50 m potable branches. No field measurements.\nNot geographic north. All dimensions are assumptions; potable-water and inlet-protection design is unresolved. Not an installation release.',fontsize=9,color=muted)
     fig.subplots_adjust(top=.93,bottom=.13,left=.08,right=.96)
     outputs = {'data/thermal-layout.json': (json.dumps(data, indent=2, allow_nan=False)+'\n').encode(),
                'exports/thermal-route-vertices.csv': csv_output.getvalue().encode()}

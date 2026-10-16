@@ -1,5 +1,5 @@
 {
-  "schema": "house-fiber-atlas.thermal-layout-context.v1",
+  "schema": "house-fiber-atlas.thermal-layout-context.v2",
   "manifold": [
     0,
     3,
@@ -82,5 +82,15 @@
     "design": "fictional/design.json",
     "placement": "fictional/placement.json",
     "inventory": "fictional/inventory.json"
-  }
+  },
+  "common_route_mode": "example_service_offset_to_partition",
+  "partition_route_description": "The fictional partition is a candidate riser",
+  "inlet_mixing_description": "The example inlet serves the selected fixture.",
+  "partition_label": "Example partition",
+  "partition_cavity_description": "Example partition cavity is unverified",
+  "inlet_mixing_label": "The example fixture shares this inlet.",
+  "source_reference": "Source: independently fictional routing example;",
+  "heater_inlet_label": "Example heater cold inlet",
+  "heater_inlet_detail": "example heater cold-inlet connection detail",
+  "relief_device_description": "The example relief device and its separate discharge"
 }
