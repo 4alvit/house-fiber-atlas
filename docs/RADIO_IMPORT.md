@@ -36,8 +36,4 @@ and observed radio fields; `import-receipt.json` records the input manifest and
 output hashes. Each AP record retains its original archive SHA256 and capture
 timestamp. CLI output contains only the imported count.
 
-The old `--input-dir` interface selected a fixed household inventory and wrote
-into `source/`. It is intentionally replaced by this explicit manifest and output
-directory. Existing stored reports and downstream readers are unchanged. Do not
-copy new private output into Git; migrating those stored analyses and their
-readers is a separate step.
+The old `--input-dir` interface selected a fixed inventory and wrote into `source/`. This explicit manifest/output interface replaces it. Downstream [radio studies](RENDER_RADIO_INPUTS.md) select reviewed captures through their own pinned inputs. Do not copy new private output into Git or silently rebind a historical report to it.

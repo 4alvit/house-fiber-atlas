@@ -50,9 +50,4 @@ The context and manifest schemas reject additional fields. Other input documents
 may retain bounded fields used by their own tools, while this renderer validates
 every field and cross-reference it consumes.
 
-Existing historical reports, geometry and their source hashes are unchanged.
-Some historical source hashes already fail the existing report verifiers; this
-stage does not rewrite them or weaken those checks. Other figure generators and
-report builders still read the checkout's historical paths. Adopting a new bundle
-there requires a separate reviewed input boundary; this command does not update
-those consumers or claim the whole repository is ready for publication.
+Historical reports, geometry and source hashes remain unchanged in the private archive. Some historical source hashes fail verification; do not rewrite them or weaken checks. Other [figure generators](THERMAL_FIGURE_INPUTS.md) and [report builders](THERMAL_REPORT_INPUTS.md) now select explicit inputs. Adopting a new layout requires a reviewed dependency binding and does not qualify a whole pipeline.

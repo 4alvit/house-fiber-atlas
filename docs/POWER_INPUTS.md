@@ -38,10 +38,4 @@ transformation of the original installation. They demonstrate the calculation
 interface; the model's retained reference caveats do not validate equipment or
 installation safety for this example.
 
-To feed an existing private renderer, deliberately copy `power-results.json`
-into that private analysis directory's `data/` and the five CSV files into its
-`exports/`, after verifying the receipt. No automated publication or copying
-into this checkout is performed. The tool is not an anonymizer: real route
-geometry, equipment parameters and calculated results remain private. Other
-stored data, renderers and installation-specific scripts still require their
-separate publication review.
+To feed a renderer, explicitly select the produced power result and CSV files in that command's new private input manifest, and review the receipt and required approval. Preserve historical inputs instead of overwriting them. Real route geometry, equipment parameters and calculated results remain private; see [private reproduction](PRIVATE_REPRODUCTION.md).

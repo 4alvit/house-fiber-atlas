@@ -75,10 +75,7 @@ record the new code hashes when the new code runs. Preserved narrative can still
 contain historical conclusions and old reproduction commands; these are not new
 measurements, current installation approval or the current CLI contract.
 
-All 269 existing data, figure and historical-context files are retained in this
-stage. Other legacy consumers still use them. Neither these files nor the
-preserved household inputs become fictional or publication-safe as a result of
-this source change.
+Actual data, figures and historical studies are preserved in the private archive. Public consumers use explicit inputs; their logical role filenames remain unchanged. See [private reproduction](PRIVATE_REPRODUCTION.md) for reviewed path rebinding and provenance. Historical inputs do not become fictional when moved out of Git.
 
 ## Independent examples and tests
 
