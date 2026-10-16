@@ -4,15 +4,15 @@
 
 ## Recommended direction
 
-**Resolve the Rheem inlet assembly and measure the real operating conditions first; then develop an accessible two-by-25 m module with optional contact plates as a trial. Keep two-by-50 m as the expansion/reference layout.** This is a development recommendation, not a claim that 50 m is already the best final length or that the plates deliver a known improvement.
+**Selected material: 3/4-inch PEX, using the owner's existing stock for collector branches and common supply/return. Resolve the Rheem inlet assembly and measure the real operating conditions first; then develop an accessible two-by-25 m module with optional contact plates as a trial. Keep two-by-50 m as the expansion/reference layout.** This is a development recommendation, not a claim that 50 m is already the best final length or that the plates deliver a known improvement. The [owner's material selection](../source/preheat-design-selection.json) supersedes the earlier 1/2-inch alternative; those calculations remain reference comparisons only. Verify the existing tubing's markings and potable-water/temperature/pressure suitability before installation.
 
 The useful choice is between three build concepts:
 
 1. **Simple reference: two 50 m branches of 3/4-inch.** Few branches, approximately 27.38 L of added water including the common pair. Keep continuous pipe through inaccessible portions. Fit serviceable headers, a coordinated inlet assembly and local leak protection. This remains the reference if the actual heat gain justifies 100 m of tubing.
 2. **Modular surface trial: two 25 m branches of 3/4-inch.** Approximately 15.97 L total water; less tubing to install before the heat source and draw timing are understood. Compare bare exposed pipe with well-contacted heat-spreading/absorbing plates on accessible independent supports. Extend both branches symmetrically if measured results justify it. Plate dimensions, finishes and thermal contact need a real test; reflective foil, loose plates or paint on PEX cannot be assumed beneficial or compatible.
-3. **Lower-volume alternative: four 35 m branches of 1/2-inch.** About 20.57 L total water and similar calculated steady heat/pressure to the reference, but 140 m of active tube and twice the number of branch connections. This deserves consideration when water volume or physical routing matters more than minimum joints and tubing length. It needs a new layout, not relabeling of the existing two-loop drawing.
+3. **Pressure-margin alternative: four 25 m branches of 3/4-inch.** Same 100 m of active tube, approximately 27.38 L total water and the same modeled thermal output as the reference; modeled pipe/local pressure loss falls from 1.92 to 1.29 psi at 8 L/min. More branches add connections and balancing requirements. Use this option if measured pressure margin or the physical layout justifies it.
 
-Four 25 m branches of 3/4-inch are a fourth, narrower option: same total heat area and volume as the reference, but lower branch pressure loss. It is useful when measured pressure margin is tight. It is not a heat-output upgrade by itself. Joining all 100 m in series worsens pressure loss without adding area.
+Splitting the same tube length into four branches is not a heat-output upgrade by itself. Joining all 100 m in series worsens pressure loss without adding area. The earlier four-by-35 m, 1/2-inch concept remains in the comparison dataset, but is not an active build option after the owner's 3/4-inch selection.
 
 ## What the new calculation changes
 
@@ -38,7 +38,7 @@ At 8 L/min and fixed 45°C surroundings:
 - Baseline two-by-50 m, 3/4-inch: **913 W**, **1.92 psi** modeled pipe/local pressure loss.
 - Bare two-by-25 m: **464 W**, **1.57 psi**.
 - Two-by-25 m with a hypothetical doubled external coefficient, h=12: **834 W**, same modeled hydraulic loss. This reaches about 91% of baseline steady heat with half the active pipe length; it is an experimental target, not a product rating.
-- Four-by-35 m, 1/2-inch: **938 W**, **1.99 psi**, with about 25% less added water.
+- Historical comparison only, four-by-35 m, 1/2-inch: **938 W**, **1.99 psi**, with about 25% less added water; not selected for construction.
 
 The h=12 target has a useful counterexample: in the four-draw synthetic day it delivers **0.637 kWh**, compared with **0.640 kWh** for the bare 50 m trial. Faster warming is offset by faster cooling between draws. A blanket recommendation to add fins for better daily output would be premature. The 100 m reference also has more intrinsic pipe/water heat capacity, even though there is no separate storage tank.
 
