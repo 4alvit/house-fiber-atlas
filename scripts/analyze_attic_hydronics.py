@@ -11,10 +11,16 @@ import json
 import math
 from pathlib import Path
 
-from numerical.hydronics import (
-    CP, G, INCH, KPEX, KW, MU, PIPES, RHO, ROUGHNESS,
-    capacity_rate, collector, hx_draw, section_head, volume_l,
-)
+if __package__:
+    from .numerical.hydronics import (
+        CP, G, INCH, KPEX, KW, MU, PIPES, RHO, ROUGHNESS,
+        capacity_rate, collector, hx_draw, section_head, volume_l,
+    )
+else:
+    from numerical.hydronics import (
+        CP, G, INCH, KPEX, KW, MU, PIPES, RHO, ROUGHNESS,
+        capacity_rate, collector, hx_draw, section_head, volume_l,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 

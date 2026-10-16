@@ -10,7 +10,10 @@ import json
 import math
 from pathlib import Path
 
-from numerical.dc import inclusive_values, loop_resistance, operating_point
+if __package__:
+    from .numerical.dc import inclusive_values, loop_resistance, operating_point
+else:
+    from numerical.dc import inclusive_values, loop_resistance, operating_point
 
 ROOT = Path(__file__).resolve().parents[1]
 

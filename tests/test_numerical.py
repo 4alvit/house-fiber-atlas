@@ -89,6 +89,20 @@ class BoundaryTests(unittest.TestCase):
         self.assertIs(analyze_attic_hydronics.section_head, section_head)
         self.assertIs(analyze_attic_hydronics.PIPES, PIPES)
 
+    def test_package_namespace_imports(self):
+        code = """
+import sys
+sys.path.insert(0, sys.argv[1])
+from scripts import calculate_power, analyze_attic_hydronics
+from scripts.numerical.dc import operating_point
+from scripts.numerical.hydronics import collector
+assert calculate_power.operating_point is operating_point
+assert analyze_attic_hydronics.collector is collector
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            subprocess.run([sys.executable, "-I", "-B", "-c", code, str(ROOT)],
+                           cwd=folder, check=True, capture_output=True, text=True)
+
     def test_pure_modules_import_without_site_io(self):
         code = """
 import os, pathlib, socket, subprocess, sys
