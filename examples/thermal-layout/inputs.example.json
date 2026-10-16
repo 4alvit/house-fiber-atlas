@@ -1,0 +1,25 @@
+{
+  "schema": "house-fiber-atlas.thermal-layout-inputs.v1",
+  "inputs": {
+    "architecture": {
+      "path": "/absolute/path/to/thermal-layout/architecture.json",
+      "sha256": "bc803c28a0cdf98f8199ce8f91829cb07a67a89e8f57658a4b8057da943db325"
+    },
+    "design": {
+      "path": "/absolute/path/to/thermal-layout/design.json",
+      "sha256": "deffdfad40d6fe1f3700cf63eb43fbc332b2a3c8f0d8d1238bb23a87e8d030a0"
+    },
+    "placement": {
+      "path": "/absolute/path/to/thermal-layout/placement.json",
+      "sha256": "f7db00bff5d9f52836052b51541ab33625daeec67900bec5e7ffa6cc6f8ad2f3"
+    },
+    "inventory": {
+      "path": "/absolute/path/to/thermal-layout/inventory.json",
+      "sha256": "c738866dd5c5fd1e915562e4f190dbbbbfa0a344185f4c3071652e0e9e698cf5"
+    },
+    "context": {
+      "path": "/absolute/path/to/thermal-layout/context.json",
+      "sha256": "489efebf5e45acd2998d9ece493afb0132db9a118609446f49e10c2de3976c68"
+    }
+  }
+}
