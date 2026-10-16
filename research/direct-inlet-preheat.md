@@ -12,6 +12,8 @@ The geometric reference remains two 50 m active branches of nominal 3/4-inch tub
 
 Select a tubing/fitting system listed for potable water at the real service temperature and pressure. An oxygen barrier alone does not establish suitability for drinking water. The reference dimensions are 22.225 mm outside and 17.0434 mm inside; nominal size is not a drilling diameter. Keep manufacturer bend/support/UV requirements, thermal movement and the garage separation in the installation detail. [Uponor installation guide](https://www.uponor.com/getmedia/b88822e9-e713-432b-a495-d54bab71a37c/pex-piping-installguide-1223pdf?sitename=USA).
 
+For the subsequent transient comparison, including the warm initial volume and possible improvements, see the [improvement decision](preheat-improvement-decision.md). The original steady calculations below remain valid within their stated boundary conditions.
+
 ## What the flowing-water calculation shows
 
 The reference assumes a constant 45°C effective attic environment, 20°C incoming water, 100 m active tube, two equal branches and an unmeasured external heat-transfer coefficient of 6 W/(m²·K). Representative 40°C water properties and the earlier conservative internal-film model are reused. This is a steady scenario, not a prediction of the first water leaving a sun-warmed pipe.

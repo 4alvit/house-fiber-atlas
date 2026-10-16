@@ -88,6 +88,12 @@ The AliExpress ventilator purchase was matched to **“Household Whole House Pur
 
 The drawings are coordinated concepts; unit dimensions/ratings, supports, penetrations, ceiling material conditions and field routes must be verified before cutting or installation.
 
+## Improvement review
+
+**[Interactive improvement study](improvement-study.html)** compares seven collector designs and four draw schedules using a transient water/PEX-wall model: **21 steady and 84 transient cases**. The recommended next step is a measured, accessible 2 × 25 m module after the Rheem inlet arrangement is resolved; retain 2 × 50 m as the expansion reference. Faster surface heat transfer can also accelerate cooling, so daily delivered heat governs the choice. These are synthetic comparisons, not measured household savings.
+
+See the [integrated decision](research/preheat-improvement-decision.md), [component review](research/direct-preheat-component-improvements.md), [collector/placement review](research/attic-collector-improvements.md), [whole-house review](research/integrated-improvement-review.md), and [verification receipt](exports/improvement-study-verification.json). Figures 31–32 and full CSV/JSON data are included.
+
 ## Files and reproduction
 
 - **[Final decision JSON](data/final-decision.json)**; [24 cables](exports/final-cable-schedule.csv), [ports](exports/final-port-schedule.csv), [fiber](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [28 XYZ routes](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF units are meters; CAD X/Y/Z = model X/Z/Y.
@@ -122,6 +128,11 @@ The drawings are coordinated concepts; unit dimensions/ratings, supports, penetr
 .venv-atlas/bin/python scripts/render_direct_preheat.py
 .venv-atlas/bin/python scripts/build_thermal_study.py
 .venv-atlas/bin/python scripts/verify_thermal_study.py
+.venv-atlas/bin/python scripts/analyze_preheat_improvements.py
+.venv-atlas/bin/python scripts/render_collector_improvements.py
+.venv-atlas/bin/python scripts/render_preheat_improvements.py
+.venv-atlas/bin/python scripts/build_improvement_study.py
+.venv-atlas/bin/python scripts/verify_improvement_study.py
 ```
 
 Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.

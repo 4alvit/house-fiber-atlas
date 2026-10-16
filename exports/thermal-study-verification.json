@@ -5,7 +5,7 @@
   "room_routes": 13,
   "source_sha256": {
     "scripts/analyze_direct_preheat.py": "c91d474e20ec1006a02e99e5929ca96b51fba0e903e6cdfae0ea630512925721",
-    "scripts/build_thermal_study.py": "51e7dcc5b8003d56d8907a4de226b49977b46d25fd22b90b1071319801d458ea",
+    "scripts/build_thermal_study.py": "09d7a95263916c7e1acfd3f268083372269023bf646c9ca9fdd7c238b78ebff1",
     "scripts/verify_thermal_study.py": "3f9db62a880e8bcd4eb0de4e8fe358f03fb57a1b1cb133fdc4df274e009ba2e4",
     "data/direct-potable-preheat.json": "6eed671198adf1eb9f3260689f35d76fb14e87edf5e06b0465bf532b28f1ff3c",
     "exports/direct-potable-preheat.csv": "acec8e364def144187543c206267668243f2790e75aff935a9a0212e7d437fde",
@@ -15,9 +15,9 @@
     "source/heat-pump-water-heater.json": "29a6b3065731516f9157dd82f821ada205b5849e8db5d4a501530e69ca518ecf",
     "source/room-ventilator.json": "a509d959487ee353f4748babccd4398da9da8a9550ee6c6a5c5da326530c4651",
     "source/thermal-design-constraints.json": "4ba45f29a2399b49f150d9baee74a25c1a8210b1d256f6cd16442f580bd3bda8",
-    "research/direct-inlet-preheat.md": "57d87ac81537453a73c1907a5355b6fd7efe138594207ddc4bc11d220586708b",
+    "research/direct-inlet-preheat.md": "63e97f9ca205703fc736ac08677aef18f4a7878a463ed0d0e13b6a2815c5e13f",
     "thermal-figures/30-direct-potable-preheat.svg": "2cede28e32542ee97f0adb35a6216b0881593cef903b12d39586000bbe6e6390",
-    "thermal-study.html": "c0ff01c15264ac52cb0fd2dabfa1ca15d3118cc5712c56f08901611956f995fe",
-    "thermal-study.canvas.tsx": "c079d6815ca4d2cbe7b25554596d9cef7b3ceec51ea415f929c7d33e6ab3ec4d"
+    "thermal-study.html": "8cecc1bbaf9aeed96c669bc6b89e780dfc1a441af29b00cc416a5c2e9e9401ed",
+    "thermal-study.canvas.tsx": "e08b84b9bd4a5b0ddcde9859e569b8b74ab508386f4334253421df877c1a5c34"
   }
 }

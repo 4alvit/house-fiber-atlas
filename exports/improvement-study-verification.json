@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "date": "2026-10-15",
+  "scope": "Scenario coverage, energy conservation, physical equivalence of equal branches, numerical refinement, CSV/HTML consistency and local links; not field or manufacturer validation",
+  "steady_cases": 21,
+  "transient_cases": 84,
+  "refinement_heat_change_fraction": 0.0031759610022310176,
+  "source_sha256": {
+    "scripts/analyze_preheat_improvements.py": "3ea4061bccc19a3c4bc6794cfd621e88efc7238057064eb8573debff70eb34dd",
+    "scripts/build_improvement_study.py": "327720dc797b910c9ab5e860ed6c25c81dc8fc4590199eb21b330b8f8595d55d",
+    "scripts/render_preheat_improvements.py": "751ebf65933b8340536bd7deec3b76d8dc40c28e5ca8696ae796457952ecc984",
+    "scripts/render_collector_improvements.py": "d2f0efb69d0567220943b264fbfd488bacaea586574cfd91f27bd33ba83f393d",
+    "scripts/verify_improvement_study.py": "6db813823d0daec35aad211e5a45782abf42ab41a203cecd69a694d6ef151347",
+    "data/preheat-improvements.json": "0b83be9b071fa903fb05c148d30b2f3f0d01999ca60573b1b8172dd5fd22e81e",
+    "exports/preheat-design-comparison.csv": "2584d95b2117833a7ecb28e71802f602c2e25b9b2ef3f2b914954bc9229ef62c",
+    "exports/preheat-transient-comparison.csv": "279fb2c21f13ac3ae8b0c57730f4489ec98001e88a18178cb6b3bccf390eadc8",
+    "improvement-study.html": "04cde6a8030dff9d9d34675e0c268ce379e158cd099f75242a5562aa53f0e148",
+    "improvement-study.canvas.tsx": "aeb84daffd7338ddbaba75ef52671238ed8135c5cdca44cc884a13a7b4d87845",
+    "thermal-figures/31-collector-improvements.svg": "7f6df17cdfaa5f46f7e9ac845c35cd1e0248675dc1de394c618b167f9a478f59",
+    "thermal-figures/32-preheat-improvement-comparison.svg": "5894f4d35d6a16858bb81246ac744cd4af6bdbc5f27c247ba3b4d55d9c3935ab",
+    "research/preheat-improvement-decision.md": "73a137e661a79b275d6cdfce298f07b11dea182c9c60b1cbd59c7b74082b2089",
+    "research/direct-preheat-component-improvements.md": "7c58c5fc5da37c74560244c89af2def69c3f5858c9553e4ad08ae525b86388ea",
+    "research/attic-collector-improvements.md": "c47bd73761d97803829dc3a8d3445d5e4a5175a56019a7be4f064dfb5555391b",
+    "research/integrated-improvement-review.md": "8d67f6ca60218a0c8b4820b69e63b1e8b66331950611df35d1eaf6bf0158f346"
+  }
+}

@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="813.6pt" viewBox="0 0 1296 813.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 813.6
+L 1296 813.6
+L 1296 0
+L 0 0
+z
+" style="fill: #fafaf6"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 64.614578 384.735348
+L 404.053373 384.735348
+L 404.053373 354.771071
+L 64.614578 354.771071
+z
+" clip-path="url(#p5a034b335a)" style="fill: url(#h3bd8bd4750); stroke: #b4baa8; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 88.338795 343.356108
+L 112.063012 343.356108
+L 112.063012 331.370397
+L 88.338795 331.370397
+z
+" clip-path="url(#p5a034b335a)" style="fill: #ffffff; stroke: #61757c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 351.13012 340.502367
+L 382.154096 340.502367
+L 382.154096 324.806793
+L 351.13012 324.806793
+z
+" clip-path="url(#p5a034b335a)" style="fill: #e2ebee; stroke: #61757c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 174.110964 323.950671
+C 176.046883 323.950671 177.903772 323.349295 179.272673 322.278989
+C 180.641574 321.208682 181.410723 319.756832 181.410723 318.24319
+C 181.410723 316.729548 180.641574 315.277697 179.272673 314.207391
+C 177.903772 313.137085 176.046883 312.535708 174.110964 312.535708
+C 172.175045 312.535708 170.318156 313.137085 168.949255 314.207391
+C 167.580353 315.277697 166.811205 316.729548 166.811205 318.24319
+C 166.811205 319.756832 167.580353 321.208682 168.949255 322.278989
+C 170.318156 323.349295 172.175045 323.950671 174.110964 323.950671
+z
+" clip-path="url(#p5a034b335a)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 228.859157 323.950671
+C 230.795075 323.950671 232.651964 323.349295 234.020866 322.278989
+C 235.389767 321.208682 236.158916 319.756832 236.158916 318.24319
+C 236.158916 316.729548 235.389767 315.277697 234.020866 314.207391
+C 232.651964 313.137085 230.795075 312.535708 228.859157 312.535708
+C 226.923238 312.535708 225.066349 313.137085 223.697448 314.207391
+C 222.328546 315.277697 221.559398 316.729548 221.559398 318.24319
+C 221.559398 319.756832 222.328546 321.208682 223.697448 322.278989
+C 225.066349 323.349295 226.923238 323.950671 228.859157 323.950671
+z
+" clip-path="url(#p5a034b335a)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 283.607349 323.950671
+C 285.543268 323.950671 287.400157 323.349295 288.769059 322.278989
+C 290.13796 321.208682 290.907108 319.756832 290.907108 318.24319
+C 290.907108 316.729548 290.13796 315.277697 288.769059 314.207391
+C 287.400157 313.137085 285.543268 312.535708 283.607349 312.535708
+C 281.671431 312.535708 279.814542 313.137085 278.44564 314.207391
+C 277.076739 315.277697 276.30759 316.729548 276.30759 318.24319
+C 276.30759 319.756832 277.076739 321.208682 278.44564 322.278989
+C 279.814542 323.349295 281.671431 323.950671 283.607349 323.950671
+z
+" clip-path="url(#p5a034b335a)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 64.614578 254.890146
+L 234.333976 166.424185
+L 404.053373 254.890146
+" clip-path="url(#p5a034b335a)" style="fill: none; stroke: #9a8d79; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 64.614578 386.162218
+L 404.053373 386.162218
+" clip-path="url(#p5a034b335a)" style="fill: none; stroke: #61757c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 150.386747 326.233664
+L 310.981446 326.233664
+" clip-path="url(#p5a034b335a)" style="fill: none; stroke: #61757c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 154.036627 350.49046
+L 154.036627 326.233664
+" clip-path="url(#p5a034b335a)" style="fill: none; stroke: #61757c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 307.331566 350.49046
+L 307.331566 326.233664
+" clip-path="url(#p5a034b335a)" style="fill: none; stroke: #61757c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="234.333976" y="155.009222" transform="rotate(-0 234.333976 155.009222)">Roof temperature / shape unknown</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="234.333976" y="403.284663" transform="rotate(-0 234.333976 403.284663)">Ceiling insulation stays intact</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 82.803995 258.235671
+Q 142.172546 226.781845 200.256771 196.008463
+" style="fill: none; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 194.444608 196.145421
+L 200.256771 196.008463
+L 196.879039 200.740369
+z
+" style="fill: #227a9e; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 265.297971 195.32593
+Q 324.666522 226.779756 382.750747 257.553138
+" style="fill: none; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 379.373015 252.821232
+L 382.750747 257.553138
+L 376.938583 257.41618
+z
+" style="fill: #227a9e; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #227a9e" transform="translate(306.631 187.012872)">Keep vent</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #227a9e" transform="translate(304.125062 197.815333)">paths clear</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="100.383398" y="351.91733" transform="rotate(-0 100.383398 351.91733)">AP</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="366.459614" y="351.91733" transform="rotate(-0 366.459614 351.91733)">Duct</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="234.333976" y="337.648627" transform="rotate(-0 234.333976 337.648627)">Support detail to be designed</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 174.110964 274.014947
+Q 174.110964 289.134537 174.110964 302.465274
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 176.710964 297.265274
+L 174.110964 302.465274
+L 171.510964 297.265274
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 228.859157 274.014947
+Q 228.859157 289.134537 228.859157 302.465274
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 231.459157 297.265274
+L 228.859157 302.465274
+L 226.259157 297.265274
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 283.607349 274.014947
+Q 283.607349 289.134537 283.607349 302.465274
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 286.207349 297.265274
+L 283.607349 302.465274
+L 281.007349 297.265274
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b9692d" x="234.333976" y="257.743887" transform="rotate(-0 234.333976 257.743887)">Small exposed tube surface</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #233d45" x="234.333976" y="128.448" transform="rotate(-0 234.333976 128.448)">A · Supported bare PEX</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_13">
+    <path d="M 488.000602 384.735348
+L 827.439398 384.735348
+L 827.439398 354.771071
+L 488.000602 354.771071
+z
+" clip-path="url(#p35da78b9aa)" style="fill: url(#h3bd8bd4750); stroke: #b4baa8; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 511.724819 343.356108
+L 535.449036 343.356108
+L 535.449036 331.370397
+L 511.724819 331.370397
+z
+" clip-path="url(#p35da78b9aa)" style="fill: #ffffff; stroke: #61757c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 774.516145 340.502367
+L 805.54012 340.502367
+L 805.54012 324.806793
+L 774.516145 324.806793
+z
+" clip-path="url(#p35da78b9aa)" style="fill: #e2ebee; stroke: #61757c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 597.496988 311.96496
+C 599.432907 311.96496 601.289796 311.363584 602.658697 310.293278
+C 604.027598 309.222971 604.796747 307.771121 604.796747 306.257479
+C 604.796747 304.743837 604.027598 303.291986 602.658697 302.22168
+C 601.289796 301.151374 599.432907 300.549998 597.496988 300.549998
+C 595.561069 300.549998 593.70418 301.151374 592.335279 302.22168
+C 590.966378 303.291986 590.197229 304.743837 590.197229 306.257479
+C 590.197229 307.771121 590.966378 309.222971 592.335279 310.293278
+C 593.70418 311.363584 595.561069 311.96496 597.496988 311.96496
+z
+" clip-path="url(#p35da78b9aa)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 652.245181 311.96496
+C 654.181099 311.96496 656.037989 311.363584 657.40689 310.293278
+C 658.775791 309.222971 659.54494 307.771121 659.54494 306.257479
+C 659.54494 304.743837 658.775791 303.291986 657.40689 302.22168
+C 656.037989 301.151374 654.181099 300.549998 652.245181 300.549998
+C 650.309262 300.549998 648.452373 301.151374 647.083472 302.22168
+C 645.71457 303.291986 644.945422 304.743837 644.945422 306.257479
+C 644.945422 307.771121 645.71457 309.222971 647.083472 310.293278
+C 648.452373 311.363584 650.309262 311.96496 652.245181 311.96496
+z
+" clip-path="url(#p35da78b9aa)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 706.993373 311.96496
+C 708.929292 311.96496 710.786181 311.363584 712.155083 310.293278
+C 713.523984 309.222971 714.293133 307.771121 714.293133 306.257479
+C 714.293133 304.743837 713.523984 303.291986 712.155083 302.22168
+C 710.786181 301.151374 708.929292 300.549998 706.993373 300.549998
+C 705.057455 300.549998 703.200566 301.151374 701.831664 302.22168
+C 700.462763 303.291986 699.693614 304.743837 699.693614 306.257479
+C 699.693614 307.771121 700.462763 309.222971 701.831664 310.293278
+C 703.200566 311.363584 705.057455 311.96496 706.993373 311.96496
+z
+" clip-path="url(#p35da78b9aa)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 488.000602 254.890146
+L 657.72 166.424185
+L 827.439398 254.890146
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #9a8d79; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 488.000602 386.162218
+L 827.439398 386.162218
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #61757c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 573.772771 326.233664
+L 734.36747 326.233664
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #61757c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 577.422651 350.49046
+L 577.422651 326.233664
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #61757c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 730.71759 350.49046
+L 730.71759 326.233664
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #61757c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 575.962699 301.976868
+L 619.031277 301.976868
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #66767c; stroke-width: 5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 630.710892 301.976868
+L 673.77947 301.976868
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #66767c; stroke-width: 5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 685.459084 301.976868
+L 728.527663 301.976868
+" clip-path="url(#p35da78b9aa)" style="fill: none; stroke: #66767c; stroke-width: 5; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="657.72" y="155.009222" transform="rotate(-0 657.72 155.009222)">Roof temperature / shape unknown</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="657.72" y="403.284663" transform="rotate(-0 657.72 403.284663)">Ceiling insulation stays intact</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 506.190019 258.235671
+Q 565.55857 226.781845 623.642795 196.008463
+" style="fill: none; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 617.830632 196.145421
+L 623.642795 196.008463
+L 620.265063 200.740369
+z
+" style="fill: #227a9e; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 688.683995 195.32593
+Q 748.052546 226.779756 806.136771 257.553138
+" style="fill: none; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 802.759039 252.821232
+L 806.136771 257.553138
+L 800.324608 257.41618
+z
+" style="fill: #227a9e; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #227a9e" transform="translate(730.017024 187.012872)">Keep vent</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #227a9e" transform="translate(727.511086 197.815333)">paths clear</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="523.769422" y="351.91733" transform="rotate(-0 523.769422 351.91733)">AP</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="789.845639" y="351.91733" transform="rotate(-0 789.845639 351.91733)">Duct</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="657.72" y="337.648627" transform="rotate(-0 657.72 337.648627)">Support detail to be designed</text>
+   </g>
+   <g id="patch_21">
+    <path d="M 597.496988 254.035104
+Q 597.496988 271.297495 597.496988 286.771032
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 600.096988 281.571032
+L 597.496988 286.771032
+L 594.896988 281.571032
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 652.245181 254.035104
+Q 652.245181 271.297495 652.245181 286.771032
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 654.845181 281.571032
+L 652.245181 286.771032
+L 649.645181 281.571032
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 706.993373 254.035104
+Q 706.993373 271.297495 706.993373 286.771032
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 709.593373 281.571032
+L 706.993373 286.771032
+L 704.393373 281.571032
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b9692d" x="657.72" y="243.475184" transform="rotate(-0 657.72 243.475184)">Open surfaces + positive tube contact</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="657.72" y="279.146942" transform="rotate(-0 657.72 279.146942)">Metal finish and fin efficiency matter</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #233d45" x="657.72" y="128.448" transform="rotate(-0 657.72 128.448)">B · Finned module to test first</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_24">
+    <path d="M 911.386627 384.735348
+L 1250.825422 384.735348
+L 1250.825422 354.771071
+L 911.386627 354.771071
+z
+" clip-path="url(#pa4451c3664)" style="fill: url(#h3bd8bd4750); stroke: #b4baa8; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 935.110843 343.356108
+L 958.83506 343.356108
+L 958.83506 331.370397
+L 935.110843 331.370397
+z
+" clip-path="url(#pa4451c3664)" style="fill: #ffffff; stroke: #61757c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 1197.902169 340.502367
+L 1228.926145 340.502367
+L 1228.926145 324.806793
+L 1197.902169 324.806793
+z
+" clip-path="url(#pa4451c3664)" style="fill: #e2ebee; stroke: #61757c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 1004.458554 266.590483
+C 1006.200881 266.590483 1007.872081 266.049245 1009.104092 265.085969
+C 1010.336104 264.122693 1011.028337 262.816028 1011.028337 261.45375
+C 1011.028337 260.091472 1010.336104 258.784807 1009.104092 257.821531
+C 1007.872081 256.858255 1006.200881 256.317017 1004.458554 256.317017
+C 1002.716227 256.317017 1001.045027 256.858255 999.813016 257.821531
+C 998.581005 258.784807 997.888771 260.091472 997.888771 261.45375
+C 997.888771 262.816028 998.581005 264.122693 999.813016 265.085969
+C 1001.045027 266.049245 1002.716227 266.590483 1004.458554 266.590483
+z
+" clip-path="url(#pa4451c3664)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 1037.30747 249.468039
+C 1039.049797 249.468039 1040.720997 248.9268 1041.953008 247.963525
+C 1043.185019 247.000249 1043.877253 245.693583 1043.877253 244.331306
+C 1043.877253 242.969028 1043.185019 241.662363 1041.953008 240.699087
+C 1040.720997 239.735811 1039.049797 239.194573 1037.30747 239.194573
+C 1035.565143 239.194573 1033.893943 239.735811 1032.661932 240.699087
+C 1031.429921 241.662363 1030.737687 242.969028 1030.737687 244.331306
+C 1030.737687 245.693583 1031.429921 247.000249 1032.661932 247.963525
+C 1033.893943 248.9268 1035.565143 249.468039 1037.30747 249.468039
+z
+" clip-path="url(#pa4451c3664)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 1070.156386 232.060221
+C 1071.898712 232.060221 1073.569913 231.518982 1074.801924 230.555707
+C 1076.033935 229.592431 1076.726169 228.285765 1076.726169 226.923488
+C 1076.726169 225.56121 1076.033935 224.254544 1074.801924 223.291269
+C 1073.569913 222.327993 1071.898712 221.786754 1070.156386 221.786754
+C 1068.414059 221.786754 1066.742858 222.327993 1065.510847 223.291269
+C 1064.278836 224.254544 1063.586602 225.56121 1063.586602 226.923488
+C 1063.586602 228.285765 1064.278836 229.592431 1065.510847 230.555707
+C 1066.742858 231.518982 1068.414059 232.060221 1070.156386 232.060221
+z
+" clip-path="url(#pa4451c3664)" style="fill: #fafaf6; stroke: #b9692d; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 911.386627 254.890146
+L 1081.106024 166.424185
+L 1250.825422 254.890146
+" clip-path="url(#pa4451c3664)" style="fill: none; stroke: #9a8d79; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 911.386627 386.162218
+L 1250.825422 386.162218
+" clip-path="url(#pa4451c3664)" style="fill: none; stroke: #61757c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 988.034096 263.451368
+L 1088.405783 210.657166
+" clip-path="url(#pa4451c3664)" style="fill: none; stroke: #66767c; stroke-width: 6; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="1081.106024" y="155.009222" transform="rotate(-0 1081.106024 155.009222)">Roof temperature / shape unknown</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="1081.106024" y="403.284663" transform="rotate(-0 1081.106024 403.284663)">Ceiling insulation stays intact</text>
+   </g>
+   <g id="patch_30">
+    <path d="M 929.576043 258.235671
+Q 988.944594 226.781845 1047.028819 196.008463
+" style="fill: none; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 1041.216656 196.145421
+L 1047.028819 196.008463
+L 1043.651087 200.740369
+z
+" style="fill: #227a9e; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 1112.070019 195.32593
+Q 1171.43857 226.779756 1229.522795 257.553138
+" style="fill: none; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 1226.145063 252.821232
+L 1229.522795 257.553138
+L 1223.710632 257.41618
+z
+" style="fill: #227a9e; stroke: #227a9e; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #227a9e" transform="translate(1153.403048 187.012872)">Keep vent</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #227a9e" transform="translate(1150.89711 197.815333)">paths clear</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="947.155446" y="351.91733" transform="rotate(-0 947.155446 351.91733)">AP</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="1213.231663" y="351.91733" transform="rotate(-0 1213.231663 351.91733)">Duct</text>
+   </g>
+   <g id="patch_32">
+    <path d="M 1004.199694 217.492
+Q 1002.633542 229.492412 1001.298886 239.719012
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 1004.549959 234.899207
+L 1001.298886 239.719012
+L 999.393685 234.22627
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 1066.2423 186.100504
+Q 1064.681509 197.81576 1063.356956 207.757829
+" style="fill: none; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 1066.620898 202.946729
+L 1063.356956 207.757829
+L 1061.466441 202.260016
+z
+" style="fill: #b9692d; stroke: #b9692d; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #b9692d" transform="translate(1019.142502 271.281294)">Separate supporting frame;</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #b9692d" transform="translate(999.533908 286.281294)">no roof penetration or deck contact</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #61757c" x="1088.405783" y="313.391831" transform="rotate(-0 1088.405783 313.391831)">Higher placement ≠ proven higher output</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #233d45" x="1081.106024" y="128.448" transform="rotate(-0 1081.106024 128.448)">C · Roof-facing module</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #233d45" x="51.84" y="445.310443" transform="rotate(-0 51.84 445.310443)">KEEP AS THE REFERENCE</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 482.118108)">100 m of model ¾-inch tube: 6.98 m² exterior area.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 498.425921)">Keep it exposed, accessible and off the insulation.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 515.750921)">More length also adds water volume and routing.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 530.178577)"/>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 550.400921)">No measured attic temperature or mounting height</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 567.725921)">is established by the drawing.</text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #233d45" x="475.226024" y="445.310443" transform="rotate(-0 475.226024 445.310443)">BEST NEXT EXPERIMENT</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(475.226024 481.100921)">Compare the same tube with and without a fitted</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(475.226024 498.425921)">external spreader. Loose foil is not good contact.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(475.226024 515.750921)">Shiny metal can reduce roof-radiation absorption.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(475.226024 530.178577)"/>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(475.226024 550.400921)">Two exposed faces are not twice the useful area.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(475.226024 567.725921)">Check condensation, expansion and potable compatibility.</text>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #233d45" x="898.612048" y="445.310443" transform="rotate(-0 898.612048 445.310443)">AFTER ROOF / ACCESS SURVEY</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(898.612048 482.118108)">Measure roof surface and local air conditions.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(898.612048 498.425921)">Preserve ventilation, drying and service access.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(898.612048 515.750921)">Keep PEX shaded; do not modify trusses.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(898.612048 530.178577)"/>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(898.612048 550.400921)">A cool or reflective roof underside can limit the gain.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(898.612048 567.725921)">No under-roof clearance is assigned here.</text>
+   </g>
+  </g>
+  <g id="text_32">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #233d45" x="51.84" y="34.1712" transform="rotate(-0 51.84 34.1712)">31 · Improve the collecting surface before adding more pipe</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #61757c" x="51.84" y="69.9696" transform="rotate(-0 51.84 69.9696)">DIRECT POTABLE PREHEAT · Three passive hypotheses. Cross-sections are schematic; the existing route is unchanged.</text>
+  </g>
+  <g id="text_34">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9692d" x="51.84" y="671.22" transform="rotate(-0 51.84 671.22)">A performance target, not a plate claim</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; fill: #233d45" transform="translate(51.84 705.524431)">At the assumed 45°C source, 20°C inlet and 8 L/min: 100 m bare PEX gives 913 W.</text>
+   <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; fill: #233d45" transform="translate(51.84 721.039431)">50 m with a hypothetical doubled external coefficient gives 834 W, with 15.97 L added water vs 27.38 L.</text>
+   <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; fill: #233d45" transform="translate(51.84 736.554431)">Only a matched flow/temperature trial can establish the surface gain; gross metal area cannot.</text>
+  </g>
+  <g id="text_36">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9692d" x="764.64" y="671.22" transform="rotate(-0 764.64 671.22)">Moving the manifold alone can add pipe</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; fill: #233d45" transform="translate(764.64 705.524431)">At the partition top: common pair shrinks to 11.07 m (−8.69 m).</text>
+   <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; fill: #233d45" transform="translate(764.64 721.039431)">Keeping the old two branch shapes adds four tails: +17.38 m.</text>
+   <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; fill: #233d45" transform="translate(764.64 736.554431)">Net: +8.69 m. Redesign the headers and collector modules together.</text>
+  </g>
+  <g id="text_38">
+   <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 778.56)">Proof required: actual heat delivered over draws, first-draw peak, pressure loss, moisture, service access and permitted Rheem inlet conditions.</text>
+   <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #61757c" transform="translate(51.84 793.26)">Sources and calculation basis: research/attic-collector-improvements.md. No roof attachment, valve, material listing or safe setpoint is specified.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5a034b335a">
+   <rect x="51.84" y="146.448" width="364.987952" height="265.397885"/>
+  </clipPath>
+  <clipPath id="p35da78b9aa">
+   <rect x="475.226024" y="146.448" width="364.987952" height="265.397885"/>
+  </clipPath>
+  <clipPath id="pa4451c3664">
+   <rect x="898.612048" y="146.448" width="364.987952" height="265.397885"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="h3bd8bd4750" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#e0e2d3"/>
+   <path d="M -36 36
+L 36 -36
+M -32 40
+L 40 -32
+M -28 44
+L 44 -28
+M -24 48
+L 48 -24
+M -20 52
+L 52 -20
+M -16 56
+L 56 -16
+M -12 60
+L 60 -12
+M -8 64
+L 64 -8
+M -4 68
+L 68 -4
+M 0 72
+L 72 0
+M 4 76
+L 76 4
+M 8 80
+L 80 8
+M 12 84
+L 84 12
+M 16 88
+L 88 16
+M 20 92
+L 92 20
+M 24 96
+L 96 24
+M 28 100
+L 100 28
+M 32 104
+L 104 32
+M 36 108
+L 108 36
+" style="fill: #b4baa8; stroke: #b4baa8; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
