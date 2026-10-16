@@ -66,10 +66,19 @@ All five pages show a MikroTik CRS318-16P-2S+ neighbor, LLDP power source, **25.
 
 This supports successful negotiation in that captured setup. It does not measure actual watts, prove startup behavior on the future 30/35 m DC feeders, or establish input/PSE voltage margin. Keep the project's 30 W PSE allowance per AP and existing AWG10 calculations unchanged.
 
-## Reproduce
+## Import new private captures
 
 ```sh
-.venv-atlas/bin/python scripts/import_mist_radios.py --input-dir /path/to/local/archives
+.venv-atlas/bin/python scripts/import_mist_radios.py --manifest /private/radio/import.json --output /private/radio/new-snapshot
+```
+
+The [private import guide](../docs/RADIO_IMPORT.md) describes the reviewed identity
+manifest. This command writes a separate private result; it does not replace the
+stored analysis used below. Extracted portal identities still require protection.
+
+## Rebuild the existing stored analysis
+
+```sh
 .venv-atlas/bin/python scripts/analyze_mist_placement.py
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_deep_review.py
