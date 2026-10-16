@@ -153,7 +153,11 @@ CONTEXT_SCHEMA = {'schema': 'text',
                        'number',
                        'number',
                        'number']},
- 'circuits': {'placement_caption': 'text'}}
+ 'circuits': {'placement_caption': 'text',
+              'intro_caption': 'text',
+              'air_recovery_title': 'text',
+              'air_recovery_caption': 'text',
+              'room_ventilation_caption': 'text'}}
 EXPECTED_SCHEMA = {'schema': 'text', 'analysis': {'footprint_m2': 'number',
     'anchor_xz_m': ['number', 'number'], 'clock_position_xyz_m': ['number', 'number', 'number']},
     'layout': {'service_xyz': ['number', 'number', 'number'],

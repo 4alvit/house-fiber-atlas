@@ -359,6 +359,10 @@
     ]
   },
   "circuits": {
-    "placement_caption": "Fictional scenario"
+    "placement_caption": "Fictional scenario",
+    "intro_caption": "Independent synthetic example of three separate air systems.",
+    "air_recovery_title": "2  ·  HPWH AIR RECOVERY — ILLUSTRATIVE OPTION",
+    "air_recovery_caption": "Example comparison only; no equipment or installation is selected.",
+    "room_ventilation_caption": "Four illustrative supply and extract pairs; terminal positions are schematic."
   }
 }
