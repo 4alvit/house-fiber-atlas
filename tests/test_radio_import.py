@@ -159,6 +159,17 @@ class RadioImportTests(unittest.TestCase):
         self.assertNotIn('private-portal-data', result.stderr)
         self.assertFalse(self.output.exists())
 
+    def test_unknown_mime_charset_reports_no_traceback_or_private_path(self):
+        self.input.write_bytes(archive().replace(b'charset="utf-8"',
+                                                b'charset="unknown-private-codec"'))
+        result = self.cli()
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, '')
+        self.assertNotIn('Traceback', result.stderr)
+        self.assertNotIn(str(self.base), result.stderr)
+        self.assertNotIn('unknown-private-codec', result.stderr)
+        self.assertFalse(self.output.exists())
+
     def test_oversized_channel_reports_no_traceback_or_private_path(self):
         # This overflows conversion from the parser's numeric float to an integer.
         self.input.write_bytes(archive().replace(b'<div>36</div>',

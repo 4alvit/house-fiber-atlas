@@ -189,7 +189,7 @@ def main():
     options = args.parse_args()
     try:
         receipt = import_radios(options.manifest, options.output)
-    except (OSError, ValueError, TypeError, KeyError, IndexError, StopIteration, AttributeError, OverflowError):
+    except (OSError, ValueError, TypeError, LookupError, StopIteration, AttributeError, OverflowError):
         args.exit(1, 'Radio import failed: check the private manifest, archives and new output directory.\n')
     print(json.dumps({'archive_count': receipt['archive_count']}))
 
