@@ -101,6 +101,10 @@ with a separate private output and hash receipt.
 The DC model also uses [explicit power inputs](docs/POWER_INPUTS.md), preserving
 its equations and CSV tables in a new private snapshot rather than changing
 the repository's stored analysis.
+The two-switch and balanced-alternative studies now require their own
+[pinned private power-study inputs](docs/DUAL_POWER_INPUTS.md). Each produces
+a new JSON/CSV bundle; the site-specific verifier and other stored analyses
+do not automatically consume or approve it.
 
 The [reusable numerical models](docs/NUMERICAL_MODELS.md) can be exercised with
 an independent fictional fixture, without reading the original geometry or

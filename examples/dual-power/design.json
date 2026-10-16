@@ -1,0 +1,172 @@
+{
+  "endpoints": [
+    {
+      "id": "example-00",
+      "kind": "ap",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "example-01",
+      "kind": "camera",
+      "x": 1,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "example-02",
+      "kind": "camera",
+      "x": 2,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "example-03",
+      "kind": "unbudgeted",
+      "x": 3,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "example-04",
+      "kind": "ap",
+      "x": 4,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "example-05",
+      "kind": "camera",
+      "x": 5,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "example-06",
+      "kind": "camera",
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "example-07",
+      "kind": "unbudgeted",
+      "x": 1,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "example-08",
+      "kind": "ap",
+      "x": 2,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "example-09",
+      "kind": "camera",
+      "x": 3,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "example-10",
+      "kind": "camera",
+      "x": 4,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "example-11",
+      "kind": "unbudgeted",
+      "x": 5,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "example-12",
+      "kind": "ap",
+      "x": 0,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "example-13",
+      "kind": "camera",
+      "x": 1,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "example-14",
+      "kind": "camera",
+      "x": 2,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "example-15",
+      "kind": "unbudgeted",
+      "x": 3,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "example-16",
+      "kind": "ap",
+      "x": 4,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "example-17",
+      "kind": "camera",
+      "x": 5,
+      "y": 0,
+      "z": 2
+    },
+    {
+      "id": "example-18",
+      "kind": "camera",
+      "x": 0,
+      "y": 0,
+      "z": 3
+    },
+    {
+      "id": "example-19",
+      "kind": "unbudgeted",
+      "x": 1,
+      "y": 0,
+      "z": 3
+    },
+    {
+      "id": "example-20",
+      "kind": "ap",
+      "x": 2,
+      "y": 0,
+      "z": 3
+    },
+    {
+      "id": "example-21",
+      "kind": "camera",
+      "x": 3,
+      "y": 0,
+      "z": 3
+    },
+    {
+      "id": "example-22",
+      "kind": "camera",
+      "x": 4,
+      "y": 0,
+      "z": 3
+    },
+    {
+      "id": "example-23",
+      "kind": "unbudgeted",
+      "x": 5,
+      "y": 0,
+      "z": 3
+    }
+  ]
+}
