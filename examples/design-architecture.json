@@ -1,0 +1,133 @@
+{
+  "frame": "Local X/Z metres; Y upward. Independent fictional laboratory.",
+  "ceiling_m": 3.1,
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Laboratory A",
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.0,
+          0.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          0.0,
+          3.0
+        ]
+      ],
+      "label": [
+        2.0,
+        1.5
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Laboratory B",
+      "polygon": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          10.0,
+          0.0
+        ],
+        [
+          10.0,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ]
+      ],
+      "label": [
+        7.0,
+        1.5
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door-demo",
+      "type": "door",
+      "rect": [
+        40,
+        10,
+        40,
+        20
+      ],
+      "width_m": 1,
+      "confidence": "fictional",
+      "rect_m": [
+        4.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    }
+  ],
+  "attic_footprint": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      10.0,
+      0.0
+    ],
+    [
+      10.0,
+      6.0
+    ],
+    [
+      0.0,
+      6.0
+    ]
+  ],
+  "attic_footprint_status": "Abstract rectangular example; not a surveyed building.",
+  "yard": {
+    "status": "fictional",
+    "width_m": 2,
+    "depth_m": 3,
+    "floor_y_m": -1
+  },
+  "calibration": {
+    "reference_size": [
+      100,
+      60
+    ],
+    "source_size": [
+      100,
+      60
+    ],
+    "x_anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        10
+      ]
+    ],
+    "z_anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        60,
+        6
+      ]
+    ]
+  }
+}
