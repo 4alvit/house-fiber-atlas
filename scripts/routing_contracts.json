@@ -1,0 +1,661 @@
+{
+  "operations": {
+    "calculate": {
+      "inputs": [
+        "data/design.json",
+        "data/snapshots/garage-wall-risers-v4.json",
+        "source/architecture.json"
+      ],
+      "outputs": [
+        "data/results.json",
+        "exports/additional-camera-placements.csv",
+        "exports/cable-schedule.csv",
+        "exports/fiber-sensitivity.csv",
+        "exports/garage-roof-sensitivity.csv",
+        "exports/route-vertices.csv"
+      ]
+    },
+    "calculate_dual": {
+      "inputs": [
+        "data/design.json",
+        "data/dual-design.json",
+        "data/results.json",
+        "source/architecture.json"
+      ],
+      "outputs": [
+        "data/dual-results.json",
+        "exports/dual-cable-schedule.csv",
+        "exports/dual-candidate-placements.csv",
+        "exports/dual-dc-schedule.csv",
+        "exports/dual-fiber-schedule.csv",
+        "exports/dual-pair-summary.csv",
+        "exports/dual-route-vertices.csv",
+        "exports/dual-switch-allocation.csv"
+      ]
+    },
+    "calculate_dual_balanced": {
+      "inputs": [
+        "data/dual-results.json"
+      ],
+      "outputs": [
+        "data/dual-balanced-alternatives.json",
+        "exports/dual-balanced-alternatives.csv",
+        "exports/dual-balanced-single-move-candidates.csv"
+      ]
+    },
+    "deep_route_analysis": {
+      "inputs": [
+        "data/design.json",
+        "data/dual-design.json",
+        "data/dual-results.json",
+        "source/architecture.json"
+      ],
+      "outputs": [
+        "data/deep-route-analysis.json",
+        "exports/deep-route-asymmetric-heights.csv",
+        "exports/deep-route-fixed-assignment-cables.csv",
+        "exports/deep-route-fixed-assignment-route-vertices.csv",
+        "exports/deep-route-garage-sensitivity.csv",
+        "exports/deep-route-height-sensitivity.csv",
+        "exports/deep-route-ingress.csv",
+        "exports/deep-route-objective-comparison.csv",
+        "exports/deep-route-position-jitter.csv",
+        "exports/deep-route-refined-cables.csv",
+        "exports/deep-route-refined-route-vertices.csv",
+        "exports/deep-route-reserve-sensitivity.csv",
+        "exports/deep-route-roof-entry-sensitivity.csv",
+        "exports/deep-route-wall-segments.csv",
+        "research/deep-route-analysis.md"
+      ]
+    },
+    "deep_power_analysis": {
+      "inputs": [
+        "data/deep-route-analysis.json",
+        "data/design.json",
+        "data/dual-power-results.json",
+        "data/dual-results.json",
+        "data/power-design.json"
+      ],
+      "outputs": [
+        "data/deep-power-analysis.json",
+        "exports/deep-power-ap-channel.csv",
+        "exports/deep-power-capacities.csv",
+        "exports/deep-power-conductors.csv",
+        "exports/deep-power-conversion.csv",
+        "exports/deep-power-corridor.csv",
+        "exports/deep-power-geometry.csv",
+        "exports/deep-power-scenarios.csv",
+        "exports/deep-power-sensitivity.csv"
+      ]
+    },
+    "calculate_feeder_options": {
+      "inputs": [
+        "data/deep-power-analysis.json"
+      ],
+      "outputs": [
+        "data/feeder-options.json",
+        "exports/feeder-branch-open.csv",
+        "exports/feeder-capacities.csv",
+        "exports/feeder-reference.csv",
+        "exports/feeder-scenarios.csv",
+        "exports/feeder-sensitivity.csv"
+      ]
+    },
+    "calculate_decision": {
+      "inputs": [
+        "data/deep-network-review.json",
+        "data/deep-power-analysis.json",
+        "data/deep-route-analysis.json",
+        "data/dual-balanced-alternatives.json",
+        "data/dual-results.json",
+        "data/feeder-options.json",
+        "source/camera-registry-evidence.json"
+      ],
+      "outputs": [
+        "data/final-decision.json",
+        "exports/final-cable-schedule.csv",
+        "exports/final-dc-schedule.csv",
+        "exports/final-fiber-schedule.csv",
+        "exports/final-port-schedule.csv",
+        "exports/final-route-vertices.csv",
+        "exports/final-routes-3d.dxf"
+      ]
+    },
+    "export_schedules": {
+      "inputs": [
+        "data/design.json",
+        "data/dual-balanced-alternatives.json",
+        "data/dual-balanced-power-results.json",
+        "data/dual-power-results.json",
+        "data/dual-results.json",
+        "data/power-design.json",
+        "source/architecture.json"
+      ],
+      "outputs": [
+        "exports/dual-switch-capacity.csv",
+        "exports/dual-switch-port-schedule.csv",
+        "exports/existing-switch-capacity.csv",
+        "exports/port-schedule.csv",
+        "exports/room-dimensions.csv",
+        "exports/sensing-link-geometry.csv",
+        "exports/shed-connections.csv"
+      ]
+    },
+    "verify_dual": {
+      "inputs": [
+        "data/design.json",
+        "data/dual-design.json",
+        "data/dual-results.json",
+        "data/results.json",
+        "exports/dual-cable-schedule.csv",
+        "exports/dual-candidate-placements.csv",
+        "exports/dual-dc-schedule.csv",
+        "exports/dual-fiber-schedule.csv",
+        "exports/dual-pair-summary.csv",
+        "exports/dual-switch-allocation.csv",
+        "source/architecture.json"
+      ],
+      "outputs": [
+        "exports/dual-verification.json"
+      ]
+    },
+    "verify_dual_power": {
+      "inputs": [
+        "data/design.json",
+        "data/dual-balanced-alternatives.json",
+        "data/dual-balanced-power-results.json",
+        "data/dual-power-results.json",
+        "data/dual-results.json",
+        "data/power-design.json",
+        "exports/dual-balanced-power-camera-limits.csv",
+        "exports/dual-balanced-power-energy.csv",
+        "exports/dual-balanced-power-feeders.csv",
+        "exports/dual-balanced-power-groups.csv",
+        "exports/dual-balanced-power-headroom-bounds.csv",
+        "exports/dual-balanced-power-scenarios.csv",
+        "exports/dual-balanced-power-voltage-windows.csv",
+        "exports/dual-power-camera-limits.csv",
+        "exports/dual-power-energy.csv",
+        "exports/dual-power-feeders.csv",
+        "exports/dual-power-groups.csv",
+        "exports/dual-power-headroom-bounds.csv",
+        "exports/dual-power-scenarios.csv",
+        "exports/dual-power-voltage-windows.csv"
+      ],
+      "outputs": []
+    },
+    "verify_power": {
+      "inputs": [
+        "data/power-design.json",
+        "data/power-results.json",
+        "data/results.json",
+        "exports/power-baselines.csv",
+        "exports/power-curve.csv",
+        "exports/power-energy.csv",
+        "exports/power-scenarios.csv",
+        "exports/power-voltage-windows.csv"
+      ],
+      "outputs": [
+        "exports/power-verification.json"
+      ]
+    }
+  },
+  "fields": {
+    "calculate": {
+      "context": {
+        "grid_x_stop": "int",
+        "grid_z_stop": "int",
+        "grid_step_m": "number",
+        "yard_depth_scenarios_m": [
+          "int",
+          "int",
+          "int",
+          "int"
+        ],
+        "floor_drop_scenarios_m": [
+          "number",
+          "number",
+          "number"
+        ],
+        "garage_count": "int",
+        "narrative_179_46": "text",
+        "grid_scope_0": "text",
+        "grid_scope_2": "text"
+      },
+      "expected": {}
+    },
+    "calculate_dual": {
+      "context": {
+        "retained_candidate": "text",
+        "narrative_197_23": "text",
+        "narrative_198_25": "text",
+        "narrative_208_28": "text",
+        "narrative_209_35": "text"
+      },
+      "expected": {}
+    },
+    "calculate_dual_balanced": {
+      "context": {
+        "transfers": [
+          [
+            "text",
+            "text",
+            "text",
+            [
+              [
+                "int",
+                "int"
+              ],
+              [
+                "int",
+                "int"
+              ]
+            ]
+          ],
+          [
+            "text",
+            "text",
+            "text",
+            [
+              [
+                "int",
+                "int"
+              ],
+              [
+                "int",
+                "int"
+              ]
+            ]
+          ],
+          [
+            "text",
+            "text",
+            "text",
+            [
+              [
+                "int",
+                "int"
+              ],
+              [
+                "int",
+                "int"
+              ]
+            ]
+          ]
+        ],
+        "source_switch": "text",
+        "narrative_70_19": "text",
+        "narrative_71_45": "text",
+        "narrative_72_19": "text",
+        "narrative_29_36": "text",
+        "narrative_39_29": "text"
+      },
+      "expected": {
+        "endpoint_count": "int"
+      }
+    },
+    "deep_route_analysis": {
+      "context": {
+        "physical_context": [
+          {
+            "asset": "text",
+            "source": "text",
+            "position_xz": [
+              "number",
+              "number"
+            ],
+            "width_m": "number",
+            "depth_m": "number",
+            "rotation_deg": "int",
+            "modeled_east_edge_x": "number",
+            "modeled_clearance_to_B3_inner_wall_m": "number",
+            "implication": "text"
+          },
+          {
+            "asset": "text",
+            "source": "text",
+            "position_xyz": [
+              "number",
+              "number",
+              "number"
+            ],
+            "implication": "text"
+          }
+        ],
+        "conclusions": [
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text"
+        ],
+        "historical_report_0": "text",
+        "historical_report_2": "text",
+        "historical_report_4": "text",
+        "historical_report_6": "text",
+        "historical_report_8": "text",
+        "historical_report_10": "text",
+        "historical_report_12": "text",
+        "mount_height_m": "number",
+        "roof_height_m": "number",
+        "attic_height_m": "number",
+        "garage_count": "int",
+        "garage_design_multiplier": "number",
+        "inter_fiber_cut_m": "int",
+        "dc_one_way_m": "int",
+        "baseline_pair": "text",
+        "baseline_switch_a": "text",
+        "baseline_switch_b": "text",
+        "wall_reference_219_9": "text",
+        "wall_reference_219_14": "text",
+        "wall_reference_219_36": "text",
+        "wall_reference_219_87": "text",
+        "wall_reference_220_9": "text",
+        "wall_reference_220_14": "text",
+        "wall_reference_220_46": "text",
+        "wall_reference_220_96": "text",
+        "wall_reference_221_9": "text",
+        "wall_reference_221_14": "text",
+        "wall_reference_221_43": "text",
+        "wall_reference_221_124": "text",
+        "wall_reference_222_9": "text",
+        "wall_reference_222_14": "text",
+        "wall_reference_222_45": "text",
+        "wall_reference_222_90": "text",
+        "wall_reference_223_9": "text",
+        "wall_reference_223_14": "text",
+        "wall_reference_223_54": "text",
+        "wall_reference_223_106": "text",
+        "wall_reference_224_9": "text",
+        "wall_reference_224_14": "text",
+        "wall_reference_224_43": "text",
+        "wall_reference_224_111": "text",
+        "wall_reference_225_9": "text",
+        "wall_reference_225_14": "text",
+        "wall_reference_225_49": "text",
+        "wall_reference_225_119": "text",
+        "wall_reference_213_52": "text",
+        "wall_reference_213_57": "text",
+        "wall_reference_213_62": "text",
+        "wall_reference_213_67": "text",
+        "wall_reference_213_71": "text",
+        "wall_reference_213_75": "text",
+        "wall_reference_231_75": "text",
+        "wall_reference_214_28": "text",
+        "wall_reference_220_85": "text",
+        "wall_reference_224_67": "text",
+        "wall_reference_224_91": "text",
+        "wall_reference_225_75": "text",
+        "narrative_387_29": "text",
+        "narrative_378_75": "text",
+        "baseline_index_a": "int",
+        "baseline_index_b": "int",
+        "baseline_indices": [
+          "int",
+          "int"
+        ]
+      },
+      "expected": {
+        "endpoint_count": "int",
+        "candidate_count": "int",
+        "baseline_count_a": "int",
+        "baseline_count_b": "int"
+      }
+    },
+    "deep_power_analysis": {
+      "context": {
+        "known_site_summary": {
+          "battery_range_v": [
+            "number",
+            "number"
+          ],
+          "house_switches": "int",
+          "shed_switches": "int",
+          "battery_kwh": "int",
+          "pv_up_to_kwh_day": "int",
+          "plan_id": "text",
+          "rj45_used": [
+            "int",
+            "int"
+          ]
+        },
+        "reference_feeder_lengths_m": [
+          "int",
+          "int"
+        ],
+        "source_reference_v": "number",
+        "source_upper_v": "number",
+        "baseline_pair": "text",
+        "corridor_switch": "text",
+        "corridor_e07": "text",
+        "corridor_e08": "text",
+        "corridor_e09": "text",
+        "reference_known_pse_w": "int",
+        "fixed_geometry_label": "text",
+        "moved_geometry_label": "text",
+        "narrative_331_37": "text",
+        "narrative_336_25": "text"
+      },
+      "expected": {
+        "battery_minimum_v": "number",
+        "grouping_reference_camera_pse_w": "int"
+      }
+    },
+    "calculate_feeder_options": {
+      "context": {
+        "conductor_options": [
+          {
+            "id": "text",
+            "label": "text",
+            "awg": "int",
+            "parallel_count": "int",
+            "ohms_per_1000ft": "number",
+            "selected": "bool"
+          },
+          {
+            "id": "text",
+            "label": "text",
+            "awg": "int",
+            "parallel_count": "int",
+            "ohms_per_1000ft": "number",
+            "selected": "bool"
+          },
+          {
+            "id": "text",
+            "label": "text",
+            "awg": "int",
+            "parallel_count": "int",
+            "ohms_per_1000ft": "number",
+            "selected": "bool"
+          },
+          {
+            "id": "text",
+            "label": "text",
+            "awg": "int",
+            "parallel_count": "int",
+            "ohms_per_1000ft": "number",
+            "selected": "bool"
+          }
+        ],
+        "selected_option": "text",
+        "parallel_option": "text",
+        "selected_option_index": "int",
+        "parallel_option_index": "int",
+        "material_quantities": {
+          "active_cable_one_way_m": "int",
+          "active_current_carrying_conductor_m": "int",
+          "optional_spare_cable_one_way_m": "int",
+          "active_plus_spare_cable_m": "int",
+          "active_plus_spare_current_carrying_conductor_m": "int",
+          "note": "text"
+        },
+        "scenario_assumptions": {
+          "source_v": [
+            "number",
+            "number"
+          ],
+          "contact_loop_ohm": "number",
+          "reference_temperature_c": "int",
+          "own_power_each_w": "int",
+          "ap_each_pse_w": "int",
+          "camera_reference_pse_w": "int",
+          "ideal_parallel_equal_length_and_resistance": "bool",
+          "common_contact_resistance_is_not_halved": "bool",
+          "unknown_loads_are_not_zero": "bool",
+          "cable_jacket_and_local_code_not_verified": "bool"
+        },
+        "source_reference_v": "number",
+        "source_upper_v": "number",
+        "corridor_e07": "text",
+        "corridor_e08": "text",
+        "corridor_e09": "text",
+        "narrative_55_23": "text"
+      },
+      "expected": {}
+    },
+    "calculate_decision": {
+      "context": {
+        "topology": {
+          "house_root": "text",
+          "downstream": "text",
+          "shed_house_optical_cables": "int",
+          "independent_house_link": "bool",
+          "independent_house_dc_feeders": "int",
+          "lan_link_target_gbps": "int",
+          "actual_10g_module_verified": "bool"
+        },
+        "battery": {
+          "min_v": "number",
+          "max_v": "number",
+          "nominal_energy_kwh": "int",
+          "sunny_day_yield_up_to_kwh": "int"
+        },
+        "power_decision": {
+          "direct_dc_retained": "bool",
+          "selected_conductor_awg": "int",
+          "conductors_per_polarity": "int",
+          "owner_confirmed": "bool",
+          "full_installation_approved": "bool",
+          "live_parallel_awg10_approved": "bool",
+          "reason": "text",
+          "optional_duplicate": "text",
+          "next_choice": "text"
+        },
+        "construction": {
+          "height_m": "number",
+          "height_is_assumed": "bool",
+          "wall_cavities_verified": "bool",
+          "switch_size_mm": [
+            "int",
+            "int",
+            "int"
+          ],
+          "mounting": "text"
+        },
+        "baseline_pair": "text",
+        "decision_id": "text",
+        "root_switch": "text",
+        "downstream_switch": "text",
+        "closet_input": "text",
+        "closet_id": "text",
+        "refined_id": "text",
+        "shed_link": "text",
+        "indoor_link": "text",
+        "shed_trace": "text",
+        "indoor_trace": "text",
+        "selected_conductor_awg": "int",
+        "narrative_40_30": "text",
+        "narrative_43_24": "text",
+        "narrative_62_27": "text",
+        "narrative_77_24": "text",
+        "narrative_126_10": "text"
+      },
+      "expected": {
+        "endpoint_count": "int",
+        "copper_cut_m": "int",
+        "fiber_cut_m": "int",
+        "trace_count": "int",
+        "port_rows": "int"
+      }
+    },
+    "export_schedules": {
+      "context": {
+        "panel_endpoint_ids": [
+          "text",
+          "text",
+          "text"
+        ],
+        "deep_camera_id": "text",
+        "additional_camera_prefix": "text",
+        "narrative_21_34": "text",
+        "narrative_22_41": "text",
+        "narrative_24_36": "text",
+        "narrative_27_44": "text",
+        "narrative_39_84": "text",
+        "narrative_23_27": "text"
+      },
+      "expected": {}
+    },
+    "verify_dual": {
+      "context": {},
+      "expected": {
+        "design_version": "int",
+        "endpoint_count": "int",
+        "candidate_count": "int",
+        "candidate_route_count": "int",
+        "pair_count": "int",
+        "total_spare_ports": "int",
+        "ap_count": "int",
+        "camera_count": "int",
+        "minimum_assigned_ports": "int",
+        "retained_candidate": "text",
+        "csv_rows": {
+          "dual-pair-summary.csv": "int",
+          "dual-candidate-placements.csv": "int",
+          "dual-cable-schedule.csv": "int",
+          "dual-switch-allocation.csv": "int",
+          "dual-fiber-schedule.csv": "int",
+          "dual-dc-schedule.csv": "int"
+        },
+        "assigned_route_count": "int",
+        "narrative_163_33": "text",
+        "narrative_164_31": "text",
+        "narrative_166_31": "text",
+        "narrative_167_34": "text"
+      }
+    },
+    "verify_dual_power": {
+      "context": {},
+      "expected": {
+        "balanced_choices": {
+          "best_free": "text",
+          "keep_v1": "text",
+          "practical_compromise": "text"
+        },
+        "source_voltages_v": [
+          "int",
+          "number",
+          "int",
+          "number"
+        ],
+        "battery_minimum_v": "number",
+        "network_switch_count": "int",
+        "protected_branch_count": "int",
+        "endpoint_count": "int",
+        "ap_count": "int",
+        "camera_count": "int",
+        "unknown_count": "int",
+        "house_own_power_w": "int",
+        "ap_reference_power_w": "int",
+        "narrative_243_38": "text"
+      }
+    },
+    "verify_power": {
+      "context": {},
+      "expected": {
+        "candidate_count": "int"
+      }
+    }
+  }
+}

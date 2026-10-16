@@ -1,0 +1,20 @@
+{
+  "grid_x_stop": 8,
+  "grid_z_stop": 8,
+  "grid_step_m": 0.5,
+  "yard_depth_scenarios_m": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "floor_drop_scenarios_m": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "garage_count": 1,
+  "narrative_179_46": "Independent fictional lower endpoint sensitivity.",
+  "grid_scope_0": "Fictional rectangular geometry with ",
+  "grid_scope_2": " endpoints; no surveyed site or installation claim."
+}
