@@ -1,0 +1,82 @@
+{
+  "pairs": [
+    {
+      "id": "fictional-plan",
+      "switches": [
+        {
+          "id": "switch-0",
+          "endpoint_ids": [
+            "example-00",
+            "example-01",
+            "example-02",
+            "example-03",
+            "example-04",
+            "example-05",
+            "example-06",
+            "example-07",
+            "example-08",
+            "example-09",
+            "example-10",
+            "example-11"
+          ]
+        },
+        {
+          "id": "switch-1",
+          "endpoint_ids": [
+            "example-12",
+            "example-13",
+            "example-14",
+            "example-15",
+            "example-16",
+            "example-17",
+            "example-18",
+            "example-19",
+            "example-20",
+            "example-21",
+            "example-22",
+            "example-23"
+          ]
+        }
+      ],
+      "dc_feeders": [
+        {
+          "switch_id": "switch-0",
+          "route_geometric_m": 3,
+          "one_way_design_m": 4,
+          "route_xyz": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "switch_id": "switch-1",
+          "route_geometric_m": 4,
+          "one_way_design_m": 5,
+          "route_xyz": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "choices": {
+    "example": "fictional-plan"
+  }
+}
