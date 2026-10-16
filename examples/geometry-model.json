@@ -1,0 +1,108 @@
+{
+  "calibration": {
+    "reference_size": [
+      100,
+      60
+    ],
+    "source_size": [
+      100,
+      60
+    ],
+    "x_anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        10
+      ]
+    ],
+    "z_anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        60,
+        6
+      ]
+    ]
+  },
+  "rooms": [
+    {
+      "id": "A",
+      "name": "ignored source name",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          30
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "label": [
+        20,
+        15
+      ]
+    },
+    {
+      "id": "B",
+      "name": "ignored source name",
+      "polygon": [
+        [
+          40,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          30
+        ],
+        [
+          40,
+          30
+        ]
+      ],
+      "label": [
+        70,
+        15
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door-demo",
+      "type": "door",
+      "rect": [
+        40,
+        10,
+        40,
+        20
+      ],
+      "width_m": 1,
+      "confidence": "fictional"
+    }
+  ],
+  "site_context": {
+    "yard": {
+      "status": "fictional",
+      "width_m": 2,
+      "depth_m": 3,
+      "floor_y_m": -1
+    }
+  }
+}
