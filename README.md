@@ -133,15 +133,10 @@ stored analysis or make its extracted installation identities public-safe.
 .venv-atlas/bin/python scripts/verify_deep_review.py
 .venv-atlas/bin/python scripts/analyze_ventilation.py
 .venv-atlas/bin/python scripts/verify_ventilation.py
-.venv-atlas/bin/python scripts/render_attic_hydronic_figures.py
 .venv-atlas/bin/python scripts/render_room_ventilation_layout.py
 .venv-atlas/bin/python scripts/render_air_circuits.py
-.venv-atlas/bin/python scripts/render_water_options.py
-.venv-atlas/bin/python scripts/render_direct_preheat.py
 .venv-atlas/bin/python scripts/build_thermal_study.py
 .venv-atlas/bin/python scripts/verify_thermal_study.py
-.venv-atlas/bin/python scripts/render_collector_improvements.py
-.venv-atlas/bin/python scripts/render_preheat_improvements.py
 .venv-atlas/bin/python scripts/build_improvement_study.py
 .venv-atlas/bin/python scripts/verify_improvement_study.py
 ```
@@ -149,6 +144,8 @@ stored analysis or make its extracted installation identities public-safe.
 The five thermal calculation drivers now require a reviewed private context, its independent digest, and a new output directory. See [thermal inputs and execution provenance](docs/THERMAL_INPUTS.md). Their fixed synthetic scenarios and numerical APIs are preserved. The legacy rendering/building commands above still consume historical checkout data; they are not a pipeline for the new private outputs.
 
 The conceptual routing renderer also requires an explicit pinned input manifest and a new private output bundle; see [thermal layout inputs](docs/THERMAL_LAYOUT_INPUTS.md). It no longer reads a sibling inventory or writes into the checkout. The remaining figure and report commands above still use the historical files and do not automatically consume this new bundle.
+
+The six thermal illustration commands for figures 25, 26 and 29–34 now use the same explicit private-bundle approach. See [thermal figure inputs](docs/THERMAL_FIGURE_INPUTS.md) for each command's required roles. Report builders and report verifiers remain a separate legacy stage; no generated bundle is automatically promoted into their inputs.
 
 Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.
 
