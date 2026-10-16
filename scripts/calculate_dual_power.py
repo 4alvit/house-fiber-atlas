@@ -12,7 +12,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_VOLTAGES = [48.0, 51.8, 54.0, 56.1]
+
 TEMPERATURES = [25.0, 60.0]
 CAMERA_PSE_SCENARIOS = [5.0, 10.0, 15.4]
 AP_PSE_RESERVE_W = 30.0
@@ -113,13 +113,13 @@ def make_grouping(plan_id, switch_id, endpoints, reference_camera_w=10.0):
                 unknown_objective_note='unknown endpoints occupy slots; their demand is excluded from optimization, never asserted to be zero')
 
 
-def calculate(design, dual, power, reference_camera_w=10.0):
+def calculate(design, dual, power, reference_camera_w=10.0, *, context):
     endpoints = {e['id']:e for e in design['endpoints']}
     if len(endpoints) != 24:
         raise ValueError('This revision expects 24 endpoints')
     resistance = power['resistance']
     baselines, groupings, scenarios, combined, windows = [], [], [], [], []
-    parameters = dict(source_voltages_v=SOURCE_VOLTAGES, temperatures_c=TEMPERATURES,
+    parameters = dict(source_voltages_v=context['source_voltages_v'], temperatures_c=TEMPERATURES,
                       camera_pse_scenarios_w=CAMERA_PSE_SCENARIOS,
                       camera_scenario_basis='PSE output watts per camera, hypothetical; excludes any further PD-to-PSE conversion',
                       ap_pse_reserve_w=AP_PSE_RESERVE_W, own_power_per_switch_w=OWN_POWER_W,
@@ -127,14 +127,14 @@ def calculate(design, dual, power, reference_camera_w=10.0):
                       group_current_limit_a=GROUP_LIMIT_A, port_current_limit_a=PORT_LIMIT_A,
                       total_poe_current_limit_a=TOTAL_LIMIT_A, group_capacity_ports=8,
                       poe_voltage_assumption='PoE output voltage approximated by received DC-input voltage; internal PSE voltage drop unmodeled',
-                      resistance=resistance, battery_charge_upper_v=56.1,
+                      resistance=resistance, battery_charge_upper_v=context['battery_charge_upper_v'],
                       battery_minimum_v=power['battery']['minimum_v'],
-                      battery_operating_range_source='User confirmed 51.8–56.1V; startup/transient voltage remains unverified',
+                      battery_operating_range_source=context['battery_operating_range_source'],
                       grouping_reference_camera_pse_w=reference_camera_w,
                       battery_capacity_kwh=power['energy']['battery_capacity_kwh'],
                       sunny_day_pv_up_to_kwh=power['energy']['pv_daily_kwh'],
-                      house_switch_count=2, total_network_switch_count=3,
-                      protected_battery_branches=['house_switch_1','house_switch_2','shed_switch','pi_orion_controller'],
+                      house_switch_count=2, total_network_switch_count=context['total_network_switch_count'],
+                      protected_battery_branches=context['protected_battery_branches'],
                       full_budget_status='incomplete: other endpoint power, actual camera models and shed/controller/server loads unknown')
     for plan in dual['pairs']:
         switches = plan['switches']
@@ -189,7 +189,7 @@ def calculate(design, dual, power, reference_camera_w=10.0):
                                         minimum_source_v_for_known_limits=receiving_min+loop_r*total_load/receiving_min,
                                         boundary_on_high_voltage_branch=loop_r*total_load <= receiving_min**2,
                                         scope='fixed port map, budgeted subset only; not a battery charge/cutoff recommendation'))
-                    for source in SOURCE_VOLTAGES:
+                    for source in context['source_voltages_v']:
                         point = solve_dc(source,total_load,loop_r)
                         received = point['switch_voltage_v']
                         evaluated = []
@@ -226,7 +226,7 @@ def calculate(design, dual, power, reference_camera_w=10.0):
                                    applicability='static hypothetical subset, not measured consumption or approval for full load')
                         scenarios.append(row)
                         plan_rows.append(row)
-        for temperature,source,camera_w in itertools.product(TEMPERATURES,SOURCE_VOLTAGES,CAMERA_PSE_SCENARIOS):
+        for temperature,source,camera_w in itertools.product(TEMPERATURES,context['source_voltages_v'],CAMERA_PSE_SCENARIOS):
             rows = [r for r in plan_rows if (r['temperature_c'],r['source_voltage_v'],r['camera_pse_scenario_w'])==(temperature,source,camera_w)]
             assert len(rows)==2
             solved = all(r['solution_exists'] for r in rows)
@@ -242,7 +242,7 @@ def calculate(design, dual, power, reference_camera_w=10.0):
                                  unbudgeted_power_w=None,shed_switch_power_w=None,
                                  controller_and_conversion_power_w=None,nas_and_other_shed_power_w=None,
                                  full_budget_status='incomplete',
-                                 energy_scope='two house branches only; unknown endpoint demand and shed switch/Pi/Orion/NAS/gateway/router excluded; no autonomy claim'))
+                                 energy_scope=context['energy_scope']))
     return dict(schema='house-fiber-atlas.dual-power-results.v1',parameters=parameters,
                 choices=dual.get('choices',{}),baselines=baselines,groupings=groupings,
                 scenarios=scenarios,energy_combined=combined,voltage_windows=windows,
@@ -250,12 +250,12 @@ def calculate(design, dual, power, reference_camera_w=10.0):
                     'Camera powers are hypothetical PSE output powers, not measured PD or camera consumption. Do not add a second PD-to-PSE allowance to these values.',
                     'AP30W is a PSE planning reserve, not a measured demand. Unknown non-AP/non-camera endpoints remain null and omitted from power sums.',
                     f'The fixed port assignment is exact minimax at camera{reference_camera_w:g}W; other scenarios report their optimal gap without changing the port assignment.',
-                    'Battery operating range51.8–56.1V is user-confirmed;48V rows are outside-range stress comparisons, not an asserted operating minimum. Cable-end voltage is lower under load.',
+                    context['caveat_battery'],
                     'High-voltage static constant-power solution assumes a stiff source and independent two-wire feeders. No shared-source voltage sag, startup or transient model.',
                     'Feeder conductor material, actual jacket rating, temperature, resistance and routes require verification. NM-B is not approved here for wet/outdoor portions.',
-                    'Three switches exist, but energy calculations include only the two house switches. Four protected battery branches include shed switch and Pi/Orion separately.',
+                    context['caveat_switches'],
                     'A true flag validates the budgeted subset against selected static limits only; internal PSE voltage drop is unmodeled and tiny current margins are not operational headroom. Full PoE demand, protection, fuse/interrupt ratings and installation remain unresolved.',
-                    'Shed-to-house and inter-house 10G links form a linear chain per geometry, without a redundant failover route. The21W own-power reserve has no separately measured optical-module breakdown; actual demand unverified.' ])
+                    context['caveat_links'] ])
 
 
 def upper_feasible(predicate, high=1000.0):
@@ -331,10 +331,10 @@ def write_csv(path,rows):
         writer.writeheader(); writer.writerows(flat)
 
 
-def main():
+def main(ROOT, context):
     inputs={name:ROOT/'data'/name for name in ['design.json','dual-results.json','power-design.json']}
     raw={name:path.read_bytes() for name,path in inputs.items()}
-    result=calculate(json.loads(raw['design.json']),json.loads(raw['dual-results.json']),json.loads(raw['power-design.json']))
+    result=calculate(json.loads(raw['design.json']),json.loads(raw['dual-results.json']),json.loads(raw['power-design.json']),context=context)
     result['uniform_camera_limits'],result['unbudgeted_headroom_bounds']=analyze_limits(result,json.loads(raw['design.json']))
     result['input_sha256']={name:hashlib.sha256(value).hexdigest() for name,value in raw.items()}
     (ROOT/'data/dual-power-results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
@@ -348,4 +348,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from dual_power_inputs import run
+    run('regular', main)

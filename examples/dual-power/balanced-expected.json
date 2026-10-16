@@ -1,0 +1,296 @@
+{
+  "schema": "house-fiber-atlas.dual-power-expected.v1",
+  "command": "balanced",
+  "values": {
+    "endpoints": [
+      {
+        "id": "example-00",
+        "kind": "ap",
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "id": "example-01",
+        "kind": "camera",
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "id": "example-02",
+        "kind": "camera",
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "id": "example-03",
+        "kind": "unbudgeted",
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "id": "example-04",
+        "kind": "ap",
+        "x": 4,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "id": "example-05",
+        "kind": "camera",
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "id": "example-06",
+        "kind": "camera",
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "id": "example-07",
+        "kind": "unbudgeted",
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "id": "example-08",
+        "kind": "ap",
+        "x": 2,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "id": "example-09",
+        "kind": "camera",
+        "x": 3,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "id": "example-10",
+        "kind": "camera",
+        "x": 4,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "id": "example-11",
+        "kind": "unbudgeted",
+        "x": 5,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "id": "example-12",
+        "kind": "ap",
+        "x": 0,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "id": "example-13",
+        "kind": "camera",
+        "x": 1,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "id": "example-14",
+        "kind": "camera",
+        "x": 2,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "id": "example-15",
+        "kind": "unbudgeted",
+        "x": 3,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "id": "example-16",
+        "kind": "ap",
+        "x": 4,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "id": "example-17",
+        "kind": "camera",
+        "x": 5,
+        "y": 0,
+        "z": 2
+      },
+      {
+        "id": "example-18",
+        "kind": "camera",
+        "x": 0,
+        "y": 0,
+        "z": 3
+      },
+      {
+        "id": "example-19",
+        "kind": "unbudgeted",
+        "x": 1,
+        "y": 0,
+        "z": 3
+      },
+      {
+        "id": "example-20",
+        "kind": "ap",
+        "x": 2,
+        "y": 0,
+        "z": 3
+      },
+      {
+        "id": "example-21",
+        "kind": "camera",
+        "x": 3,
+        "y": 0,
+        "z": 3
+      },
+      {
+        "id": "example-22",
+        "kind": "camera",
+        "x": 4,
+        "y": 0,
+        "z": 3
+      },
+      {
+        "id": "example-23",
+        "kind": "unbudgeted",
+        "x": 5,
+        "y": 0,
+        "z": 3
+      }
+    ],
+    "plans": [
+      {
+        "id": "fictional-plan",
+        "switches": [
+          {
+            "id": "switch-0",
+            "location_id": "switch-0",
+            "endpoint_ids": [
+              "example-00",
+              "example-01",
+              "example-02",
+              "example-03",
+              "example-04",
+              "example-05",
+              "example-06",
+              "example-07",
+              "example-08",
+              "example-09",
+              "example-10",
+              "example-11"
+            ]
+          },
+          {
+            "id": "switch-1",
+            "location_id": "switch-1",
+            "endpoint_ids": [
+              "example-12",
+              "example-13",
+              "example-14",
+              "example-15",
+              "example-16",
+              "example-17",
+              "example-18",
+              "example-19",
+              "example-20",
+              "example-21",
+              "example-22",
+              "example-23"
+            ]
+          }
+        ],
+        "feeders": [
+          {
+            "switch_id": "switch-0",
+            "route_geometric_m": 3,
+            "one_way_design_m": 4,
+            "route_xyz": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "switch_id": "switch-1",
+            "route_geometric_m": 4,
+            "one_way_design_m": 5,
+            "route_xyz": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "resistance": {
+      "reference_ohm_per_m": 0.005,
+      "reference_temperature_c": 20,
+      "temperature_coefficient_per_c": 0.004,
+      "connector_loop_ohm": 0.01,
+      "basis": "Fictional resistor parameters, not an installation specification."
+    },
+    "battery_minimum_v": 50,
+    "battery_capacity_kwh": 1,
+    "pv_daily_kwh": 2,
+    "context": {
+      "schema": "house-fiber-atlas.dual-power-context.v1",
+      "source_voltages_v": [
+        48,
+        50,
+        52,
+        54
+      ],
+      "battery_charge_upper_v": 54,
+      "battery_operating_range_source": "Fictional interval for tests.",
+      "total_network_switch_count": 2,
+      "protected_battery_branches": [
+        "example-first",
+        "example-second"
+      ],
+      "energy_scope": "Fictional two-switch subset; unknown loads omitted.",
+      "caveat_battery": "Fictional source grid; not measured battery behavior.",
+      "caveat_switches": "Fictional branch inventory; no protection approval.",
+      "caveat_links": "Fictional links; no reliability claim.",
+      "assignment_scope": "Independent fictional partition, not a modified real installation.",
+      "balanced_choices": {
+        "best_free": "fictional-plan",
+        "keep_v1": "fictional-plan",
+        "practical_compromise": "fictional-plan"
+      }
+    },
+    "choices": {
+      "best_free": "fictional-plan",
+      "keep_v1": "fictional-plan",
+      "practical_compromise": "fictional-plan"
+    }
+  }
+}

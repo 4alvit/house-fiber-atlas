@@ -1,5 +1,11 @@
 # Two house netPower switches: independent DC feeders and PoE groups
 
+**Current reproduction:** this dated report records the original checkout-based
+calculation below. The current two power drivers require [explicit approved
+private inputs and new external output directories](../docs/DUAL_POWER_INPUTS.md);
+the historical bare commands are no longer sufficient. The original verifier
+remains site-specific and does not automatically approve a new private bundle.
+
 Calculation dated October 14, 2026. **The main option is V2 + V3, with the original 11 + 13 lines and no camera reassignment.** It uses a fixed port allocation that balances the groups in the hypothetical 10 W PSE-per-camera scenario. The user clarified the battery operating range as **51.8–56.1 V**. The previous 51.2 V statement is superseded; the minimum is no longer considered unknown. Startup and transient voltages have not been measured.
 
 There are **three netPower 16P switches** in the project: two in the house and one in the shed. Each house switch receives an independent two-conductor AWG12 feeder from the shed battery. The network topology is linear: shed → one house switch → the second, over two separate fiber sections, without a redundant route.

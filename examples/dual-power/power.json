@@ -1,0 +1,16 @@
+{
+  "resistance": {
+    "reference_ohm_per_m": 0.005,
+    "reference_temperature_c": 20,
+    "temperature_coefficient_per_c": 0.004,
+    "connector_loop_ohm": 0.01,
+    "basis": "Fictional resistor parameters, not an installation specification."
+  },
+  "battery": {
+    "minimum_v": 50
+  },
+  "energy": {
+    "battery_capacity_kwh": 1,
+    "pv_daily_kwh": 2
+  }
+}

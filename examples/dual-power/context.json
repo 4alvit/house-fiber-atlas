@@ -1,0 +1,26 @@
+{
+  "schema": "house-fiber-atlas.dual-power-context.v1",
+  "source_voltages_v": [
+    48,
+    50,
+    52,
+    54
+  ],
+  "battery_charge_upper_v": 54,
+  "battery_operating_range_source": "Fictional interval for tests.",
+  "total_network_switch_count": 2,
+  "protected_battery_branches": [
+    "example-first",
+    "example-second"
+  ],
+  "energy_scope": "Fictional two-switch subset; unknown loads omitted.",
+  "caveat_battery": "Fictional source grid; not measured battery behavior.",
+  "caveat_switches": "Fictional branch inventory; no protection approval.",
+  "caveat_links": "Fictional links; no reliability claim.",
+  "assignment_scope": "Independent fictional partition, not a modified real installation.",
+  "balanced_choices": {
+    "best_free": "fictional-plan",
+    "keep_v1": "fictional-plan",
+    "practical_compromise": "fictional-plan"
+  }
+}
