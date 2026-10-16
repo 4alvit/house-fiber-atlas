@@ -1,0 +1,67 @@
+{
+  "rooms": [
+    {
+      "id": "room_a",
+      "name": "Fictional Room A",
+      "label": [
+        0,
+        0
+      ],
+      "polygon": [
+        [
+          -2,
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "room_b",
+      "name": "Fictional Room B",
+      "label": [
+        0,
+        5
+      ],
+      "polygon": [
+        [
+          -2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          -2,
+          7
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "opening_a",
+      "rect_m": [
+        -1,
+        1,
+        1,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "endpoints": [
+    {
+      "id": "radio_a",
+      "kind": "ap",
+      "x": -1,
+      "z": 0
+    },
+    {
+      "id": "radio_b",
+      "kind": "ap",
+      "x": 1,
+      "z": 5
+    }
+  ]
+}

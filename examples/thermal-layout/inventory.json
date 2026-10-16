@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "id": "reference_a",
+      "position_m": {
+        "x": 4,
+        "y": 1,
+        "z": 6
+      },
+      "notes": "Invented reference marker; no actual household data."
+    }
+  ]
+}
