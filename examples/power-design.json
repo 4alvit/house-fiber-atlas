@@ -1,0 +1,33 @@
+{
+  "schema": "atlas.fictional-power-example.v1",
+  "intent": "Independent laboratory bench example; not a real installation",
+  "resistance": {
+    "reference_ohm_per_m": 0.01,
+    "reference_temperature_c": 20,
+    "temperature_coefficient_per_c": 0.004,
+    "connector_loop_ohm": 0.02
+  },
+  "input_limits_v": {"min": 18, "max": 26},
+  "route": {"allowance_fraction": 0.1, "service_allowance_m": 1},
+  "scenarios": {
+    "temperatures_c": [20, 40],
+    "source_voltages_v": [24, 26],
+    "switch_loads_w": [2, 5]
+  },
+  "curve": {
+    "candidate": "BENCH",
+    "temperature_c": 20,
+    "min_source_v": 20,
+    "max_source_v": 26,
+    "step_v": 2
+  },
+  "energy": {
+    "battery_capacity_kwh": 0.5,
+    "usable_fraction": 0.8,
+    "pv_daily_kwh": 1,
+    "example_source_voltage_v": 24,
+    "example_temperature_c": 20,
+    "units_status": "Illustrative inputs only"
+  },
+  "battery": {"charge_upper_v": 26}
+}
