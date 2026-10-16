@@ -101,6 +101,9 @@ with an operator-selected model/configuration and private output receipt. No
 source project or image is selected implicitly.
 Installation-specific endpoint assembly likewise uses [explicit design inputs](docs/DESIGN_BUILD.md),
 with a separate private output and hash receipt.
+The DC model also uses [explicit power inputs](docs/POWER_INPUTS.md), preserving
+its equations and CSV tables in a new private snapshot rather than changing
+the repository's stored analysis.
 
 The [reusable numerical models](docs/NUMERICAL_MODELS.md) can be exercised with
 an independent fictional fixture, without reading the original geometry or

@@ -1,0 +1,9 @@
+{
+  "summary": [
+    {
+      "id": "BENCH",
+      "name": "Fictional eight-metre laboratory bench",
+      "fiber": {"geometric_m": 8, "route_xyz": [[0, 0, 0], [8, 0, 0]]}
+    }
+  ]
+}
