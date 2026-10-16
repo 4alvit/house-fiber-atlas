@@ -79,11 +79,7 @@ producer execution receipts, regenerate dependencies or certify their freshness.
 Neither mode claims field measurements, installation safety, RF coverage or
 commissioning.
 
-The original route solver, geometry tolerances, voltage references, conservation
-checks and all 162 assertions are retained. Bounds reject excessive file sizes,
-JSON expansion, geometry work and image dimensions before expensive verification.
-All existing private source/model/output files remain tracked at this stage;
-this change does not make them publication-ready.
+The original route solver, geometry tolerances, voltage references, conservation checks and all 162 assertions are retained. Bounds reject excessive file sizes, JSON expansion, geometry work and image dimensions before expensive verification. Private source/model/output files remain in the versioned archive; [private reproduction](PRIVATE_REPRODUCTION.md) preserves their exact bytes and separate historical identities.
 
 For independent small route and electrical examples, see
 [the fictional fixture](../examples/legacy-verification/README.md).

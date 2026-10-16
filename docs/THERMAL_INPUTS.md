@@ -78,7 +78,4 @@ repair or re-attest them. Exact comparison with the old drivers uses a fresh
 private replay of their frozen source, with only declared provenance fields
 allowed to differ.
 
-The existing figure renderers, builders and verification scripts still consume
-the legacy checkout data paths. They are a separate migration stage; running a
-new analysis does not refresh those reports. Do not copy private outputs back
-into tracked paths as an implicit publication step.
+The [figure renderers](THERMAL_FIGURE_INPUTS.md) and [report builders/verifiers](THERMAL_REPORT_INPUTS.md) also select explicit private inputs. Running a new analysis does not automatically refresh their reports. Review new dependency bindings and preserve the old evidence; do not copy private output into tracked paths.
