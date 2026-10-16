@@ -3,35 +3,12 @@
 PSE drop is a hypothetical pass-through voltage drop, not an efficiency tax.
 Its heat is explicitly included in feeder current. Unknown loads stay unknown.
 """
-raise SystemExit('Historical private power observations and allocations are unavailable in this sanitized source; use the preserved private archive for reproduction.')
 import csv
 import hashlib
 import itertools
 import json
 import math
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [
-    ('mikrotik_product', 'https://mikrotik.com/product/netpower_16p',
-     'Separate voltage inputs; no onboard voltage converter; HV port/group limits; 16 W unattached.'),
-    ('mikrotik_manual', 'https://help.mikrotik.com/docs/spaces/UM/pages/28606548/netPower%2016P',
-     'HV total 2.8 A, group 1.4 A, port 0.6 A; 21 W own-power figure; different LV/HV input functions.'),
-    ('mikrotik_poe', 'https://manual.mikrotik.com/docs/hardware/poe-out/',
-     'Overload protection, per-group priority, power monitoring; PSU must cover board and PD demand.'),
-    ('juniper_power', 'https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/ref/ap-poe-requirements.html',
-     'AP63 table: minimum at/full bt/25.2 W; prose: at required/25.5 W. Power Mode provides actual allocation.'),
-    ('juniper_datasheet', 'https://www.juniper.net/us/en/products/access-points/ap63-access-point-datasheet.html',
-     '802.3at without PoE out, or 802.3bt; thermal ratings 55 C solar /65 C no solar.'),
-    ('juniper_deployment', 'https://www.juniper.net/documentation/us/en/hardware/ap63/ap63.pdf',
-     'ETH1 provides af PoE out only when PoE input is bt.'),
-    ('ti_type2', 'https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF',
-     'Type2: PSE 50–57 V, 30 W; PD up to25.5 W; channel resistance12.5 ohm.'),
-    ('southwire_awg12', 'https://www.southwire.com/wire-cable/building-wire/romex-sup-sup-brand-simpull-sup-sup-copper-type-nm-b-cable/p/SPEC10028',
-     'Reference copper resistance; NM-B dry-location product, not a selected outdoor cable.'),
-    ('belden_heat', 'https://www.belden.com/blog/how-cable-temperature-impacts-reach',
-     'PoE bundling and ambient temperature raise insertion loss; channel reach can need derating.'),
-]
 
 
 def bracket_root(function, low, high):
@@ -90,7 +67,7 @@ def loop_r(length, temperature=60, contacts=.02, r_factor=1):
     return 2*length*(1.662/304.8)*(1+.00385*(temperature-25))*r_factor+contacts
 
 
-def evaluate(switch, source='REQUIRES_PRIVATE_SOURCE_DEFAULT', camera=10, drop=0, temperature=60,
+def evaluate(switch, source, camera=10, drop=0, temperature=60,
              length_factor=1, contacts=.02, r_factor=1, own=21, extras=None):
     extras = extras or {}
     powers = {}
@@ -138,211 +115,239 @@ def evaluate(switch, source='REQUIRES_PRIVATE_SOURCE_DEFAULT', camera=10, drop=0
     row['source_droop_to_boundary_v']=source-row['minimum_source_for_current_subset_v']
     return row
 
-
-def export(name, rows):
-    flat=[{k:json.dumps(v,ensure_ascii=False,separators=(',',':')) if isinstance(v,(dict,list)) else v
-           for k,v in row.items()} for row in rows]
-    fields=list(dict.fromkeys(k for row in flat for k in row))
-    with (ROOT/f'exports/deep-power-{name}.csv').open('w',newline='') as file:
-        writer=csv.DictWriter(file,fieldnames=fields,lineterminator='\n')
-        writer.writeheader(); writer.writerows(flat)
+from routing_inputs import run, limit_members
 
 
-def main():
-    names=['design.json','dual-results.json','dual-power-results.json','power-design.json','deep-route-analysis.json']
-    raw={name:(ROOT/'data'/name).read_bytes() for name in names}
-    data={name:json.loads(value) for name,value in raw.items()}
-    assert data['power-design.json']['battery']['minimum_v']=='REQUIRES_PRIVATE_BATTERY_MINIMUM_V'
-    plan=next(p for p in data['dual-results.json']['pairs'] if p['id']=='REQUIRES_PRIVATE_BASELINE_PAIR')
-    power=data['dual-power-results.json']
-    assert power['parameters']['grouping_reference_camera_pse_w']==10
-    switches=[]
-    for switch in plan['switches']:
-        feed=next(f for f in plan['dc_feeders'] if f['switch_id']==switch['id'])
-        grouping=next(g for g in power['groupings'] if g['plan_id']=='REQUIRES_PRIVATE_BASELINE_PAIR' and g['switch_id']==switch['id'])
-        switches.append(dict(**switch,one_way_m=feed['one_way_design_m'],groups=grouping['groups']))
-    grid=[evaluate(s,source,cam,drop,temp)
-          for source,temp,drop,cam,s in itertools.product(['REQUIRES_PRIVATE_SOURCE_REFERENCE_V',54,'REQUIRES_PRIVATE_SOURCE_UPPER_V'],[25,60,75],[0,.25,.5,1],[5,10,15.4],switches)]
-    variants=[('reference',{}),('cool_25C',{'temperature':25}),('hot_75C',{'temperature':75}),
-              ('contacts_zero',{'contacts':0}),('contacts_0.05',{'contacts':.05}),
-              ('contacts_0.10',{'contacts':.10}),('contacts_0.20',{'contacts':.20}),
-              ('length_minus10pct',{'length_factor':.9}),('length_plus10pct',{'length_factor':1.1}),
-              ('length_plus20pct',{'length_factor':1.2}),('copperR_plus10pct',{'r_factor':1.1}),
-              ('own_16W',{'own':16}),
-              ('combined_stress',{'temperature':75,'length_factor':1.1,'r_factor':1.1,'contacts':.05})]
-    sensitivity=[dict(case=name,**evaluate(s,drop=drop,**values))
-                 for name,values in variants for drop in [0,.5] for s in switches]
-    conductors=[]
-    for gauge,ohms in [(12,1.662),(10,1.040),(8,.653)]:
-        for drop,temp,contacts,corridor_w,s in itertools.product([.5,1],[60,75],[.02,.05],[0,3],switches):
-            extra={e:corridor_w for e in ['REQUIRES_PRIVATE_CORRIDOR_E07','REQUIRES_PRIVATE_CORRIDOR_E08','REQUIRES_PRIVATE_CORRIDOR_E09'] if e in s['endpoint_ids']}
-            row=evaluate(s,drop=drop,temperature=temp,contacts=contacts,r_factor=ohms/1.662,extras=extra)
-            conductors.append(dict(gauge_awg_scenario=gauge,reference_ohm_per_1000ft=ohms,
-                                   each_corridor_pse_scenario_w=corridor_w,
-                                   note='resistance comparison only; actual wet-rated cable, terminals and protection not selected',**row))
-    geometry_rows=[]
-    geometry_cases=[]
-    dense=data['deep-route-analysis.json']['dense_wall_search']
-    for case,key in [('fixed_baseline_assignment','fixed_baseline_assignment'),('refined_assignment','refined_winners')]:
-        candidate=dense[key][0]
-        geometry_cases.append(dict(case=case,sites=candidate['sites'],materials=candidate['materials']))
-        for alternative in candidate['switches']:
-            sid=alternative['site_id']
-            ids=sorted(e for e,site in candidate['endpoint_assignment'].items() if site==sid)
-            original=next((s for s in switches if set(s['endpoint_ids'])==set(ids)),None)
-            if original:
-                groups=original['groups']
-            else:
-                # Independent exhaustive group partition at camera10W.
-                weights=[30 if e in alternative['ap_ids'] else 10 if e in alternative['camera_ids'] else 0 for e in ids]
-                candidates=[]
-                for mask in range(1,1<<len(ids),2):
-                    count=mask.bit_count()
-                    if count<=8 and len(ids)-count<=8:
-                        p=sum(w for i,w in enumerate(weights) if mask>>i&1)
-                        candidates.append(((max(p,sum(weights)-p),abs(len(ids)-2*count),mask),mask))
-                mask=min(candidates)[1]
-                groups=[dict(group_id=j+1,endpoint_ids=[e for i,e in enumerate(ids) if bool(mask>>i&1)==keep])
-                        for j,keep in enumerate([True,False])]
-            length=next(f['dc_one_way_m'] for f in candidate['materials']['independent_dc_feeders'] if f['site_id']==sid)
-            s=dict(id=sid,endpoint_ids=ids,ap_ids=alternative['ap_ids'],camera_ids=alternative['camera_ids'],one_way_m=length,groups=groups)
-            for gauge,ohms in [(12,1.662),(10,1.040),(8,.653)]:
-                for drop,cam in itertools.product([0,.5,1],[10,15.4]):
-                    geometry_rows.append(dict(geometry_case=case,gauge_awg_scenario=gauge,
-                                              **evaluate(s,camera=cam,drop=drop,r_factor=ohms/1.662)))
-    capacities=[]
-    corridor=[]
-    for drop,s in itertools.product([0,.25,.5,1],switches):
-        limit=upper_bound(lambda camera:evaluate(s,camera=camera,drop=drop)['conditional_pass'],40)
-        base=evaluate(s,drop=drop)
-        # At camera10/AP30, PSE >=50 V controls allowable conductor resistance.
-        target=50+drop
-        current_at_boundary=21/target+'REQUIRES_PRIVATE_REFERENCE_KNOWN_PSE_W'/50
-        max_loop=('REQUIRES_PRIVATE_SOURCE_REFERENCE_V'-target)/current_at_boundary
-        max_length=(max_loop-.02)/(2*(1.662/304.8)*(1+.00385*35))
-        capacities.append(dict(switch_id=s['id'],source_voltage_v='REQUIRES_PRIVATE_SOURCE_REFERENCE_V',temperature_c=60,
-                               pse_drop_scenario_v=drop,uniform_camera_ceiling_pse_w=limit,
-                               camera_ceiling_with_extra_0_25v_margin_w=upper_bound(
-                                   lambda c:evaluate(s,camera=c,drop=drop)['conditional_pass'] and evaluate(s,camera=c,drop=drop)['pse_voltage_v']>=50.25,40),
-                               camera_ceiling_with_extra_0_5v_margin_w=upper_bound(
-                                   lambda c:evaluate(s,camera=c,drop=drop)['conditional_pass'] and evaluate(s,camera=c,drop=drop)['pse_voltage_v']>=50.5,40),
-                               minimum_source_camera10_v=base['minimum_source_for_current_subset_v'],
-                               max_loop_ohm_camera10=max_loop,max_one_way_m_camera10=max_length,
-                               max_contacts_ohm_camera10=max_loop-loop_r(s['one_way_m'],contacts=0),
-                               max_pse_drop_v_camera10=upper_bound(lambda d:evaluate(s,drop=d)['conditional_pass'],5),
-                               practical_guarantee=False,unbudgeted_load_w=None))
-        if s['id']=='REQUIRES_PRIVATE_CORRIDOR_SWITCH':
-            ids=['REQUIRES_PRIVATE_CORRIDOR_E07','REQUIRES_PRIVATE_CORRIDOR_E08','REQUIRES_PRIVATE_CORRIDOR_E09']
-            bound=upper_bound(lambda w:evaluate(s,drop=drop,extras={e:w for e in ids})['conditional_pass'],30)
-            for watts in [0,3,5,10]:
-                row=evaluate(s,drop=drop,extras={e:watts for e in ids})
-                corridor.append(dict(corridor_endpoint_ids=ids,each_corridor_pse_scenario_w=watts,
-                                     equal_corridor_ceiling_pse_w=bound,
-                                     actual_power_and_poe_support=None,**row))
-    # A nominal48 V central regulator is checked explicitly, alongside54/56 V
-    # hypotheticals. Efficiencies are sensitivities, not claims about a product.
-    conversion=[]
-    for source,drop in itertools.product(['REQUIRES_PRIVATE_SOURCE_REFERENCE_V','REQUIRES_PRIVATE_SOURCE_UPPER_V'],[0,.5]):
-        direct=[evaluate(s,source=source,drop=drop) for s in switches]
-        direct_w=sum(r['battery_power_w'] for r in direct)
-        for output,efficiency in itertools.product([48,54,56],[.90,.95,.98]):
-            regulated=[evaluate(s,source=output,drop=drop) for s in switches]
-            converter_out=sum(r['battery_power_w'] for r in regulated)
-            battery=converter_out/efficiency
-            conversion.append(dict(battery_voltage_v=source,pse_drop_scenario_v=drop,
-                                    regulator_output_scenario_v=output,efficiency_scenario=efficiency,
-                                    direct_battery_w=direct_w,regulated_battery_w=battery,
-                                    regulator_heat_w=battery-converter_out,
-                                    daily_energy_penalty_kwh=24*(battery-direct_w)/1000,
-                                    energy_parity_efficiency=converter_out/direct_w,
-                                    voltage_conversion_required='boost' if output>source else 'buck',
-                                    conditional_pass=all(r['conditional_pass'] for r in regulated),
-                                    min_pse_voltage_v=min(r['pse_voltage_v'] for r in regulated),
-                                    direct_conditional_pass=all(r['conditional_pass'] for r in direct),
-                                    regulator_model=None,actual_efficiency=None,
-                                    scope='only two house feeders; central regulator adds a shared failure point; exact48V output fails type2 supply'))
-    # Independent PD/channel illustration; not added again to PSE-based grid.
-    ap_channel=[]
-    for volts,resistance in itertools.product([50,52,54],[0,3,6,12.5]):
-        pd=25.5
-        current=pd/volts if resistance==0 else 2*pd/(volts+math.sqrt(volts**2-4*resistance*pd))
-        ap_channel.append(dict(pse_voltage_v=volts,channel_effective_loop_ohm=resistance,
-                               ap_pd_reference_w=pd,pse_required_w=volts*current,
-                               current_a=current,pd_voltage_v=volts-current*resistance,
-                               channel_heat_w=current**2*resistance,
-                               scope='PD illustration only; cable resistance hypothetical; do not add its loss to existing30W PSE reserve'))
-    # Reproduce baseline independently, then check identities and monotonicity.
-    for s in switches:
-        prior=next(r for r in power['scenarios'] if r['plan_id']=='REQUIRES_PRIVATE_BASELINE_PAIR' and r['switch_id']==s['id']
-                   and r['source_voltage_v']=='REQUIRES_PRIVATE_SOURCE_REFERENCE_V' and r['temperature_c']==60 and r['camera_pse_scenario_w']==10)
-        now=evaluate(s)
-        assert math.isclose(prior['switch_voltage_v'],now['input_voltage_v'],abs_tol=1e-9)
-        assert math.isclose(prior['battery_power_w'],now['battery_power_w'],abs_tol=1e-9)
-        previous=None
-        for drop in [0,.25,.5,1]:
-            row=evaluate(s,drop=drop)
-            if previous:
-                assert row['pse_voltage_v']<previous['pse_voltage_v']
-                assert row['battery_power_w']>previous['battery_power_w']
-            previous=row
-    for row in grid+sensitivity+corridor+conductors+geometry_rows:
-        assert row['solution_exists']
-        assert math.isclose(row['battery_power_w'],row['own_power_scenario_w']+row['known_pse_w']+
-                            row['pse_path_heat_w']+row['feeder_loss_w'],abs_tol=1e-8)
-        assert math.isclose(row['source_voltage_v']-row['input_voltage_v'],
-                            row['loop_ohm']*row['input_current_a'],abs_tol=1e-8)
-    for row in capacities:
-        switch=next(s for s in switches if s['id']==row['switch_id'])
-        limit=row['uniform_camera_ceiling_pse_w']; drop=row['pse_drop_scenario_v']
-        if limit is not None:
-            assert evaluate(switch,camera=max(0,limit-1e-6),drop=drop)['conditional_pass']
-            assert not evaluate(switch,camera=limit+1e-6,drop=drop)['conditional_pass']
-    assert not circuit(10,1,26,0,0)['solution_exists']
-    for row in conversion:
-        if row['regulator_output_scenario_v']==48: assert not row['conditional_pass']
-    endpoints={e['id']:e for e in data['design.json']['endpoints']}
-    unknown_map=[dict(endpoint_id=e, name=endpoints[e]['name'], switch_id=s['id'],
-                      group_id=g['group_id'], actual_power_w=None, poe_readiness=None)
-                 for s in switches for g in s['groups'] for e in g['endpoint_ids']
-                 if e not in s['ap_ids'] and e not in s['camera_ids']]
-    result=dict(schema='house-fiber-atlas.deep-power-analysis.v1',date='2026-10-14',
-                source_sha256={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
-                sources=[dict(id=i,url=u,finding=f,checked='2026-10-14') for i,u,f in SOURCES],
-                known='REQUIRES_PRIVATE_KNOWN_SITE_SUMMARY',
-                assumed=dict(ap_pse_reserve_w=30,camera_pse_scenarios_w=[5,10,15.4],
-                             own_power_reference_w=21,own_power_comparison_w=16,
-                             one_way_feeders_m='REQUIRES_PRIVATE_REFERENCE_FEEDER_LENGTHS_M',copper_reference_ohm_per_m=1.662/304.8,
-                             copper_temperature_coefficient_per_c=.00385,
-                             contacts_loop_reference_ohm=.02,pse_drop_scenarios_v=[0,.25,.5,1],
-                             source_is_stiff=True,pse_drop_is_uniform_and_load_independent=True),
-                unknown=dict(actual_camera_models_by_endpoint=None,actual_camera_pse_power_w=None,
-                             actual_pse_drop_v=None,actual_feeder_resistance_ohm=None,
-                             corridor_poe_support_and_power=None,other_endpoint_powers=None,
-                             transient_waveforms=None,psu_current_limits_and_protection=None,
-                             exact_ap_power_mode=None,ethernet_channel_resistances=None),
-                switches=switches,unbudgeted_endpoints=unknown_map,
-                scenarios=grid,sensitivity=sensitivity,capacities=capacities,conductor_comparison=conductors,
-                geometry_cases=geometry_cases,geometry_comparison=geometry_rows,
-                corridor_scenarios=corridor,conversion_comparison=conversion,ap_channel_illustration=ap_channel,
-                verification=dict(status='passed',baseline='independent reproduction of both existing10W rows',
-                                  checks=['power conservation including PSE heat','feeder Ohm law','PSE-drop monotonicity',
-                                          'ceiling boundary +/-1e-6W','no-solution circuit','48V regulator fails']),
-                full_budget_status='incomplete',
-                camera_registry_note='Native Ethernet/PoE camera scenario. Any earlier device registry is historical replacement context only; no splitters assumed. New camera models/powers remain unknown.',
-                caveats=['No live devices contacted or configuration changed.',
-                         'A conditional pass is not installation approval or a guarantee at the parameter boundary.',
-                         'No assumed converter efficiency is stacked on top of the explicit PSE path loss.',
-                         'AP channel illustration is a separate PD-based explanation, not an addition to30W PSE reserve.',
-                         'All energy values exclude other infrastructure and unbudgeted endpoint power.',
-                         'HV limits are not increased by the separate LV supply. Combined-input cross-rail sharing is not specified here.'])
-    (ROOT/'data/deep-power-analysis.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    for name,rows in [('scenarios',grid),('sensitivity',sensitivity),('capacities',capacities),
-                      ('corridor',corridor),('conversion',conversion),('ap-channel',ap_channel),('conductors',conductors),
-                      ('geometry',geometry_rows)]:
-        export(name,rows)
-    print(json.dumps({'status':'passed','scenario_rows':len(grid),'sensitivity_rows':len(sensitivity),
-                      'conversion_rows':len(conversion),'full_budget_status':'incomplete'},indent=2))
+def build(root, context, approved):
+    ROOT = root
+    SOURCES = [
+        ('mikrotik_product', 'https://mikrotik.com/product/netpower_16p',
+         'Separate voltage inputs; no onboard voltage converter; HV port/group limits; 16 W unattached.'),
+        ('mikrotik_manual', 'https://help.mikrotik.com/docs/spaces/UM/pages/28606548/netPower%2016P',
+         'HV total 2.8 A, group 1.4 A, port 0.6 A; 21 W own-power figure; different LV/HV input functions.'),
+        ('mikrotik_poe', 'https://manual.mikrotik.com/docs/hardware/poe-out/',
+         'Overload protection, per-group priority, power monitoring; PSU must cover board and PD demand.'),
+        ('juniper_power', 'https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/ref/ap-poe-requirements.html',
+         'AP63 table: minimum at/full bt/25.2 W; prose: at required/25.5 W. Power Mode provides actual allocation.'),
+        ('juniper_datasheet', 'https://www.juniper.net/us/en/products/access-points/ap63-access-point-datasheet.html',
+         '802.3at without PoE out, or 802.3bt; thermal ratings 55 C solar /65 C no solar.'),
+        ('juniper_deployment', 'https://www.juniper.net/documentation/us/en/hardware/ap63/ap63.pdf',
+         'ETH1 provides af PoE out only when PoE input is bt.'),
+        ('ti_type2', 'https://www.ti.com/document-viewer/lit/html/SSZT530/GUID-C380D019-4CB4-409D-8526-06DF8E0F00BF',
+         'Type2: PSE 50–57 V, 30 W; PD up to25.5 W; channel resistance12.5 ohm.'),
+        ('southwire_awg12', 'https://www.southwire.com/wire-cable/building-wire/romex-sup-sup-brand-simpull-sup-sup-copper-type-nm-b-cable/p/SPEC10028',
+         'Reference copper resistance; NM-B dry-location product, not a selected outdoor cable.'),
+        ('belden_heat', 'https://www.belden.com/blog/how-cable-temperature-impacts-reach',
+         'PoE bundling and ambient temperature raise insertion loss; channel reach can need derating.'),
+    ]
 
 
-if __name__=='__main__':
+    def export(name, rows):
+        flat=[{k:json.dumps(v,ensure_ascii=False,separators=(',',':')) if isinstance(v,(dict,list)) else v
+               for k,v in row.items()} for row in rows]
+        fields=list(dict.fromkeys(k for row in flat for k in row))
+        with (ROOT/f'exports/deep-power-{name}.csv').open('w',newline='') as file:
+            writer=csv.DictWriter(file,fieldnames=fields,lineterminator='\n')
+            writer.writeheader(); writer.writerows(flat)
+
+
+    def main():
+        names=['design.json','dual-results.json','dual-power-results.json','power-design.json','deep-route-analysis.json']
+        raw={name:(ROOT/'data'/name).read_bytes() for name in names}
+        data={name:json.loads(value) for name,value in raw.items()}
+        assert data['power-design.json']['battery']['minimum_v']==approved['battery_minimum_v']
+        plan=next(p for p in data['dual-results.json']['pairs'] if p['id']==context['baseline_pair'])
+        power=data['dual-power-results.json']
+        assert power['parameters']['grouping_reference_camera_pse_w']==approved['grouping_reference_camera_pse_w']
+        switches=[]
+        for switch in plan['switches']:
+            feed=next(f for f in plan['dc_feeders'] if f['switch_id']==switch['id'])
+            grouping=next(g for g in power['groupings'] if g['plan_id']==context['baseline_pair'] and g['switch_id']==switch['id'])
+            switches.append(dict(**switch,one_way_m=feed['one_way_design_m'],groups=grouping['groups']))
+        grid=[evaluate(s,source,cam,drop,temp)
+              for source,temp,drop,cam,s in itertools.product([context['source_reference_v'],54,context['source_upper_v']],[25,60,75],[0,.25,.5,1],[5,10,15.4],switches)]
+        variants=[('reference',{}),('cool_25C',{'temperature':25}),('hot_75C',{'temperature':75}),
+                  ('contacts_zero',{'contacts':0}),('contacts_0.05',{'contacts':.05}),
+                  ('contacts_0.10',{'contacts':.10}),('contacts_0.20',{'contacts':.20}),
+                  ('length_minus10pct',{'length_factor':.9}),('length_plus10pct',{'length_factor':1.1}),
+                  ('length_plus20pct',{'length_factor':1.2}),('copperR_plus10pct',{'r_factor':1.1}),
+                  ('own_16W',{'own':16}),
+                  ('combined_stress',{'temperature':75,'length_factor':1.1,'r_factor':1.1,'contacts':.05})]
+        sensitivity=[dict(case=name,**evaluate(s, source=context['source_reference_v'],drop=drop,**values))
+                     for name,values in variants for drop in [0,.5] for s in switches]
+        conductors=[]
+        for gauge,ohms in [(12,1.662),(10,1.040),(8,.653)]:
+            for drop,temp,contacts,corridor_w,s in itertools.product([.5,1],[60,75],[.02,.05],[0,3],switches):
+                extra={e:corridor_w for e in [context['corridor_e07'],context['corridor_e08'],context['corridor_e09']] if e in s['endpoint_ids']}
+                row=evaluate(s, source=context['source_reference_v'],drop=drop,temperature=temp,contacts=contacts,r_factor=ohms/1.662,extras=extra)
+                conductors.append(dict(gauge_awg_scenario=gauge,reference_ohm_per_1000ft=ohms,
+                                       each_corridor_pse_scenario_w=corridor_w,
+                                       note='resistance comparison only; actual wet-rated cable, terminals and protection not selected',**row))
+        geometry_rows=[]
+        geometry_cases=[]
+        dense=data['deep-route-analysis.json']['dense_wall_search']
+        for case,key in [(context['fixed_geometry_label'],'fixed_baseline_assignment'),(context['moved_geometry_label'],'refined_winners')]:
+            candidate=dense[key][0]
+            geometry_cases.append(dict(case=case,sites=candidate['sites'],materials=candidate['materials']))
+            for alternative in candidate['switches']:
+                sid=alternative['site_id']
+                ids=sorted(e for e,site in candidate['endpoint_assignment'].items() if site==sid)
+                limit_members(len(ids))
+                original=next((s for s in switches if set(s['endpoint_ids'])==set(ids)),None)
+                if original:
+                    groups=original['groups']
+                else:
+                    # Independent exhaustive group partition at camera10W.
+                    weights=[30 if e in alternative['ap_ids'] else 10 if e in alternative['camera_ids'] else 0 for e in ids]
+                    candidates=[]
+                    for mask in range(1,1<<len(ids),2):
+                        count=mask.bit_count()
+                        if count<=8 and len(ids)-count<=8:
+                            p=sum(w for i,w in enumerate(weights) if mask>>i&1)
+                            candidates.append(((max(p,sum(weights)-p),abs(len(ids)-2*count),mask),mask))
+                    mask=min(candidates)[1]
+                    groups=[dict(group_id=j+1,endpoint_ids=[e for i,e in enumerate(ids) if bool(mask>>i&1)==keep])
+                            for j,keep in enumerate([True,False])]
+                length=next(f['dc_one_way_m'] for f in candidate['materials']['independent_dc_feeders'] if f['site_id']==sid)
+                s=dict(id=sid,endpoint_ids=ids,ap_ids=alternative['ap_ids'],camera_ids=alternative['camera_ids'],one_way_m=length,groups=groups)
+                for gauge,ohms in [(12,1.662),(10,1.040),(8,.653)]:
+                    for drop,cam in itertools.product([0,.5,1],[10,15.4]):
+                        geometry_rows.append(dict(geometry_case=case,gauge_awg_scenario=gauge,
+                                                  **evaluate(s, source=context['source_reference_v'],camera=cam,drop=drop,r_factor=ohms/1.662)))
+        capacities=[]
+        corridor=[]
+        for drop,s in itertools.product([0,.25,.5,1],switches):
+            limit=upper_bound(lambda camera:evaluate(s, source=context['source_reference_v'],camera=camera,drop=drop)['conditional_pass'],40)
+            base=evaluate(s, source=context['source_reference_v'],drop=drop)
+            # At camera10/AP30, PSE >=50 V controls allowable conductor resistance.
+            target=50+drop
+            current_at_boundary=21/target+context['reference_known_pse_w']/50
+            max_loop=(context['source_reference_v']-target)/current_at_boundary
+            max_length=(max_loop-.02)/(2*(1.662/304.8)*(1+.00385*35))
+            capacities.append(dict(switch_id=s['id'],source_voltage_v=context['source_reference_v'],temperature_c=60,
+                                   pse_drop_scenario_v=drop,uniform_camera_ceiling_pse_w=limit,
+                                   camera_ceiling_with_extra_0_25v_margin_w=upper_bound(
+                                       lambda c:evaluate(s, source=context['source_reference_v'],camera=c,drop=drop)['conditional_pass'] and evaluate(s, source=context['source_reference_v'],camera=c,drop=drop)['pse_voltage_v']>=50.25,40),
+                                   camera_ceiling_with_extra_0_5v_margin_w=upper_bound(
+                                       lambda c:evaluate(s, source=context['source_reference_v'],camera=c,drop=drop)['conditional_pass'] and evaluate(s, source=context['source_reference_v'],camera=c,drop=drop)['pse_voltage_v']>=50.5,40),
+                                   minimum_source_camera10_v=base['minimum_source_for_current_subset_v'],
+                                   max_loop_ohm_camera10=max_loop,max_one_way_m_camera10=max_length,
+                                   max_contacts_ohm_camera10=max_loop-loop_r(s['one_way_m'],contacts=0),
+                                   max_pse_drop_v_camera10=upper_bound(lambda d:evaluate(s, source=context['source_reference_v'],drop=d)['conditional_pass'],5),
+                                   practical_guarantee=False,unbudgeted_load_w=None))
+            if s['id']==context['corridor_switch']:
+                ids=[context['corridor_e07'],context['corridor_e08'],context['corridor_e09']]
+                bound=upper_bound(lambda w:evaluate(s, source=context['source_reference_v'],drop=drop,extras={e:w for e in ids})['conditional_pass'],30)
+                for watts in [0,3,5,10]:
+                    row=evaluate(s, source=context['source_reference_v'],drop=drop,extras={e:watts for e in ids})
+                    corridor.append(dict(corridor_endpoint_ids=ids,each_corridor_pse_scenario_w=watts,
+                                         equal_corridor_ceiling_pse_w=bound,
+                                         actual_power_and_poe_support=None,**row))
+        # A nominal48 V central regulator is checked explicitly, alongside54/56 V
+        # hypotheticals. Efficiencies are sensitivities, not claims about a product.
+        conversion=[]
+        for source,drop in itertools.product([context['source_reference_v'],context['source_upper_v']],[0,.5]):
+            direct=[evaluate(s,source=source,drop=drop) for s in switches]
+            direct_w=sum(r['battery_power_w'] for r in direct)
+            for output,efficiency in itertools.product([48,54,56],[.90,.95,.98]):
+                regulated=[evaluate(s,source=output,drop=drop) for s in switches]
+                converter_out=sum(r['battery_power_w'] for r in regulated)
+                battery=converter_out/efficiency
+                conversion.append(dict(battery_voltage_v=source,pse_drop_scenario_v=drop,
+                                        regulator_output_scenario_v=output,efficiency_scenario=efficiency,
+                                        direct_battery_w=direct_w,regulated_battery_w=battery,
+                                        regulator_heat_w=battery-converter_out,
+                                        daily_energy_penalty_kwh=24*(battery-direct_w)/1000,
+                                        energy_parity_efficiency=converter_out/direct_w,
+                                        voltage_conversion_required='boost' if output>source else 'buck',
+                                        conditional_pass=all(r['conditional_pass'] for r in regulated),
+                                        min_pse_voltage_v=min(r['pse_voltage_v'] for r in regulated),
+                                        direct_conditional_pass=all(r['conditional_pass'] for r in direct),
+                                        regulator_model=None,actual_efficiency=None,
+                                        scope='only two house feeders; central regulator adds a shared failure point; exact48V output fails type2 supply'))
+        # Independent PD/channel illustration; not added again to PSE-based grid.
+        ap_channel=[]
+        for volts,resistance in itertools.product([50,52,54],[0,3,6,12.5]):
+            pd=25.5
+            current=pd/volts if resistance==0 else 2*pd/(volts+math.sqrt(volts**2-4*resistance*pd))
+            ap_channel.append(dict(pse_voltage_v=volts,channel_effective_loop_ohm=resistance,
+                                   ap_pd_reference_w=pd,pse_required_w=volts*current,
+                                   current_a=current,pd_voltage_v=volts-current*resistance,
+                                   channel_heat_w=current**2*resistance,
+                                   scope='PD illustration only; cable resistance hypothetical; do not add its loss to existing30W PSE reserve'))
+        # Reproduce baseline independently, then check identities and monotonicity.
+        for s in switches:
+            prior=next(r for r in power['scenarios'] if r['plan_id']==context['baseline_pair'] and r['switch_id']==s['id']
+                       and r['source_voltage_v']==context['source_reference_v'] and r['temperature_c']==60 and r['camera_pse_scenario_w']==10)
+            now=evaluate(s, source=context['source_reference_v'])
+            assert math.isclose(prior['switch_voltage_v'],now['input_voltage_v'],abs_tol=1e-9)
+            assert math.isclose(prior['battery_power_w'],now['battery_power_w'],abs_tol=1e-9)
+            previous=None
+            for drop in [0,.25,.5,1]:
+                row=evaluate(s, source=context['source_reference_v'],drop=drop)
+                if previous:
+                    assert row['pse_voltage_v']<previous['pse_voltage_v']
+                    assert row['battery_power_w']>previous['battery_power_w']
+                previous=row
+        for row in grid+sensitivity+corridor+conductors+geometry_rows:
+            assert row['solution_exists']
+            assert math.isclose(row['battery_power_w'],row['own_power_scenario_w']+row['known_pse_w']+
+                                row['pse_path_heat_w']+row['feeder_loss_w'],abs_tol=1e-8)
+            assert math.isclose(row['source_voltage_v']-row['input_voltage_v'],
+                                row['loop_ohm']*row['input_current_a'],abs_tol=1e-8)
+        for row in capacities:
+            switch=next(s for s in switches if s['id']==row['switch_id'])
+            limit=row['uniform_camera_ceiling_pse_w']; drop=row['pse_drop_scenario_v']
+            if limit is not None:
+                assert evaluate(switch, source=context['source_reference_v'],camera=max(0,limit-1e-6),drop=drop)['conditional_pass']
+                assert not evaluate(switch, source=context['source_reference_v'],camera=limit+1e-6,drop=drop)['conditional_pass']
+        assert not circuit(10,1,26,0,0)['solution_exists']
+        for row in conversion:
+            if row['regulator_output_scenario_v']==48: assert not row['conditional_pass']
+        endpoints={e['id']:e for e in data['design.json']['endpoints']}
+        unknown_map=[dict(endpoint_id=e, name=endpoints[e]['name'], switch_id=s['id'],
+                          group_id=g['group_id'], actual_power_w=None, poe_readiness=None)
+                     for s in switches for g in s['groups'] for e in g['endpoint_ids']
+                     if e not in s['ap_ids'] and e not in s['camera_ids']]
+        result=dict(schema='house-fiber-atlas.deep-power-analysis.v1',date='2026-10-14',
+                    source_sha256={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
+                    sources=[dict(id=i,url=u,finding=f,checked='2026-10-14') for i,u,f in SOURCES],
+                    known=context['known_site_summary'],
+                    assumed=dict(ap_pse_reserve_w=30,camera_pse_scenarios_w=[5,10,15.4],
+                                 own_power_reference_w=21,own_power_comparison_w=16,
+                                 one_way_feeders_m=context['reference_feeder_lengths_m'],copper_reference_ohm_per_m=1.662/304.8,
+                                 copper_temperature_coefficient_per_c=.00385,
+                                 contacts_loop_reference_ohm=.02,pse_drop_scenarios_v=[0,.25,.5,1],
+                                 source_is_stiff=True,pse_drop_is_uniform_and_load_independent=True),
+                    unknown=dict(actual_camera_models_by_endpoint=None,actual_camera_pse_power_w=None,
+                                 actual_pse_drop_v=None,actual_feeder_resistance_ohm=None,
+                                 corridor_poe_support_and_power=None,other_endpoint_powers=None,
+                                 transient_waveforms=None,psu_current_limits_and_protection=None,
+                                 exact_ap_power_mode=None,ethernet_channel_resistances=None),
+                    switches=switches,unbudgeted_endpoints=unknown_map,
+                    scenarios=grid,sensitivity=sensitivity,capacities=capacities,conductor_comparison=conductors,
+                    geometry_cases=geometry_cases,geometry_comparison=geometry_rows,
+                    corridor_scenarios=corridor,conversion_comparison=conversion,ap_channel_illustration=ap_channel,
+                    verification=dict(status='passed',baseline='independent reproduction of both existing10W rows',
+                                      checks=['power conservation including PSE heat','feeder Ohm law','PSE-drop monotonicity',
+                                              'ceiling boundary +/-1e-6W','no-solution circuit','48V regulator fails']),
+                    full_budget_status='incomplete',
+                    camera_registry_note=context['narrative_331_37'],
+                    caveats=['No live devices contacted or configuration changed.',
+                             'A conditional pass is not installation approval or a guarantee at the parameter boundary.',
+                             'No assumed converter efficiency is stacked on top of the explicit PSE path loss.',
+                             'AP channel illustration is a separate PD-based explanation, not an addition to30W PSE reserve.',
+                             context['narrative_336_25'],
+                             'HV limits are not increased by the separate LV supply. Combined-input cross-rail sharing is not specified here.'])
+        (ROOT/'data/deep-power-analysis.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        for name,rows in [('scenarios',grid),('sensitivity',sensitivity),('capacities',capacities),
+                          ('corridor',corridor),('conversion',conversion),('ap-channel',ap_channel),('conductors',conductors),
+                          ('geometry',geometry_rows)]:
+            export(name,rows)
+        print(json.dumps({'status':'passed','scenario_rows':len(grid),'sensitivity_rows':len(sensitivity),
+                          'conversion_rows':len(conversion),'full_budget_status':'incomplete'},indent=2))
     main()
+
+
+if __name__ == '__main__':
+    run('deep_power_analysis', build)
