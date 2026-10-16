@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Compare storage volumes without changing the earlier hydronic reference."""
-import csv
 import hashlib
-import json
 import math
 from pathlib import Path
 
 from analyze_attic_hydronics import CP, RHO, capacity_rate, collector, simulate, volume_l
 
+try:
+    from .thermal_inputs import csv_bytes, run
+except ImportError:
+    from thermal_inputs import csv_bytes, run
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main():
+def build(context):
     rows = []
     for size in (50, 100, 200, 300):
         d, _ = simulate(buffer_l=size)
@@ -73,7 +76,7 @@ def main():
         "schema_version": 1,
         "as_of": "2026-10-15",
         "status": "Conditional water-loop constructability study; no tank purchase, plumbing change or OEM acceptance authorized",
-        "user_priority": 'Private installation priorities omitted; this remains a water-loop constructability comparison.',
+        "user_priority": context['constructability']['user_priority'],
         "reference_script_sha256": hashlib.sha256((ROOT / "scripts/analyze_attic_hydronics.py").read_bytes()).hexdigest(),
         "reference_model_sha256": hashlib.sha256((ROOT / "scripts/numerical/hydronics.py").read_bytes()).hexdigest(),
         "constant_assumptions": {
@@ -111,12 +114,11 @@ def main():
         ],
         "validation": {"base_simulation_energy_balance": "passed for all four sizes", "steady_temperature_and_heat_bounds": "passed"},
     }
-    (ROOT / "data/hydronic-constructability.json").write_text(json.dumps(result, indent=2) + "\n")
-    with (ROOT / "exports/hydronic-buffer-comparison.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-    print(json.dumps({"buffer_cases": rows, "no_buffer_steady": steady}, indent=2))
+    return "hydronic-constructability.json", result, {"hydronic-buffer-comparison.csv": csv_bytes(rows)}
+
+
+def main():
+    run(build, __file__)
 
 
 if __name__ == "__main__":

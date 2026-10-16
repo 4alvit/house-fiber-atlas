@@ -1,0 +1,35 @@
+{
+  "schema": "house-fiber-atlas.thermal-context.v1",
+  "attic": {
+    "known": {
+      "attic_can_exceed_c": 42,
+      "source": "Fictional demonstration; not a measurement.",
+      "hpwh_purchase_family": "Fictional example appliance; no purchase claimed.",
+      "hpwh_exact_model": "EXAMPLE-MODEL",
+      "purchase_evidence": "No purchase evidence in this fictional fixture.",
+      "hydroboost_cold_branch": "Example only; manufacturer compatibility remains unverified.",
+      "hpwh_planned_location": "Unspecified fictional utility room.",
+      "winter_freezing": "Unknown; this fixture does not establish freeze protection.",
+      "solar_daily_energy_reported_kwh": 8,
+      "battery_capacity_reported_kwh": 12
+    },
+    "freeze_note": "Fictional context. Verify actual exposure, fluid properties and compatibility separately."
+  },
+  "constructability": {
+    "user_priority": "Compare the fixed synthetic reference scenarios; no installation selected."
+  },
+  "direct": {
+    "status": "Fictional demonstration; installation and potable compatibility not established.",
+    "geometry_note": "Fixed model lengths are synthetic reference dimensions, not a surveyed route.",
+    "hygiene": "No measured use profile; assess turnover, absence, temperature and manufacturer requirements separately.",
+    "turnover_open_item": "Obtain an actual measured inlet-branch use profile before any installation decision.",
+    "owner_water_use_context": {
+      "existing_house_pipe_length_m_approx": 25,
+      "normal_use": "Fictional demonstration only.",
+      "basis": "Independent synthetic fixture, not derived from household geometry.",
+      "measured_preheater_branch_l_per_day": null,
+      "interpretation": "No operational conclusion follows from this fixture.",
+      "remaining_temperature_difference": "Actual exposure and temperatures remain unknown."
+    }
+  }
+}
