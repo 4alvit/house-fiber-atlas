@@ -79,10 +79,12 @@ No old source digest is replaced with a current digest to make an assertion pass
 
 In the preserved baseline, `verify.py` succeeded, while `verify_deep_review.py`
 failed on stale source attestation. That failure remains unresolved by this
-rendering change. Both verifier sources and the tracked model/output files remain
-unchanged. Historical verification requires the matching archived source and
-inputs; fresh end-to-end verification requires separately regenerated dependencies
-and truthful new receipts.
+rendering change. The tracked model/output files remain unchanged. The two verifiers now use
+[explicit private snapshot inputs](LEGACY_ATLAS_VERIFICATION.md); their separate
+results do not automatically replace these pending notices. Historical
+verification requires the matching archived source and inputs; fresh end-to-end
+verification requires separately regenerated dependencies and truthful new
+receipts. Snapshot verification alone does not establish that freshness.
 
 For a small dataset assembled entirely from fictional constants, see
 [the example instructions](../examples/legacy-atlas/README.md). Its generated
