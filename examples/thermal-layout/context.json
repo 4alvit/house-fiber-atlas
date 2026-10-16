@@ -1,0 +1,86 @@
+{
+  "schema": "house-fiber-atlas.thermal-layout-context.v1",
+  "manifold": [
+    0,
+    3,
+    0
+  ],
+  "loop_a": [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      0,
+      15
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "loop_b": [
+    [
+      0,
+      0
+    ],
+    [
+      -10,
+      0
+    ],
+    [
+      -10,
+      -15
+    ],
+    [
+      0,
+      -15
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "heater": [
+    5,
+    -2,
+    8
+  ],
+  "attic_y": 3,
+  "service_height": 1,
+  "dining_room": "room_a",
+  "living_room": "room_b",
+  "passage": "opening_a",
+  "clock": "reference_a",
+  "clock_source": "fictional/inventory.json",
+  "lower_label_rooms": [
+    "room_b"
+  ],
+  "xlim": [
+    -12,
+    12
+  ],
+  "ylim": [
+    17,
+    -17
+  ],
+  "heater_point_source": "Independent fictional geometry for an offline example; not translated household coordinates.",
+  "winter_freeze_context": "No climate evidence; synthetic example only.",
+  "frame": "Fictional Cartesian coordinates in metres; no actual property.",
+  "partition_basis": "Synthetic gap between two invented rectangular rooms. No surveyed cavity.",
+  "manifold_note": "Fictional headers at X 0 / Y 3 / Z 0 m.\nSeparate inlet and outlet connections.\nThis is a schema example, not an installation plan.",
+  "source_labels": {
+    "architecture": "fictional/architecture.json",
+    "design": "fictional/design.json",
+    "placement": "fictional/placement.json",
+    "inventory": "fictional/inventory.json"
+  }
+}
