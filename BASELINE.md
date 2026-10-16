@@ -186,4 +186,4 @@ python3 -m venv .venv-atlas
 .venv-atlas/bin/python scripts/verify_dual_power.py
 ```
 
-`source/architecture.json` is a portable snapshot. `extract_source.py` is only needed to refresh the source project; `create_design.py` recreates the baseline endpoints and is not needed for ordinary generation. The additional balanced scripts should run after the original dual calculation. DXF uses meters, with CAD X/Y/Z = model X/Z/Y; CSV/JSON retain Y as height. Calculations and the interface are verified independently of the operating home network.
+`source/architecture.json` is a stored private snapshot. Refreshing it now requires the [explicit external geometry import](docs/GEOMETRY_IMPORT.md); the importer does not discover a neighboring project or overwrite this checkout. `create_design.py` recreates the baseline endpoints and is not needed for ordinary generation. The additional balanced scripts should run after the original dual calculation. DXF uses meters, with CAD X/Y/Z = model X/Z/Y; CSV/JSON retain Y as height. Calculations and the interface are verified independently of the operating home network.

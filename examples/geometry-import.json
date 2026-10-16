@@ -1,0 +1,32 @@
+{
+  "schema": "atlas.geometry-import.v1",
+  "room_names": {
+    "A": "Laboratory A",
+    "B": "Laboratory B"
+  },
+  "outline_px": [
+    [
+      0,
+      0
+    ],
+    [
+      100,
+      0
+    ],
+    [
+      100,
+      60
+    ],
+    [
+      0,
+      60
+    ]
+  ],
+  "frame": "Local X/Z metres; Y upward. Independent fictional laboratory.",
+  "ceiling_m": 3.1,
+  "attic_footprint_status": "Abstract rectangular example; not a surveyed building.",
+  "provenance": {
+    "source": "Independently authored fictional geometry",
+    "status": "Software demonstration only; no physical installation"
+  }
+}
