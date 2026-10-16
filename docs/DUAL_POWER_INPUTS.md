@@ -76,9 +76,10 @@ The output directory is exclusive (0700), with 0600 files; an existing directory
 is never overwritten. The shared bundle writer caps the complete output at
 32 MiB. No model, figure, stored receipt, or other checkout file is updated.
 
-`verify_dual_power.py` remains the original site-specific verifier, including
-its stored assumptions. Its public `solve_dc` and `exact_partition` imports
-remain valid. It does not automatically consume or approve these new bundles.
-The other power/decision drivers and historical checkout data remain outside
-this extraction. A fresh execution receipt is not historical provenance or
+`verify_dual_power.py` retains the original independent equations and checks,
+with site expectations now supplied by a separate pinned approval under the
+[routing input contract](ROUTING_INPUTS.md). Its `solve_dc` and `exact_partition`
+imports remain valid. It does not automatically consume or approve these new
+bundles. Other routing/decision commands use that same explicit contract;
+historical checkout data remain separate. A fresh execution receipt is not historical provenance or
 evidence of live operating conditions.
