@@ -51,9 +51,4 @@ python3 scripts/extract_source.py \
 python3 -B -m unittest discover -s tests -v
 ```
 
-The remaining analysis drivers still use their existing stored snapshots.
-Refreshing an actual installation requires reviewing the external import and
-its receipt before integrating it into that installation's private workspace.
-This import boundary alone does not sanitize the rest of the repository or its
-history. Existing source plans, geometry, reports and scenario-specific scripts
-remain subject to the separate publication review.
+The downstream studies select explicit input snapshots. Refreshing an installation requires reviewing the external import and its receipt before binding it into that private workspace. Preserve historical plans and producer versions as described in [private reproduction](PRIVATE_REPRODUCTION.md); a new import does not update old reports or qualify repository history.

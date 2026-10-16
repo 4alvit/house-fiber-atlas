@@ -5,10 +5,7 @@ parameters and return values. Importing it does not read a project, start a
 process, contact a service, or write output. Existing analysis scripts retain
 their previous import names and continue to supply their own scenario data.
 
-This is the first step in separating the analysis code from installation data.
-It does **not** make the surrounding repository, historical outputs, or source
-inputs safe for publication. The existing analysis scripts still contain
-scenario-specific data and assumptions.
+Installation inputs and historical outputs are preserved outside the public tree. Study commands now select explicit scenarios, while retaining their documented model assumptions and limits. See [private reproduction](PRIVATE_REPRODUCTION.md); parameterisation does not turn a private result into a public example.
 
 ## DC supply
 
@@ -31,12 +28,7 @@ startup behavior, protection coordination, dynamic stability, or PoE capacity.
 heat in watts, and temperatures in degrees Celsius. The returned dictionaries
 retain explicit units in their keys.
 
-The unchanged material assumptions are visible constants in the module: water
-properties, representative PEX properties, and two illustrative tube sizes.
-The collector retains its conservative laminar internal-film assumption.
-Neither the material catalogue nor an output constitutes product approval or
-an installation design. Site-specific branch arrangements, equipment
-allowances and draw schedules remain in the analysis scripts.
+The unchanged material assumptions are visible constants in the module: water properties, representative PEX properties, and two illustrative tube sizes. The collector retains its conservative laminar internal-film assumption. Neither the material catalogue nor an output constitutes product approval or an installation design. Site-specific branch arrangements, equipment allowances and draw schedules are supplied through the study input contract.
 
 ## Independent example and checks
 

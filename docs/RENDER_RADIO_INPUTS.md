@@ -65,10 +65,7 @@ their digests must match the separately approved input bytes. It cannot name
 arbitrary filesystem paths or authorize its own replacement source. Staged
 source files are hashed as provenance, never executed as input-provided code.
 
-The legacy HTML/Canvas builders and `verify_deep_review.py` are outside this
-stage. A stored report whose source attestation no longer matches must still
-fail current verification. Preserve its historical producer bytes separately;
-these commands do not establish a fresh end-to-end HTML/Canvas qualification.
+The [HTML/Canvas builders](LEGACY_ATLAS_INPUTS.md) and [snapshot verifiers](LEGACY_ATLAS_VERIFICATION.md) also select explicit private inputs. A stored report with a mismatched source attestation must still fail verification. Preserve its historical producer bytes separately; these commands do not establish a fresh end-to-end qualification.
 
 ## Fictional example
 

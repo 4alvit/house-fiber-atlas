@@ -55,8 +55,4 @@ python3 scripts/create_design.py \
 python3 -B -m unittest discover -s tests -v
 ```
 
-This fixture demonstrates assembly, not a complete installation calculation.
-The tool does not anonymize its inputs. Real geometry and installation choices
-remain private even when credentials are absent. Existing stored data, reports,
-and remaining scenario-specific analysis scripts are unchanged and still need
-the separate publication review.
+This fixture demonstrates assembly, not a complete installation calculation. The tool does not anonymize its inputs. Real geometry and installation choices remain private even without credentials. Preserve actual inputs and receipts using [private reproduction](PRIVATE_REPRODUCTION.md).
