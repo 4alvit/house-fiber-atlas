@@ -131,11 +131,9 @@ stored analysis or make its extracted installation identities public-safe.
 .venv-atlas/bin/python scripts/build_mist_radio_review.py
 .venv-atlas/bin/python scripts/build_atlas.py
 .venv-atlas/bin/python scripts/verify_deep_review.py
-.venv-atlas/bin/python scripts/analyze_ventilation.py
-.venv-atlas/bin/python scripts/verify_ventilation.py
-.venv-atlas/bin/python scripts/render_room_ventilation_layout.py
-.venv-atlas/bin/python scripts/render_air_circuits.py
 ```
+
+The four ventilation calculation, layout, schematic and verification commands now use [explicit private ventilation inputs](docs/VENTILATION_INPUTS.md). Each needs its own pinned manifest, independent expected geometry and a new private output directory. They do not automatically consume newly generated outputs or update the stored household analysis.
 
 The five thermal calculation drivers now require a reviewed private context, its independent digest, and a new output directory. See [thermal inputs and execution provenance](docs/THERMAL_INPUTS.md). Their fixed synthetic scenarios and numerical APIs are preserved. The remaining commands above consume historical checkout data; they are not a pipeline for the new private outputs.
 

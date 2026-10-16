@@ -1,0 +1,155 @@
+{
+  "frame": "Fictional local metres",
+  "attic_footprint_status": "Fictional rectangle",
+  "attic_footprint": [
+    [
+      0,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      0,
+      12
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "B1",
+      "name": "Fictional room 1",
+      "label": [
+        6,
+        1.5
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Fictional room 2",
+      "label": [
+        6,
+        4.5
+      ],
+      "polygon": [
+        [
+          0,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Fictional room 3",
+      "label": [
+        6,
+        7.5
+      ],
+      "polygon": [
+        [
+          0,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "L",
+      "name": "Fictional room 4",
+      "label": [
+        6,
+        10.5
+      ],
+      "polygon": [
+        [
+          0,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Fictional transfer zone",
+      "label": [
+        7,
+        6
+      ],
+      "polygon": [
+        [
+          6,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    }
+  ],
+  "openings": []
+}
