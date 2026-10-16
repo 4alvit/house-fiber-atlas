@@ -2,6 +2,10 @@
 
 15 October 2026. Three independent reviews and a new transient calculation extend the existing project. Owner constraints remain unchanged: actual potable water passes through attic tubing before the complete original Rheem inlet; no buffer, fluid heat exchanger or circulation pump. Frequent household use is accepted as owner-provided operating context, not treated as evidence of a stagnation problem.
 
+## Latest extension: additional equal branches
+
+The owner proposed adding 3/4-inch branches using tees. **The new expansion candidate is four equal 50 m branches (200 m active pipe)** in a symmetric split/merge tree. Two 50 m branches remain the baseline; the smaller trial below remains optional. Unlike splitting the same 100 m into four pieces, the added 100 m increases exposed area and warm-water inventory. See the [parallel-expansion analysis](parallel-preheat-expansion.md) for warm-draw duration, connection layout and size limits.
+
 ## Recommended direction
 
 **Selected material: 3/4-inch PEX, using the owner's existing stock for collector branches and common supply/return. Resolve the Rheem inlet assembly and measure the real operating conditions first; then develop an accessible two-by-25 m module with optional contact plates as a trial. Keep two-by-50 m as the expansion/reference layout.** This is a development recommendation, not a claim that 50 m is already the best final length or that the plates deliver a known improvement. The [owner's material selection](../source/preheat-design-selection.json) supersedes the earlier 1/2-inch alternative; those calculations remain reference comparisons only. Verify the existing tubing's markings and potable-water/temperature/pressure suitability before installation.

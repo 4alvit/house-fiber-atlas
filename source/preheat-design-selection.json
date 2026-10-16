@@ -6,7 +6,18 @@
   "preferred_reference_design_id": "base",
   "modular_trial_design_id": "compact",
   "pressure_margin_alternative_design_id": "split",
-  "historical_comparison_only_design_ids": ["slim", "slim140"],
+  "historical_comparison_only_design_ids": [
+    "slim",
+    "slim140"
+  ],
   "decision": "Use 3/4-inch for the collector branches and common supply/return. Retain two 50 m branches as the full reference, two 25 m branches as an expandable trial, and four 25 m branches only if measured pressure margin or routing justifies more connections.",
-  "material_validation": "Quantity available does not identify the tubing product. Confirm the existing tubing markings, potable-water listing, temperature/pressure rating and compatible fittings before installation."
+  "material_validation": "Quantity available does not identify the tubing product. Confirm the existing tubing markings, potable-water listing, temperature/pressure rating and compatible fittings before installation.",
+  "assistant_recommended_expansion": {
+    "design": "four50",
+    "parallel_branches": 4,
+    "branch_length_m": 50,
+    "total_active_length_m": 200,
+    "status": "Expansion candidate following owner proposal, not a measured optimum or approved installation",
+    "topology": "Symmetric 1-to-2-to-4 tee split and mirrored return; all paths matched including tails and fittings"
+  }
 }
