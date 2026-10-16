@@ -1,0 +1,89 @@
+{
+  "inventory": [
+    {
+      "id": "bench1",
+      "name": "Fictional bench",
+      "room": "B1",
+      "position_m": {
+        "x": 7,
+        "y": 0.4,
+        "z": 0.5
+      },
+      "dimensions_m": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.4
+      },
+      "rotation_deg": 0,
+      "notes": "Fictional furniture"
+    },
+    {
+      "id": "bench2",
+      "name": "Fictional bench",
+      "room": "B2",
+      "position_m": {
+        "x": 7,
+        "y": 0.4,
+        "z": 3.5
+      },
+      "dimensions_m": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.4
+      },
+      "rotation_deg": 0,
+      "notes": "Fictional furniture"
+    },
+    {
+      "id": "bench3",
+      "name": "Fictional bench",
+      "room": "B3",
+      "position_m": {
+        "x": 7,
+        "y": 0.4,
+        "z": 6.5
+      },
+      "dimensions_m": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.4
+      },
+      "rotation_deg": 0,
+      "notes": "Fictional furniture"
+    },
+    {
+      "id": "bench4",
+      "name": "Fictional bench",
+      "room": "L",
+      "position_m": {
+        "x": 7,
+        "y": 0.4,
+        "z": 9.5
+      },
+      "dimensions_m": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.4
+      },
+      "rotation_deg": 0,
+      "notes": "Fictional furniture"
+    },
+    {
+      "id": "bench5",
+      "name": "Fictional bench",
+      "room": "L",
+      "position_m": {
+        "x": 7,
+        "y": 0.4,
+        "z": 10.8
+      },
+      "dimensions_m": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.4
+      },
+      "rotation_deg": 0,
+      "notes": "Fictional furniture"
+    }
+  ]
+}

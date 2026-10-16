@@ -1,0 +1,364 @@
+{
+  "schema": "house-fiber-atlas.ventilation-context.v1",
+  "analysis": {
+    "options": [
+      {
+        "id": "A",
+        "name": "Fictional scenario",
+        "status": "Fictional scenario",
+        "air_path": [
+          "Fictional scenario",
+          "Fictional scenario",
+          "Fictional scenario"
+        ],
+        "intentional_house_attic_air_transfer": false,
+        "notes": "Fictional scenario"
+      },
+      {
+        "id": "B",
+        "name": "Fictional scenario",
+        "status": "Fictional scenario",
+        "air_path": [
+          "Fictional scenario",
+          "Fictional scenario",
+          "Fictional scenario",
+          "Fictional scenario",
+          "Fictional scenario"
+        ],
+        "intentional_house_attic_air_transfer": false,
+        "intentional_net_attic_exhaust": false,
+        "notes": "Fictional scenario"
+      },
+      {
+        "id": "C",
+        "name": "Fictional scenario",
+        "status": "Fictional scenario",
+        "air_path": [
+          "Fictional scenario",
+          "Fictional scenario",
+          "Fictional scenario",
+          "Fictional scenario"
+        ],
+        "intentional_house_attic_air_transfer": false,
+        "intentional_net_attic_exhaust": true,
+        "notes": "Fictional scenario"
+      },
+      {
+        "id": "D",
+        "name": "Fictional scenario",
+        "status": "Fictional scenario",
+        "air_path": [],
+        "intentional_house_attic_air_transfer": false,
+        "notes": "Fictional scenario"
+      },
+      {
+        "id": "E",
+        "name": "Fictional scenario",
+        "status": "Fictional scenario",
+        "intentional_house_attic_air_transfer": true,
+        "notes": "Fictional scenario"
+      }
+    ],
+    "water_heater_model_anchor_xz_m": [
+      2,
+      3
+    ],
+    "lower_floor_y_m": -2,
+    "anchor_status": "Fictional scenario",
+    "clock_reference": {
+      "source": "external/inventory.json",
+      "object_id": "reference-point",
+      "position_xyz_m": [
+        2,
+        1,
+        2.5
+      ],
+      "status": "Fictional scenario",
+      "assumed_water_heater_offset_xz_m": [
+        0,
+        0.5
+      ]
+    },
+    "winter_context": "Fictional scenario",
+    "route_status": "Fictional scenario",
+    "model_status": "Fictional scenario",
+    "ventilator_status": "Fictional scenario",
+    "ventilator_proposed_supply_rooms": [
+      "Room One",
+      "Room Two",
+      "Room Three",
+      "Room Four"
+    ],
+    "ventilator_proposed_supply_room_ids": [
+      "B1",
+      "B2",
+      "B3",
+      "L"
+    ],
+    "recommended_sequence": [
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario"
+    ]
+  },
+  "layout": {
+    "heights": [
+      2.7,
+      3
+    ],
+    "service": [
+      6,
+      3,
+      6
+    ],
+    "furniture_ids": [
+      "bench1",
+      "bench2",
+      "bench3",
+      "bench4",
+      "bench5"
+    ],
+    "proposals": [
+      [
+        "S1",
+        "B1",
+        "supply",
+        2,
+        1,
+        "opening-s1",
+        "Fictional terminal"
+      ],
+      [
+        "S2",
+        "B2",
+        "supply",
+        2,
+        4,
+        "opening-s2",
+        "Fictional terminal"
+      ],
+      [
+        "S3",
+        "B3",
+        "supply",
+        2,
+        7,
+        "opening-s3",
+        "Fictional terminal"
+      ],
+      [
+        "S4",
+        "L",
+        "supply",
+        2,
+        10,
+        "opening-s4",
+        "Fictional terminal"
+      ],
+      [
+        "R1",
+        "B1",
+        "extract",
+        4,
+        2,
+        "opening-r1",
+        "Fictional terminal"
+      ],
+      [
+        "R2",
+        "B2",
+        "extract",
+        4,
+        5,
+        "opening-r2",
+        "Fictional terminal"
+      ],
+      [
+        "R3",
+        "B3",
+        "extract",
+        4,
+        8,
+        "opening-r3",
+        "Fictional terminal"
+      ],
+      [
+        "R4",
+        "L",
+        "extract",
+        4,
+        11,
+        "opening-r4",
+        "Fictional terminal"
+      ],
+      [
+        "RC",
+        "D",
+        "extract",
+        7,
+        6,
+        "opening-c",
+        "Fictional transfer terminal"
+      ]
+    ],
+    "options": [
+      [
+        "A",
+        "Fictional paired option",
+        [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "Independent fictional geometry"
+      ],
+      [
+        "B",
+        "Fictional central option",
+        [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "RC"
+        ],
+        "Independent fictional geometry"
+      ]
+    ],
+    "source_labels": [
+      "source/architecture.json",
+      "data/design.json",
+      "research/room-ventilation-design.md",
+      "external/furniture.json"
+    ],
+    "frame": "Fictional scenario",
+    "method": "Fictional scenario",
+    "limitations": [
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario",
+      "Fictional scenario"
+    ],
+    "service_status": "Fictional scenario",
+    "ceiling_description": "Fictional scenario",
+    "route_note": "Fictional scenario",
+    "footer_note": "Fictional scenario",
+    "target_rooms": [
+      "B1",
+      "B2",
+      "B3",
+      "L"
+    ],
+    "terminal_label_offsets": {
+      "S1": [
+        3,
+        3
+      ],
+      "S2": [
+        3,
+        3
+      ],
+      "S3": [
+        3,
+        3
+      ],
+      "S4": [
+        3,
+        3
+      ],
+      "R1": [
+        3,
+        3
+      ],
+      "R2": [
+        3,
+        3
+      ],
+      "R3": [
+        3,
+        3
+      ],
+      "R4": [
+        3,
+        3
+      ],
+      "RC": [
+        3,
+        3
+      ]
+    },
+    "room_names": {
+      "B1": "Fictional room 1",
+      "B2": "Fictional room 2",
+      "B3": "Fictional room 3",
+      "L": "Fictional room 4",
+      "D": "Fictional transfer zone"
+    },
+    "skip_rooms": [
+      "unused-one",
+      "unused-two"
+    ],
+    "room_label_positions": {
+      "B1": [
+        6,
+        1.5
+      ],
+      "B2": [
+        6,
+        4.5
+      ],
+      "B3": [
+        6,
+        7.5
+      ],
+      "L": [
+        6,
+        10.5
+      ]
+    },
+    "xlim": [
+      -1,
+      9
+    ],
+    "ylim": [
+      13,
+      -1
+    ],
+    "xticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "yticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ]
+  },
+  "circuits": {
+    "placement_caption": "Fictional scenario"
+  }
+}
