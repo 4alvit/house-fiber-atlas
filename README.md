@@ -96,6 +96,11 @@ See the [integrated decision](research/preheat-improvement-decision.md), [compon
 
 ## Files and reproduction
 
+The [reusable numerical models](docs/NUMERICAL_MODELS.md) can be exercised with
+an independent fictional fixture, without reading the original geometry or
+installation inputs. The remaining atlas data and scripts still describe the
+original analysis; this extraction does not make those files public examples.
+
 - **[Final decision JSON](data/final-decision.json)**; [24 cables](exports/final-cable-schedule.csv), [ports](exports/final-port-schedule.csv), [fiber](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [28 XYZ routes](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF units are meters; CAD X/Y/Z = model X/Z/Y.
 - [Geometry report](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 `deep-route-*` CSV files.
 - [AWG10 decision](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864-scenario CSV](exports/feeder-scenarios.csv), single/doubled-copper comparison and complete parallel-branch failure.

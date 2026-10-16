@@ -165,7 +165,7 @@ def main():
                      'heat_change_fraction':diff/max(abs(ref['delivered_signed_heat_kwh']),1e-12),
                      'peak_outlet_change_c_on_refinement':abs(fine['peak_draw_outlet_c']-ref['peak_draw_outlet_c']),
                      'max_energy_residual_j':max(abs(c['energy_residual_j']) for c in cases)},
-         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_attic_hydronics.py','scripts/analyze_preheat_improvements.py','source/thermal-design-constraints.json']}}
+         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py','scripts/analyze_preheat_improvements.py','source/thermal-design-constraints.json']}}
     (R/'data/preheat-improvements.json').write_text(json.dumps(out,indent=2)+'\n')
     for name,rows in [('preheat-design-comparison',steady_cases),('preheat-transient-comparison',[{k:v for k,v in c.items() if k not in ['time_trace','draw_trace']} for c in cases])]:
         with (R/f'exports/{name}.csv').open('w',newline='') as f:
