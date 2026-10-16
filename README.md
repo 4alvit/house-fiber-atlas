@@ -96,6 +96,10 @@ See the [integrated decision](research/preheat-improvement-decision.md), [compon
 
 ## Files and reproduction
 
+Refreshing geometry uses the [explicit external import](docs/GEOMETRY_IMPORT.md),
+with an operator-selected model/configuration and private output receipt. No
+source project or image is selected implicitly.
+
 The [reusable numerical models](docs/NUMERICAL_MODELS.md) can be exercised with
 an independent fictional fixture, without reading the original geometry or
 installation inputs. The remaining atlas data and scripts still describe the
