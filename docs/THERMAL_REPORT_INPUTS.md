@@ -104,3 +104,17 @@ Failure produces no success receipt and does not change the report package.
 Success writes a separate receipt binding the current code, all selected inputs
 and generated report bytes. Importing or displaying the Canvas, physical
 commissioning and any later promotion remain separate operations.
+
+## Additional installation observations
+
+The `thermal` context also requires `footprint_observation`, `heater_placement`
+and `heater_air_arrangement`. These are bounded plain text, escaped by the same
+HTML/JSX interpolation as the other narrative fields. They record the selected
+private observation; the renderer does not infer an area or validate an installed
+air arrangement. Existing engineering limits and uncertainty warnings remain.
+
+Preserve the old context, manifest, attachments and receipts. Review a separate
+updated context and manifest before using the new source; missing fields fail
+before report generation. When using a freshly generated layout, explicitly
+bind its actual files in a separate report manifest and retain the historical
+provenance. An isolated replay of old attachments is not a fresh pipeline proof.
