@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -87,6 +88,51 @@ class VentilationTests(unittest.TestCase):
         p.write_text('{"schema":1,"schema":2}')
         with self.assertRaises(ValueError):
             V.load_inputs('analysis', p, V.digest(p.read_bytes()))
+
+    def test_circuit_captions_use_only_the_approved_context(self):
+        self.analysis()
+        context = json.loads(self.paths['context'].read_text())
+        rooms = ['alpha room', 'beta room', 'gamma room', 'delta room']
+        context['analysis']['ventilator_proposed_supply_rooms'] = rooms
+        captions = {'intro_caption': 'Independent test introduction & scope',
+                    'air_recovery_title': 'Air recovery: synthetic comparison',
+                    'air_recovery_caption': 'Synthetic selection — no installation',
+                    'room_ventilation_caption': 'Illustrative terminals, separate paths'}
+        context['circuits'].update(captions)
+        path = self.root / 'caption-context.json'
+        path.write_text(json.dumps(context))
+        self.paths['context'] = path
+        _, output = self.execute('circuits')
+        svg = ET.fromstring((output / V.COMMANDS['circuits'][1][0]).read_bytes())
+        rendered = {' '.join(node.itertext()) for node in svg.iter() if node.tag.endswith('}text')}
+        for text in (*captions.values(), *(room[:1].upper() + room[1:] for room in rooms)):
+            self.assertIn(text, rendered)
+
+    def test_missing_or_invalid_circuit_captions_fail_before_computation(self):
+        self.analysis()
+        original = json.loads(self.paths['context'].read_text())
+        fields = ('intro_caption', 'air_recovery_title', 'air_recovery_caption',
+                  'room_ventilation_caption')
+        mutations = []
+        for field in fields:
+            context = copy.deepcopy(original)
+            del context['circuits'][field]
+            mutations.append(context)
+        for value in ('', '   ', 1, False, None, 'x' * 4097, 'invalid\x00caption'):
+            context = copy.deepcopy(original)
+            context['circuits']['intro_caption'] = value
+            mutations.append(context)
+        path = self.root / 'bad-caption-context.json'
+        self.paths['context'] = path
+        for index, context in enumerate(mutations):
+            with self.subTest(index=index):
+                path.write_text(json.dumps(context))
+                manifest, pin = self.manifest('circuits')
+                output = self.root / ('bad-captions-' + str(index))
+                with self.assertRaises(ValueError):
+                    V.execute('circuits', lambda *_: self.fail('computation before validation'),
+                              manifest, pin, output)
+                self.assertFalse(output.exists())
 
     def test_symlink_changed_input_and_immutable_snapshot(self):
         source = self.root / 'architecture.json'; source.write_bytes(self.paths['architecture'].read_bytes())

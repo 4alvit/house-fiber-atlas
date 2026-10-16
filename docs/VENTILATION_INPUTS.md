@@ -30,6 +30,21 @@ and branch totals. The fictional files in `examples/ventilation/` demonstrate th
 schemas without supplying the original installation. Their rectangular model
 and terminal positions are independent test inputs, not installation advice.
 
+The circuit drawing uses `analysis.ventilator_proposed_supply_rooms` for its four
+room captions, capitalizing only each caption's first character. Its fixed
+positions are schematic, not room coordinates. The `circuits` object requires
+`placement_caption`, `intro_caption`, `air_recovery_title`,
+`air_recovery_caption` and `room_ventilation_caption`; selection and purchase
+status belong in these reviewed private captions.
+
+Before upgrading an older context, preserve its original bytes and create a new
+private copy with the four additional narrative fields. Review the text, then
+approve the new context digest and each manifest that references it. All four
+commands validate the complete context, so an older context missing these fields
+is rejected before computation or output creation. There is no automatic fallback
+to an installation's previous captions. Do not overwrite an existing operator
+context or use fictional example text as evidence of a real installation.
+
 ```sh
 python3 scripts/analyze_ventilation.py \
   --inputs /private/analysis-inputs.json --inputs-sha256 "$APPROVED_INPUTS_SHA256" \

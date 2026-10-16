@@ -50,7 +50,7 @@ def build(ROOT, C):
     ax.set(xlim=(0, 25.5), ylim=(0, 21))
     ax.axis("off")
     ax.text(.7, 20.40, "Three air systems · three separate duct networks", fontsize=25, weight="bold")
-    ax.text(.7, 19.82, 'System 2 is a comparison. Attic and room ventilation remain in scope.',
+    ax.text(.7, 19.82, C['circuits']['intro_caption'],
             fontsize=12.1, color=MUTED)
 
     # 1: Outdoor ventilation of the attic itself.
@@ -74,8 +74,8 @@ def build(ROOT, C):
 
     # 2: The separate, closed-to-rooms HPWH process-air route.
     box(ax, .7, 8.10, 24.05, 6.55, color=LINE, fill="#f3f5fa")
-    ax.text(1.08, 14.02, "2  ·  HPWH AIR RECOVERY — COMPARISON ONLY", fontsize=16, weight="bold")
-    ax.text(1.08, 13.48, 'Project-specific selection and routing constraints omitted.', fontsize=11.8, color=PROCESS)
+    ax.text(1.08, 14.02, C['circuits']['air_recovery_title'], fontsize=16, weight="bold")
+    ax.text(1.08, 13.48, C['circuits']['air_recovery_caption'], fontsize=11.8, color=PROCESS)
     box(ax, 2.0, 11.98, 4.25, 1.02, "ATTIC PICKUP", color=PROCESS, size=12, weight="bold")
     box(ax, 11.15, 11.98, 4.75, 1.02, "SEPARATE ATTIC RETURN", color=PROCESS, size=11.6, weight="bold")
     ax.text(8.7, 12.49, "Prevent direct\nrecirculation", fontsize=10.6, ha="center", va="center", color=MUTED)
@@ -106,8 +106,8 @@ def build(ROOT, C):
 
     # 3: Two independent exchanger air channels and four supply/extract pairs.
     box(ax, .7, .75, 24.05, 6.95, color=LINE, fill=PALE)
-    ax.text(1.08, 7.13, '3  ·  OUTDOOR-AIR VENTILATION FOR FOUR MODEL ROOMS', fontsize=16, weight="bold")
-    ax.text(1.08, 6.62, "Model concept: 4 supply + 4 extract terminals. Positions are symbolic; the equipment's technical model is unknown.",
+    ax.text(1.08, 7.13, "3  ·  OUTDOOR-AIR VENTILATION FOR FOUR OCCUPIED ROOMS", fontsize=16, weight="bold")
+    ax.text(1.08, 6.62, C['circuits']['room_ventilation_caption'],
             fontsize=11.3, color=MUTED)
     box(ax, 1.3, 5.1, 2.9, .86, "OUTDOOR OA", color=FRESH, size=11, weight="bold")
     box(ax, 1.3, 3.32, 2.9, .86, "OUTDOOR EA", color=EXTRACT, size=11, weight="bold")
@@ -130,7 +130,9 @@ def build(ROOT, C):
     path(ax, [(14.60, 5.30), (14.60, 5.75)], FRESH)
     arrow(ax, (12.7, 5.30), (14.3, 5.30), FRESH)
     ax.text(13.55, 5.71, "SA", fontsize=12, color=FRESH, weight="bold")
-    rooms = [('MODEL ROOM A', 5.43), ('MODEL ROOM B', 4.51), ('MODEL ROOM C', 3.59), ('MODEL ROOM D', 2.67)]
+    rooms = [(label[:1].upper() + label[1:], y)
+             for label, y in zip(C['analysis']['ventilator_proposed_supply_rooms'],
+                                 (5.43, 4.51, 3.59, 2.67))]
     for room, y in rooms:
         box(ax, 16.05, y, 5.55, .62, room, color=LINE, size=11.8)
         arrow(ax, (14.60, y + .31), (16.05, y + .31), FRESH)
