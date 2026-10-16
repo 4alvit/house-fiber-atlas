@@ -107,6 +107,11 @@ an independent fictional fixture, without reading the original geometry or
 installation inputs. The remaining atlas data and scripts still describe the
 original analysis; this extraction does not make those files public examples.
 
+New saved portal captures use the [private radio importer](docs/RADIO_IMPORT.md):
+an explicit manifest supplies archive paths and expected AP identities, and a new
+private output directory receives the result. Importing does not overwrite the
+stored analysis or make its extracted installation identities public-safe.
+
 - **[Final decision JSON](data/final-decision.json)**; [Cable runs](exports/final-cable-schedule.csv), [ports](exports/final-port-schedule.csv), [fiber](exports/final-fiber-schedule.csv), [DC](exports/final-dc-schedule.csv), [XYZ routes](exports/final-route-vertices.csv), [DXF](exports/final-routes-3d.dxf). DXF units are meters; CAD X/Y/Z = model X/Z/Y.
 - [Geometry report](research/deep-route-analysis.md), [JSON](data/deep-route-analysis.json), 13 `deep-route-*` CSV files.
 - [AWG10 decision](research/awg10-feeders.md), [JSON](data/feeder-options.json), [864-scenario CSV](exports/feeder-scenarios.csv), single/doubled-copper comparison and complete parallel-branch failure.
