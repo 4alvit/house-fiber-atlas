@@ -38,7 +38,7 @@ for a,b in zip(embedded['cases'],d['transient']):
  for k,v in a.items():
   if k!='draw':assert v==b[k],k
  assert a['draw']==[[round(p['cumulative_l'],2),round(p['outlet_c'],3)] for p in b['draw_trace']]
-paths=['research/preheat-improvement-decision.md','research/direct-preheat-component-improvements.md','research/attic-collector-improvements.md','research/integrated-improvement-review.md']
+paths=['research/preheat-improvement-decision.md','research/direct-preheat-component-improvements.md','research/attic-collector-improvements.md','research/integrated-improvement-review.md','research/parallel-preheat-expansion.md']
 for path in paths:
  text=(R/path).read_text();assert not re.search('[А-Яа-яЁё]',text)
  for href in re.findall(r'\]\(([^)]+)\)',text):
@@ -51,7 +51,15 @@ managed=Path('/REQUIRES_PRIVATE_ATLAS_OUTPUT/improvement-study.canvas.tsx')
 assert managed.read_bytes()==(R/'improvement-study.canvas.tsx').read_bytes()
 for bad in ['orderId=','HOMEASSISTANT_TOKEN','unsubscribe?token=']:
  assert bad not in html
-inputs=['source/preheat-design-selection.json','scripts/analyze_preheat_improvements.py','scripts/build_improvement_study.py','scripts/render_preheat_improvements.py','scripts/render_collector_improvements.py','scripts/verify_improvement_study.py','data/preheat-improvements.json','exports/preheat-design-comparison.csv','exports/preheat-transient-comparison.csv','improvement-study.html','improvement-study.canvas.tsx','thermal-figures/31-collector-improvements.svg','thermal-figures/32-preheat-improvement-comparison.svg']+paths
-receipt={'status':'passed','date':'2026-10-15','scope':'Scenario coverage, energy conservation, physical equivalence of equal branches, numerical refinement, CSV/HTML consistency and local links; not field or manufacturer validation','steady_cases':21,'transient_cases':84,'refinement_heat_change_fraction':d['numerics']['heat_change_fraction'],'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in inputs}}
+inputs=['scripts/analyze_parallel_preheat.py','scripts/render_parallel_preheat.py','data/parallel-preheat-expansion.json','exports/parallel-preheat-expansion.csv','thermal-figures/33-parallel-preheat-expansion.svg','thermal-figures/34-parallel-preheat-process.svg','source/preheat-design-selection.json','scripts/analyze_preheat_improvements.py','scripts/build_improvement_study.py','scripts/render_preheat_improvements.py','scripts/render_collector_improvements.py','scripts/verify_improvement_study.py','data/preheat-improvements.json','exports/preheat-design-comparison.csv','exports/preheat-transient-comparison.csv','improvement-study.html','improvement-study.canvas.tsx','thermal-figures/31-collector-improvements.svg','thermal-figures/32-preheat-improvement-comparison.svg']+paths
+expansion=json.loads((R/'data/parallel-preheat-expansion.json').read_text())
+assert len(expansion['steady'])==15 and len(expansion['transient'])==45
+for path,sha in expansion['source_sha256'].items():assert hashlib.sha256((R/path).read_bytes()).hexdigest()==sha,path
+for case in expansion['transient']:
+ assert abs(case['energy_residual_j'])<1e-4
+ assert close(case['environment_heat_kwh']-case['storage_change_kwh'],case['delivered_signed_heat_kwh'])
+ assert 0<=case['approx_litres_at_or_above_30c']<=150
+assert 'Figure 34' in html and '__EXPANSION_ROWS__' not in html
+receipt={'status':'passed','date':'2026-10-15','scope':'Scenario coverage, energy conservation, physical equivalence of equal branches, numerical refinement, CSV/HTML consistency and local links; not field or manufacturer validation','steady_cases':21,'transient_cases':84,'expansion_steady_cases':15,'expansion_transient_cases':45,'refinement_heat_change_fraction':d['numerics']['heat_change_fraction'],'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in inputs}}
 (R/'exports/improvement-study-verification.json').write_text(json.dumps(receipt,indent=2)+'\n')
-print('Passed: 21 steady / 84 transient cases, balance, branch equivalence, refinement, exports and links.')
+print('Passed: 21+15 steady / 84+45 transient cases, balance, branch equivalence, refinement, exports and links.')

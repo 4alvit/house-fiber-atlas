@@ -133,3 +133,7 @@ See the [integrated decision](research/preheat-improvement-decision.md), [compon
 ```
 
 Baseline calculations are described in `BASELINE.md`. An installation specification requires cavity/route measurements, datasheets for new loads, DC/PSE measurements and identification of the optics. The operating network was not changed.
+
+## Additional 3/4-inch parallel branches
+
+The comparison considers extra tees and branches. The next expansion candidate is **4 × 50 m of 3/4-inch PEX**, using a symmetric split/merge tree. This doubles the active pipe and water inventory compared with 2 × 50 m; simply dividing the original 100 m into four branches does not. [Analysis and connection concept](research/parallel-preheat-expansion.md), [Figure 33](thermal-figures/33-parallel-preheat-expansion.svg), [process and result diagram](thermal-figures/34-parallel-preheat-process.svg), [45 transient cases](data/parallel-preheat-expansion.json), and [15 steady comparisons](exports/parallel-preheat-expansion.csv). These use prescribed source temperatures and equal flow, not measured attic performance. Reproduce with `scripts/analyze_parallel_preheat.py`, then `scripts/render_parallel_preheat.py`, before rebuilding the improvement study.
