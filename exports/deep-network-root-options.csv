@@ -1,3 +1,0 @@
-entry_switch_id,downstream_switch_id,recommended,copper_cut_m,shed_fiber_geometric_m,shed_fiber_design_m,shed_fiber_cut_m,internal_fiber_cut_m,total_two_cable_cut_m,direct_endpoint_count,direct_camera_count,direct_garage_count
-V2,V3,False,282,24.039167553423763,33.64504268643732,34,15,49,11,3,0
-V3,V2,True,282,28.550032425710185,38.83253728956671,39,15,54,13,6,4

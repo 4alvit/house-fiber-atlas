@@ -1,3 +1,0 @@
-scenario,model,rj45_ports,rj45_speed_gbps,required_copper_lines,unassigned_line_count,spare_rj45_count,sfp_plus_cages,status
-single_switch_comparison_hardware,MikroTik netPower 16P,16,1,24,8,0,2,Single-switch comparison only: 8 required copper lines cannot be connected simultaneously; endpoint prioritization/hardware expansion not decided
-hypothetical_target,Unselected 24-port switch,24,not selected,24,0,0,2,port-schedule.csv belongs to this target scenario only; not a purchase or actual port map

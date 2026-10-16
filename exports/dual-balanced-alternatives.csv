@@ -1,4 +1,0 @@
-id,base_pair_id,moved_endpoint,from_switch,to_switch,delta_geometric_m,delta_design_m,delta_cut_m,copper_geometric_m,copper_design_m,copper_cut_m,longest_cut_m,ports,ap_camera_counts
-V2_V3_move_C06,V2_V3,C06,V3,V2,0.24262686711411874,0.2790208971812369,0,193.49488156663335,270.51911380162835,282,29,V2:12; V3:12,V2:3AP/4camera; V3:2AP/5camera
-V1_V3_move_A4,V1_V3,A4,V3,V1,0.556005471068092,0.6394062917283065,1,214.48047237242332,294.6525432282868,309,29,V1:11; V3:13,V1:3AP/3camera; V3:2AP/6camera
-V3_V4_move_C01,V3_V4,C01,V3,V4,2.0821299186091347,2.394449406400504,2,198.09883975962677,275.81366572357075,287,29,V3:15; V4:9,V3:2AP/6camera; V4:3AP/3camera
