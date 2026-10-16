@@ -61,4 +61,4 @@ For the heat-pump energy comparison, preserve approved Rheem settings and normal
 
 ## Reproduction
 
-Run `python3 scripts/analyze_direct_preheat.py`. Data are in `data/direct-potable-preheat.json` and `exports/direct-potable-preheat.csv`. The interactive thermal study uses this dataset; previous storage calculations are excluded from its primary decision.
+Run `scripts/analyze_direct_preheat.py` with the [required private context, approved digest and new output directory](../docs/THERMAL_INPUTS.md). It writes `direct-potable-preheat.json` and `direct-potable-preheat.csv` there. The interactive thermal study still uses the tracked historical dataset; previous storage calculations are excluded from its primary decision.

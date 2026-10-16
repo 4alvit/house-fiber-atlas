@@ -1,11 +1,14 @@
 """Screen extra 3/4-inch branches; preserve the prior comparison as a reference."""
 from pathlib import Path
-import csv
 import hashlib
-import json
 import math
 from analyze_preheat_improvements import simulate, steady, SCHEDULES
 from analyze_attic_hydronics import volume_l, PIPES
+
+try:
+    from .thermal_inputs import csv_bytes, run
+except ImportError:
+    from thermal_inputs import csv_bytes, run
 
 R = Path(__file__).resolve().parents[1]
 DESIGNS = [
@@ -33,7 +36,7 @@ def warm_volume(trace, threshold=30):
     return total
 
 
-def main():
+def build(context):
     schedules = [s for s in SCHEDULES if s['id'] != 'morning']
     cases = []
     for d in DESIGNS:
@@ -77,10 +80,12 @@ def main():
           scope='No separate tank, heat exchanger or pump. Factory Rheem assembly unchanged. Inlet acceptance and protection remain unresolved.'),
         refinement=refinement,
         source_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_parallel_preheat.py','scripts/analyze_preheat_improvements.py','scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py']})
-    (R/'data/parallel-preheat-expansion.json').write_text(json.dumps(out,indent=2)+'\n')
-    with (R/'exports/parallel-preheat-expansion.csv').open('w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
-    print(json.dumps(dict(refinement=refinement, comparison=[dict(name=d['name'],steady=next(r for r in rows if r['design_id']==d['id'] and r['flow_lpm']==8),sun=next({k:v for k,v in c.items() if k not in ['draw_trace','time_trace']} for c in cases if (c['design_id'],c['schedule_id'],c['attic_peak_c'])==(d['id'],'sun',45))) for d in DESIGNS]),indent=2))
+    return "parallel-preheat-expansion.json", out, {"parallel-preheat-expansion.csv": csv_bytes(rows)}
 
-if __name__=='__main__':
+
+def main():
+    run(build, __file__)
+
+
+if __name__ == "__main__":
     main()

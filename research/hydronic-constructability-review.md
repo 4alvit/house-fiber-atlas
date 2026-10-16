@@ -69,4 +69,4 @@ The practical next engineering decision is therefore **draw-only versus time-shi
 
 ## Reproduction
 
-Run `python3 scripts/analyze_hydronic_constructability.py`. Outputs are `data/hydronic-constructability.json` and `exports/hydronic-buffer-comparison.csv`. The JSON preserves the source-script hash, unchanged assumptions, four buffer cases, the separate no-buffer calculation, unknown manufacturer acceptance and validation results. The earlier hydronic reference files are not modified.
+Run `scripts/analyze_hydronic_constructability.py` with the [required private context, approved digest and new output directory](../docs/THERMAL_INPUTS.md). Outputs are `hydronic-constructability.json` and `hydronic-buffer-comparison.csv` in that private directory; tracked reports remain historical snapshots. The JSON preserves the source-script hash, unchanged assumptions, four buffer cases, the separate no-buffer calculation, unknown manufacturer acceptance and validation results. The earlier hydronic reference files are not modified.
