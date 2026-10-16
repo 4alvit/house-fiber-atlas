@@ -1,0 +1,29 @@
+{
+  "risks": [
+    "Unknown fixture mounting; example only",
+    "This is not a real building"
+  ],
+  "scenarios": [
+    {
+      "id": "demonstration",
+      "endpoints": [
+        {
+          "id": "G1",
+          "position_xyz_upper_m": [
+            1,
+            0.5,
+            -1
+          ],
+          "basis": "Fictional meter",
+          "ceiling_lane_entry_xz_m": [
+            0,
+            -1
+          ],
+          "height_above_garage_floor_m": 1.5,
+          "location_status": "fictional"
+        }
+      ]
+    }
+  ],
+  "selected_scenario": "demonstration"
+}

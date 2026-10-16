@@ -1,0 +1,56 @@
+{
+  "schema": "atlas.design-builder.v1",
+  "design": {
+    "name": "Independent fictional laboratory",
+    "version": 1,
+    "endpoints": null,
+    "garage": null,
+    "additional_camera_placements": null
+  },
+  "fixed_endpoints": [
+    {
+      "id": "F1",
+      "name": "Bench outlet",
+      "room": "A",
+      "x": 1,
+      "y": 1.2,
+      "z": 1,
+      "kind": "socket",
+      "anchor": [
+        1,
+        1
+      ],
+      "basis": "Fictional fixture"
+    }
+  ],
+  "centroid_endpoints": [
+    {
+      "id": "S1",
+      "room": "B",
+      "name_prefix": "Ceiling sensor: ",
+      "y": 3,
+      "kind": "sensor",
+      "basis": "Fictional room centroid",
+      "round_digits": 4
+    }
+  ],
+  "garage": {
+    "risk_replacements": {
+      "Unknown fixture mounting": "Fictional fixture mounting selected"
+    },
+    "endpoint_specs": {
+      "G1": {
+        "name": "Service bay meter",
+        "kind": "iot"
+      }
+    },
+    "room": "service",
+    "floor": "lower",
+    "routing": "fictional-service-conduit"
+  },
+  "cameras": {
+    "floor": "upper",
+    "power": "PoE",
+    "placement_status": "fictional"
+  }
+}

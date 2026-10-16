@@ -1,0 +1,17 @@
+{
+  "cameras": [
+    {
+      "id": "C1",
+      "name": "Test camera",
+      "room": "A",
+      "proposed_xyz_m": [
+        2,
+        2.5,
+        2
+      ],
+      "placement_basis": "Fictional camera",
+      "user_description": "No physical location",
+      "ambiguities": []
+    }
+  ]
+}
