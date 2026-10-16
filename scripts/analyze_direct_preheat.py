@@ -87,7 +87,7 @@ def main():
             {'title':'CDC Monitoring Building Water','url':'https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html'},
             {'title':'Uponor PEX installation guide, dimensions and potable installation','url':'https://www.uponor.com/getmedia/b88822e9-e713-432b-a495-d54bab71a37c/pex-piping-installguide-1223pdf?sitename=USA'}],
         'source_sha256':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in
-                        ['scripts/analyze_attic_hydronics.py','source/thermal-design-constraints.json']},
+                        ['scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py','source/thermal-design-constraints.json']},
         'validation':{'temperature_bounds':'passed','heat_balance':'passed','pressure_monotonicity':'passed','scenario_count':len(cases)}
     }
     (R/'data/direct-potable-preheat.json').write_text(json.dumps(out,indent=2)+'\n')

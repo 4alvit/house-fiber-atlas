@@ -76,7 +76,7 @@ def main():
           layout='Length × spacing is a screening footprint only: headers, curves, access, roof structure and RF clearance need extra space.',
           scope='No separate tank, heat exchanger or pump. Factory Rheem assembly unchanged. Inlet acceptance and protection remain unresolved.'),
         refinement=refinement,
-        source_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_parallel_preheat.py','scripts/analyze_preheat_improvements.py','scripts/analyze_attic_hydronics.py']})
+        source_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in ['scripts/analyze_parallel_preheat.py','scripts/analyze_preheat_improvements.py','scripts/analyze_attic_hydronics.py','scripts/numerical/hydronics.py']})
     (R/'data/parallel-preheat-expansion.json').write_text(json.dumps(out,indent=2)+'\n')
     with (R/'exports/parallel-preheat-expansion.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)

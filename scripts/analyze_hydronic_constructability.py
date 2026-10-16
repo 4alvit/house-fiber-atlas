@@ -75,6 +75,7 @@ def main():
         "status": "Conditional water-loop constructability study; no tank purchase, plumbing change or OEM acceptance authorized",
         "user_priority": 'Private installation priorities omitted; this remains a water-loop constructability comparison.',
         "reference_script_sha256": hashlib.sha256((ROOT / "scripts/analyze_attic_hydronics.py").read_bytes()).hexdigest(),
+        "reference_model_sha256": hashlib.sha256((ROOT / "scripts/numerical/hydronics.py").read_bytes()).hexdigest(),
         "constant_assumptions": {
             "collector_active_length_m": 100, "nominal_in": "3/4", "parallel_circuits": 2,
             "common_risers_total_m": 20, "flow_lpm": 2,
