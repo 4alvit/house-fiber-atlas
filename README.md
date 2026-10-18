@@ -41,3 +41,7 @@ These pages preserve reusable reasoning and original public references without c
 [Private reproduction](docs/PRIVATE_REPRODUCTION.md) explains the archive, manifest relocation and attachment rules. Historical evidence stays tied to its original source version. The retained mixed-era deep-verification failure is not repaired by rewriting old hashes; the separate approved historical-source variant is a different snapshot.
 
 The [renderer fixture](examples/legacy-atlas/README.md), [verifier fixture](examples/legacy-verification/README.md) and [routing fixture](examples/routing/README.md) are independent interface examples. They do not claim a single freshly qualified end-to-end installation pipeline. Thermal figure/report fixtures are also exercised by the tests; see the individual guides for supported scenario limits.
+
+## CI runner selection
+
+See [RUNNERS.md](RUNNERS.md) for GitHub-hosted / ephemeral self-hosted switching, smoke verification and legacy runner retirement.
