@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>victron-venus/venus-os-ci-toolkit:renovate-fleet"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "custom.regex",
+    "custom.jsonata",
+    "pip_requirements"
+  ],
+  "pip_requirements": {
+    "managerFilePatterns": [
+      "/(^|/)requirements[^/]*\\.(txt|pip)$/"
+    ]
+  },
+  "ignorePaths": [
+    "**/vendor/**",
+    "**/node_modules/**",
+    "**/fixtures/**",
+    "requirements.lock.txt"
+  ],
+  "packageRules": [
+    {
+      "description": "The lock is generated from requirements.txt and must be refreshed and verified with that source.",
+      "matchFileNames": [
+        "requirements.lock.txt"
+      ],
+      "enabled": false,
+      "matchManagers": [
+        "pip_requirements"
+      ]
+    }
+  ]
+}
