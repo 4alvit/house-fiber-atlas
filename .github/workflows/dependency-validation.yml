@@ -51,6 +51,8 @@ jobs:
         with:
           version: '0.13.4'
           enable-cache: false
+      - name: Test reviewed merge against the actual default branch
+        run: python3 -I .github/scripts/test_renovate_merge_base.py
       - name: Prepare isolated source checkers
         run: |
           set -euo pipefail
