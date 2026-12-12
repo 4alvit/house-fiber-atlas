@@ -29,7 +29,7 @@ jobs:
     uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@ec5489d4441ab8da4d96a3b629aa9bb19b3cb3ee
     with:
       gate-name: Dependency validation
-      suite-working-directory: application
+      suite-working-directory: .
       fetch-depth: 0
       python-version: '3.12'
       node-version: '24'
