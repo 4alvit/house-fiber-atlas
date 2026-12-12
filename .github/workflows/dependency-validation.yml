@@ -58,7 +58,7 @@ jobs:
         tar -xzf "$RUNNER_TEMP/dependency-actionlint.tar.gz" -C "$RUNNER_TEMP/dependency-bin" actionlint
         bash scripts/install-security-tools.sh "$RUNNER_TEMP/dependency-bin"
         printf '%s\n' "$RUNNER_TEMP/dependency-bin" >> "$GITHUB_PATH"
-        python3 -m pip install --only-binary=:all: -r requirements.lock.txt
+        "$RUNNER_TEMP/dependency-python/bin/pip" install --disable-pip-version-check --only-binary=:all: -r requirements.lock.txt
       suite-command: |
         set -euo pipefail
         python3 -I .github/scripts/test_renovate_merge_base.py
