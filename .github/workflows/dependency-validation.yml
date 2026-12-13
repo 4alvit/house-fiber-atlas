@@ -26,7 +26,7 @@ jobs:
     permissions:
       contents: read
       actions: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@5c95cb30c72468e726574f7b525d692dfb097004
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@32127949eec3b9b6505d25c8674c9aeefd927a63
     with:
       gate-name: Dependency validation
       suite-working-directory: .
