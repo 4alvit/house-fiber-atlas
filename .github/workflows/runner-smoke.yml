@@ -18,7 +18,7 @@ concurrency:
 jobs:
   smoke:
     name: Prove the pool this run landed on
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-smoke.yml@740c93629d62259c51449a4b2e1958586548b246
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-smoke.yml@c85b46f4d247ca17273a442e4b0f0b9e12bcb248
     with:
       runner-labels: ${{ inputs.runner-labels }}
       pool: ${{ inputs.pool }}
