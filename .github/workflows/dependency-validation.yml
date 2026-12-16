@@ -26,7 +26,7 @@ jobs:
     permissions:
       contents: read
       actions: write
-    uses: ./.github/workflows/toolkit-runner-ladder-92a9eeaf24ba04dad195fdc234eb80e21cf80bd6.yml
+    uses: ./.github/workflows/toolkit-runner-ladder-ac435cf0038e3f886abe660ec34c8d769ce0d505.yml
     with:
       gate-name: Dependency validation
       suite-working-directory: .
